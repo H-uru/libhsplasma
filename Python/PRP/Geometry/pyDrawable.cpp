@@ -21,15 +21,14 @@
 
 PY_PLASMA_NEW_MSG(Drawable, "plDrawable is abstract")
 
-PY_PLASMA_TYPE(Drawable, plDrawable, "plDrawable wrapper")
+static PyType_Slot pyDrawable_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plDrawable wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyDrawable_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(Drawable)
+PY_PLASMA_TYPE_WITH_BASE(Drawable, "plDrawable", KeyedObject, "hsKeyedObject")
 {
-    pyDrawable_Type.tp_new = pyDrawable_new;
-    pyDrawable_Type.tp_base = &pyKeyedObject_Type;
-    if (PyType_CheckAndReady(&pyDrawable_Type) < 0)
-        return nullptr;
-
     // Properties
     PY_TYPE_ADD_CONST(Drawable, "kPropNoDraw", plDrawable::kPropNoDraw);
     PY_TYPE_ADD_CONST(Drawable, "kPropUNUSED", plDrawable::kPropUNUSED);
@@ -74,9 +73,6 @@ PY_PLASMA_TYPE_INIT(Drawable)
     PY_TYPE_ADD_CONST(Drawable, "kSpanIDMask", plDrawable::kSpanIDMask);
     PY_TYPE_ADD_CONST(Drawable, "kSpanTypeIcicle", plDrawable::kSpanTypeIcicle);
     PY_TYPE_ADD_CONST(Drawable, "kSpanTypeParticleSpan", plDrawable::kSpanTypeParticleSpan);
-
-    Py_INCREF(&pyDrawable_Type);
-    return (PyObject*)&pyDrawable_Type;
 }
 
 PY_PLASMA_IFC_METHODS(Drawable, plDrawable)

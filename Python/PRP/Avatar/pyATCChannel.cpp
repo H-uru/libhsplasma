@@ -21,17 +21,15 @@
 
 PY_PLASMA_NEW(ATCChannel, plATCChannel)
 
-PY_PLASMA_TYPE(ATCChannel, plATCChannel, "plATCChannel wrapper")
+static PyType_Slot pyATCChannel_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plATCChannel wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyATCChannel_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ATCChannel)
-{
-    pyATCChannel_Type.tp_new = pyATCChannel_new;
-    pyATCChannel_Type.tp_base = &pyScalarChannel_Type;
-    if (PyType_CheckAndReady(&pyATCChannel_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyATCChannel_Type);
-    return (PyObject*)&pyATCChannel_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    ATCChannel, "plATCChannel",
+    ScalarChannel, "plScalarChannel"
+) { }
 
 PY_PLASMA_IFC_METHODS(ATCChannel, plATCChannel)

@@ -71,18 +71,13 @@ static PyMethodDef pyFileStream_Methods[] = {
     PY_METHOD_TERMINATOR
 };
 
-PY_PLASMA_TYPE(FileStream, hsFileStream, "hsFileStream wrapper")
+static PyType_Slot pyFileStream_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "hsFileStream wrapper"),
+    PY_TYPE_SLOT(Py_tp_methods, pyFileStream_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyFileStream_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(FileStream)
-{
-    pyFileStream_Type.tp_new = pyFileStream_new;
-    pyFileStream_Type.tp_methods = pyFileStream_Methods;
-    pyFileStream_Type.tp_base = &pyStream_Type;
-    if (PyType_CheckAndReady(&pyFileStream_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyFileStream_Type);
-    return (PyObject*)&pyFileStream_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(FileStream, "hsFileStream", Stream, "hsStream") { }
 
 PY_PLASMA_IFC_METHODS(FileStream, hsFileStream)

@@ -42,23 +42,20 @@ static PyGetSetDef pyCullPoly_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(CullPoly, plCullPoly, "plCullPoly wrapper")
+static PyType_Slot pyCullPoly_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plCullPoly wrapper"),
+    PY_TYPE_SLOT(Py_tp_dealloc, pyCullPoly_dealloc),
+    PY_TYPE_SLOT(Py_tp_getset, pyCullPoly_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pyCullPoly___init__),
+    PY_TYPE_SLOT(Py_tp_new, pyCullPoly_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(CullPoly)
+PY_PLASMA_TYPE_NO_BASE(CullPoly, "plCullPoly")
 {
-    pyCullPoly_Type.tp_dealloc = pyCullPoly_dealloc;
-    pyCullPoly_Type.tp_init = pyCullPoly___init__;
-    pyCullPoly_Type.tp_new = pyCullPoly_new;
-    pyCullPoly_Type.tp_getset = pyCullPoly_GetSet;
-    if (PyType_CheckAndReady(&pyCullPoly_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(CullPoly, "kNone", plCullPoly::kNone);
     PY_TYPE_ADD_CONST(CullPoly, "kHole", plCullPoly::kHole);
     PY_TYPE_ADD_CONST(CullPoly, "kTwoSided", plCullPoly::kTwoSided);
-
-    Py_INCREF(&pyCullPoly_Type);
-    return (PyObject*)&pyCullPoly_Type;
 }
 
 PY_PLASMA_VALUE_IFC_METHODS(CullPoly, plCullPoly)

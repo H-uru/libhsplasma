@@ -38,23 +38,19 @@ PyGetSetDef pyFogEnvironment_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(FogEnvironment, plFogEnvironment, "plFogEnvironment wrapper")
+static PyType_Slot pyFogEnvironment_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plFogEnvironment wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyFogEnvironment_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyFogEnvironment_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(FogEnvironment)
+PY_PLASMA_TYPE_WITH_BASE(FogEnvironment, "plFogEnvironment", KeyedObject, "hsKeyedObject")
 {
-    pyFogEnvironment_Type.tp_new = pyFogEnvironment_new;
-    pyFogEnvironment_Type.tp_getset = pyFogEnvironment_GetSet;
-    pyFogEnvironment_Type.tp_base = &pyKeyedObject_Type;
-    if (PyType_CheckAndReady(&pyFogEnvironment_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(FogEnvironment, "kLinearFog", plFogEnvironment::kLinearFog);
     PY_TYPE_ADD_CONST(FogEnvironment, "kExpFog",    plFogEnvironment::kExpFog);
     PY_TYPE_ADD_CONST(FogEnvironment, "kExp2Fog",   plFogEnvironment::kExp2Fog);
     PY_TYPE_ADD_CONST(FogEnvironment, "kNoFog",     plFogEnvironment::kNoFog);
-
-    Py_INCREF(&pyFogEnvironment_Type);
-    return (PyObject*)&pyFogEnvironment_Type;
 }
 
 PY_PLASMA_IFC_METHODS(FogEnvironment, plFogEnvironment)

@@ -21,17 +21,12 @@
 
 PY_PLASMA_NEW(LayerDepth, plLayerDepth)
 
-PY_PLASMA_TYPE(LayerDepth, plLayerDepth, "plLayerDepth wrapper")
+static PyType_Slot pyLayerDepth_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plLayerDepth wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyLayerDepth_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(LayerDepth)
-{
-    pyLayerDepth_Type.tp_new = pyLayerDepth_new;
-    pyLayerDepth_Type.tp_base = &pyLayer_Type;
-    if (PyType_CheckAndReady(&pyLayerDepth_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyLayerDepth_Type);
-    return (PyObject*)&pyLayerDepth_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(LayerDepth, "plLayerDepth", Layer, "plLayer") { }
 
 PY_PLASMA_IFC_METHODS(LayerDepth, plLayerDepth)

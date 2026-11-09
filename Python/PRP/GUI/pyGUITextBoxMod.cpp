@@ -29,22 +29,19 @@ static PyGetSetDef pyGUITextBoxMod_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(GUITextBoxMod, pfGUITextBoxMod, "pfGUITextBoxMod wrapper")
+static PyType_Slot pyGUITextBoxMod_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "pfGUITextBoxMod wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyGUITextBoxMod_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyGUITextBoxMod_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(GUITextBoxMod)
-{
-    pyGUITextBoxMod_Type.tp_new = pyGUITextBoxMod_new;
-    pyGUITextBoxMod_Type.tp_getset = pyGUITextBoxMod_GetSet;
-    pyGUITextBoxMod_Type.tp_base = &pyGUIControlMod_Type;
-    if (PyType_CheckAndReady(&pyGUITextBoxMod_Type) < 0)
-        return nullptr;
-
-    /* Konstants */
+PY_PLASMA_TYPE_WITH_BASE(
+    GUITextBoxMod, "pfGUITextBoxMod",
+    GUIControlMod, "pfGUIControlMod"
+) {
     PY_TYPE_ADD_CONST(GUITextBoxMod, "kCenterJustify", pfGUITextBoxMod::kCenterJustify);
     PY_TYPE_ADD_CONST(GUITextBoxMod, "kRightJustify", pfGUITextBoxMod::kRightJustify);
-
-    Py_INCREF(&pyGUITextBoxMod_Type);
-    return (PyObject*)&pyGUITextBoxMod_Type;
 }
 
 PY_PLASMA_IFC_METHODS(GUITextBoxMod, pfGUITextBoxMod)

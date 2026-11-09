@@ -21,7 +21,6 @@
 #include "Math/pyGeometry3.h"
 
 PY_PLASMA_NEW(DynaRippleMgr, plDynaRippleMgr)
-PY_PLASMA_TYPE(DynaRippleMgr, plDynaRippleMgr, "plDynaRippleMgr wrapper")
 
 PY_PROPERTY(hsVector3, DynaRippleMgr, initUVW, getInitUVW, setInitUVW)
 PY_PROPERTY(hsVector3, DynaRippleMgr, finalUVW, getFinalUVW, setFinalUVW)
@@ -32,16 +31,13 @@ static PyGetSetDef pyDynaRippleMgr_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE_INIT(DynaRippleMgr)
-{
-    pyDynaRippleMgr_Type.tp_new = pyDynaRippleMgr_new;
-    pyDynaRippleMgr_Type.tp_getset = pyDynaRippleMgr_GetSet;
-    pyDynaRippleMgr_Type.tp_base = &pyDynaDecalMgr_Type;
-    if (PyType_CheckAndReady(&pyDynaRippleMgr_Type) < 0)
-        return nullptr;
+static PyType_Slot pyDynaRippleMgr_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plDynaRippleMgr wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyDynaRippleMgr_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyDynaRippleMgr_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-    Py_INCREF(&pyDynaRippleMgr_Type);
-    return (PyObject*)&pyDynaRippleMgr_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(DynaRippleMgr, "plDynaRippleMgr", DynaDecalMgr, "plDynaDecalMgr") { }
 
 PY_PLASMA_IFC_METHODS(DynaRippleMgr, plDynaRippleMgr)

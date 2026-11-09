@@ -51,18 +51,16 @@ static PyGetSetDef pyVaultTextNoteNode_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(VaultTextNoteNode, plVaultTextNoteNode, "plVaultTextNoteNode wrapper")
+static PyType_Slot pyVaultTextNoteNode_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plVaultTextNoteNode wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyVaultTextNoteNode_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyVaultTextNoteNode_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(VaultTextNoteNode)
-{
-    pyVaultTextNoteNode_Type.tp_new = pyVaultTextNoteNode_new;
-    pyVaultTextNoteNode_Type.tp_getset = pyVaultTextNoteNode_GetSet;
-    pyVaultTextNoteNode_Type.tp_base = &pyVaultNode_Type;
-    if (PyType_CheckAndReady(&pyVaultTextNoteNode_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyVaultTextNoteNode_Type);
-    return (PyObject*)&pyVaultTextNoteNode_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    VaultTextNoteNode, "plVaultTextNoteNode",
+    VaultNode, "plVaultNode"
+) { }
 
 PY_PLASMA_VALUE_IFC_METHODS(VaultTextNoteNode, plVaultTextNoteNode)

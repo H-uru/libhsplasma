@@ -29,19 +29,17 @@ static PyGetSetDef pyG3DSMaxKeyFrame_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(G3DSMaxKeyFrame, hsG3DSMaxKeyFrame, "hsG3DSMaxKeyFrame wrapper")
+static PyType_Slot pyG3DSMaxKeyFrame_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "hsG3DSMaxKeyFrame wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyG3DSMaxKeyFrame_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pyG3DSMaxKeyFrame___init__),
+    PY_TYPE_SLOT(Py_tp_new, pyG3DSMaxKeyFrame_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(G3DSMaxKeyFrame)
-{
-    pyG3DSMaxKeyFrame_Type.tp_init = pyG3DSMaxKeyFrame___init__;
-    pyG3DSMaxKeyFrame_Type.tp_new = pyG3DSMaxKeyFrame_new;
-    pyG3DSMaxKeyFrame_Type.tp_getset = pyG3DSMaxKeyFrame_GetSet;
-    pyG3DSMaxKeyFrame_Type.tp_base = &pyKeyFrame_Type;
-    if (PyType_CheckAndReady(&pyG3DSMaxKeyFrame_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyG3DSMaxKeyFrame_Type);
-    return (PyObject*)&pyG3DSMaxKeyFrame_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    G3DSMaxKeyFrame, "hsG3DSMaxKeyFrame",
+    KeyFrame, "hsKeyFrame"
+) { }
 
 PY_PLASMA_IFC_METHODS(G3DSMaxKeyFrame, hsG3DSMaxKeyFrame)

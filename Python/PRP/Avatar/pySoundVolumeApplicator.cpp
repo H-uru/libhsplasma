@@ -28,19 +28,16 @@ static PyGetSetDef pySoundVolumeApplicator_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(SoundVolumeApplicator, plSoundVolumeApplicator,
-               "plSoundVolumeApplicator wrapper")
+static PyType_Slot pySoundVolumeApplicator_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plSoundVolumeApplicator wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pySoundVolumeApplicator_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pySoundVolumeApplicator_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(SoundVolumeApplicator)
-{
-    pySoundVolumeApplicator_Type.tp_new = pySoundVolumeApplicator_new;
-    pySoundVolumeApplicator_Type.tp_getset = pySoundVolumeApplicator_GetSet;
-    pySoundVolumeApplicator_Type.tp_base = &pyAGApplicator_Type;
-    if (PyType_CheckAndReady(&pySoundVolumeApplicator_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pySoundVolumeApplicator_Type);
-    return (PyObject*)&pySoundVolumeApplicator_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    SoundVolumeApplicator, "plSoundVolumeApplicator",
+    AGApplicator, "plAGApplicator"
+) { }
 
 PY_PLASMA_IFC_METHODS(SoundVolumeApplicator, plSoundVolumeApplicator)

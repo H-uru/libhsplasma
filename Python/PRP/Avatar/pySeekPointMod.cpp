@@ -29,18 +29,16 @@ PyGetSetDef pySeekPointMod_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(SeekPointMod, plSeekPointMod, "plSeekPointMod wrapper")
+static PyType_Slot pySeekPointMod_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plSeekPointMod wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pySeekPointMod_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pySeekPointMod_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(SeekPointMod)
-{
-    pySeekPointMod_Type.tp_new = pySeekPointMod_new;
-    pySeekPointMod_Type.tp_base = &pyMultiModifier_Type;
-    pySeekPointMod_Type.tp_getset = pySeekPointMod_GetSet;
-    if (PyType_CheckAndReady(&pySeekPointMod_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pySeekPointMod_Type);
-    return (PyObject*)&pySeekPointMod_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    SeekPointMod, "plSeekPointMod",
+    MultiModifier, "plMultiModifier"
+) { }
 
 PY_PLASMA_IFC_METHODS(SeekPointMod, plSeekPointMod)

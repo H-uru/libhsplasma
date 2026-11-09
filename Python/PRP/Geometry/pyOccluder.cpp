@@ -121,19 +121,14 @@ static PyGetSetDef pyOccluder_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(Occluder, plOccluder, "plOccluder wrapper")
+static PyType_Slot pyOccluder_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plOccluder wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyOccluder_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyOccluder_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyOccluder_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(Occluder)
-{
-    pyOccluder_Type.tp_new = pyOccluder_new;
-    pyOccluder_Type.tp_methods = pyOccluder_Methods;
-    pyOccluder_Type.tp_getset = pyOccluder_GetSet;
-    pyOccluder_Type.tp_base = &pyObjInterface_Type;
-    if (PyType_CheckAndReady(&pyOccluder_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyOccluder_Type);
-    return (PyObject*)&pyOccluder_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(Occluder, "plOccluder", ObjInterface, "plObjInterface") { }
 
 PY_PLASMA_IFC_METHODS(Occluder, plOccluder)

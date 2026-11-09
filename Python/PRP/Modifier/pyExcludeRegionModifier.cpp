@@ -77,23 +77,20 @@ static PyGetSetDef pyExcludeRegionModifier_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(ExcludeRegionModifier, plExcludeRegionModifier,
-               "plExcludeRegionModifier wrapper")
+static PyType_Slot pyExcludeRegionModifier_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plExcludeRegionModifier wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyExcludeRegionModifier_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyExcludeRegionModifier_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyExcludeRegionModifier_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ExcludeRegionModifier)
-{
-    pyExcludeRegionModifier_Type.tp_new = pyExcludeRegionModifier_new;
-    pyExcludeRegionModifier_Type.tp_methods = pyExcludeRegionModifier_Methods;
-    pyExcludeRegionModifier_Type.tp_getset = pyExcludeRegionModifier_GetSet;
-    pyExcludeRegionModifier_Type.tp_base = &pySingleModifier_Type;
-    if (PyType_CheckAndReady(&pyExcludeRegionModifier_Type) < 0)
-        return nullptr;
-
+PY_PLASMA_TYPE_WITH_BASE(
+    ExcludeRegionModifier, "plExcludeRegionModifier",
+    SingleModifier, "plSingleModifier"
+) {
     PY_TYPE_ADD_CONST(ExcludeRegionModifier, "kBlockCameras",
                       plExcludeRegionModifier::kBlockCameras);
-
-    Py_INCREF(&pyExcludeRegionModifier_Type);
-    return (PyObject*)&pyExcludeRegionModifier_Type;
 }
 
 PY_PLASMA_IFC_METHODS(ExcludeRegionModifier, plExcludeRegionModifier)

@@ -30,26 +30,23 @@ static PyGetSetDef pyMaintainersMarkerModifier_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(MaintainersMarkerModifier, plMaintainersMarkerModifier,
-               "plMaintainersMarkerModifier wrapper")
+static PyType_Slot pyMaintainersMarkerModifier_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plMaintainersMarkerModifier wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyMaintainersMarkerModifier_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyMaintainersMarkerModifier_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(MaintainersMarkerModifier)
-{
-    pyMaintainersMarkerModifier_Type.tp_new = pyMaintainersMarkerModifier_new;
-    pyMaintainersMarkerModifier_Type.tp_getset = pyMaintainersMarkerModifier_GetSet;
-    pyMaintainersMarkerModifier_Type.tp_base = &pyMultiModifier_Type;
-    if (PyType_CheckAndReady(&pyMaintainersMarkerModifier_Type) < 0)
-        return nullptr;
-
+PY_PLASMA_TYPE_WITH_BASE(
+    MaintainersMarkerModifier, "plMaintainersMarkerModifier",
+    MultiModifier, "plMultiModifier"
+) {
     PY_TYPE_ADD_CONST(MaintainersMarkerModifier, "kBroken",
                       plMaintainersMarkerModifier::kBroken);
     PY_TYPE_ADD_CONST(MaintainersMarkerModifier, "kRepaired",
                       plMaintainersMarkerModifier::kRepaired);
     PY_TYPE_ADD_CONST(MaintainersMarkerModifier, "kCalibrated",
                       plMaintainersMarkerModifier::kCalibrated);
-
-    Py_INCREF(&pyMaintainersMarkerModifier_Type);
-    return (PyObject*)&pyMaintainersMarkerModifier_Type;
 }
 
 PY_PLASMA_IFC_METHODS(MaintainersMarkerModifier, plMaintainersMarkerModifier)

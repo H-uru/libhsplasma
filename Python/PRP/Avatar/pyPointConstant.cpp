@@ -21,17 +21,15 @@
 
 PY_PLASMA_NEW(PointConstant, plPointConstant)
 
-PY_PLASMA_TYPE(PointConstant, plPointConstant, "plPointConstant wrapper")
+static PyType_Slot pyPointConstant_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plPointConstant wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyPointConstant_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(PointConstant)
-{
-    pyPointConstant_Type.tp_new = pyPointConstant_new;
-    pyPointConstant_Type.tp_base = &pyPointChannel_Type;
-    if (PyType_CheckAndReady(&pyPointConstant_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyPointConstant_Type);
-    return (PyObject*)&pyPointConstant_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    PointConstant, "plPointConstant",
+    PointChannel, "plPointChannel"
+) { }
 
 PY_PLASMA_IFC_METHODS(PointConstant, plPointConstant)

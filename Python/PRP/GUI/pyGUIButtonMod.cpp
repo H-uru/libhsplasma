@@ -123,18 +123,18 @@ static PyGetSetDef pyGUIButtonMod_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(GUIButtonMod, pfGUIButtonMod, "pfGUIButtonMod wrapper")
+static PyType_Slot pyGUIButtonMod_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "pfGUIButtonMod wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyGUIButtonMod_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyGUIButtonMod_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyGUIButtonMod_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(GUIButtonMod)
-{
-    pyGUIButtonMod_Type.tp_new = pyGUIButtonMod_new;
-    pyGUIButtonMod_Type.tp_methods = pyGUIButtonMod_Methods;
-    pyGUIButtonMod_Type.tp_getset = pyGUIButtonMod_GetSet;
-    pyGUIButtonMod_Type.tp_base = &pyGUIControlMod_Type;
-    if (PyType_CheckAndReady(&pyGUIButtonMod_Type) < 0)
-        return nullptr;
-
-    /* Konstants */
+PY_PLASMA_TYPE_WITH_BASE(
+    GUIButtonMod, "pfGUIButtonMod",
+    GUIControlMod, "pfGUIControlMod"
+) {
     PY_TYPE_ADD_CONST(GUIButtonMod, "kNotifyOnUp", pfGUIButtonMod::kNotifyOnUp);
     PY_TYPE_ADD_CONST(GUIButtonMod, "kNotifyOnDown", pfGUIButtonMod::kNotifyOnDown);
     PY_TYPE_ADD_CONST(GUIButtonMod, "kNotifyOnUpAndDown", pfGUIButtonMod::kNotifyOnUpAndDown);
@@ -142,9 +142,6 @@ PY_PLASMA_TYPE_INIT(GUIButtonMod)
     PY_TYPE_ADD_CONST(GUIButtonMod, "kMouseUp", pfGUIButtonMod::kMouseUp);
     PY_TYPE_ADD_CONST(GUIButtonMod, "kMouseOver", pfGUIButtonMod::kMouseOver);
     PY_TYPE_ADD_CONST(GUIButtonMod, "kMouseOff", pfGUIButtonMod::kMouseOff);
-
-    Py_INCREF(&pyGUIButtonMod_Type);
-    return (PyObject*)&pyGUIButtonMod_Type;
 }
 
 PY_PLASMA_IFC_METHODS(GUIButtonMod, pfGUIButtonMod)
@@ -153,21 +150,18 @@ PY_PLASMA_IFC_METHODS(GUIButtonMod, pfGUIButtonMod)
 /* pyGUIMenuItem */
 PY_PLASMA_NEW(GUIMenuItem, pfGUIMenuItem)
 
-PY_PLASMA_TYPE(GUIMenuItem, pfGUIMenuItem, "pfGUIMenuItem wrapper")
+static PyType_Slot pyGUIMenuItem_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "pfGUIMenuItem wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyGUIMenuItem_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(GUIMenuItem)
-{
-    pyGUIMenuItem_Type.tp_new = pyGUIMenuItem_new;
-    pyGUIMenuItem_Type.tp_base = &pyGUIButtonMod_Type;
-    if (PyType_CheckAndReady(&pyGUIMenuItem_Type) < 0)
-        return nullptr;
-
-    /* Konstants */
+PY_PLASMA_TYPE_WITH_BASE(
+    GUIMenuItem, "pfGUIMenuItem",
+    GUIButtonMod, "pfGUIButtonMod"
+) {
     PY_TYPE_ADD_CONST(GUIMenuItem, "kDrawSubMenuArrow", pfGUIMenuItem::kDrawSubMenuArrow);
     PY_TYPE_ADD_CONST(GUIMenuItem, "kReportHovers", pfGUIMenuItem::kReportHovers);
-
-    Py_INCREF(&pyGUIMenuItem_Type);
-    return (PyObject*)&pyGUIMenuItem_Type;
 }
 
 PY_PLASMA_IFC_METHODS(GUIMenuItem, pfGUIMenuItem)

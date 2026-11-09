@@ -327,18 +327,18 @@ static PyGetSetDef pyGBufferGroup_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(GBufferGroup, plGBufferGroup, "plGBufferGroup wrapper")
+static PyType_Slot pyGBufferGroup_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plGBufferGroup wrapper"),
+    PY_TYPE_SLOT(Py_tp_dealloc, pyGBufferGroup_dealloc),
+    PY_TYPE_SLOT(Py_tp_getset, pyGBufferGroup_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pyGBufferGroup___init__),
+    PY_TYPE_SLOT(Py_tp_methods, pyGBufferGroup_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyGBufferGroup_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(GBufferGroup)
+PY_PLASMA_TYPE_NO_BASE(GBufferGroup, "plGBufferGroup")
 {
-    pyGBufferGroup_Type.tp_dealloc = pyGBufferGroup_dealloc;
-    pyGBufferGroup_Type.tp_init = pyGBufferGroup___init__;
-    pyGBufferGroup_Type.tp_new = pyGBufferGroup_new;
-    pyGBufferGroup_Type.tp_methods = pyGBufferGroup_Methods;
-    pyGBufferGroup_Type.tp_getset = pyGBufferGroup_GetSet;
-    if (PyType_CheckAndReady(&pyGBufferGroup_Type) < 0)
-        return nullptr;
-
     // Formats
     PY_TYPE_ADD_CONST(GBufferGroup, "kUVCountMask", plGBufferGroup::kUVCountMask);
     PY_TYPE_ADD_CONST(GBufferGroup, "kSkinNoWeights", plGBufferGroup::kSkinNoWeights);
@@ -348,9 +348,6 @@ PY_PLASMA_TYPE_INIT(GBufferGroup)
     PY_TYPE_ADD_CONST(GBufferGroup, "kSkinWeightMask", plGBufferGroup::kSkinWeightMask);
     PY_TYPE_ADD_CONST(GBufferGroup, "kSkinIndices", plGBufferGroup::kSkinIndices);
     PY_TYPE_ADD_CONST(GBufferGroup, "kEncoded", plGBufferGroup::kEncoded);
-
-    Py_INCREF(&pyGBufferGroup_Type);
-    return (PyObject*)&pyGBufferGroup_Type;
 }
 
 PY_PLASMA_IFC_METHODS(GBufferGroup, plGBufferGroup)

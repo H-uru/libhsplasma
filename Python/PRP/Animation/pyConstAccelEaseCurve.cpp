@@ -21,18 +21,15 @@
 
 PY_PLASMA_NEW(ConstAccelEaseCurve, plConstAccelEaseCurve)
 
-PY_PLASMA_TYPE(ConstAccelEaseCurve, plConstAccelEaseCurve,
-               "plConstAccelEaseCurve wrapper")
+static PyType_Slot pyConstAccelEaseCurve_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plConstAccelEaseCurve wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyConstAccelEaseCurve_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ConstAccelEaseCurve)
-{
-    pyConstAccelEaseCurve_Type.tp_new = pyConstAccelEaseCurve_new;
-    pyConstAccelEaseCurve_Type.tp_base = &pyATCEaseCurve_Type;
-    if (PyType_CheckAndReady(&pyConstAccelEaseCurve_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyConstAccelEaseCurve_Type);
-    return (PyObject*)&pyConstAccelEaseCurve_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    ConstAccelEaseCurve, "plConstAccelEaseCurve",
+    ATCEaseCurve, "plATCEaseCurve"
+) { }
 
 PY_PLASMA_IFC_METHODS(ConstAccelEaseCurve, plConstAccelEaseCurve)

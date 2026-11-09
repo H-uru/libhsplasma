@@ -31,21 +31,20 @@ static PyGetSetDef pyBoundInterface_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(BoundInterface, plBoundInterface, "plBoundInterface wrapper")
+static PyType_Slot pyBoundInterface_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plBoundInterface wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyBoundInterface_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyBoundInterface_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(BoundInterface)
+PY_PLASMA_TYPE_WITH_BASE(
+    BoundInterface, "plBoundInterface",
+    ObjInterface, "plObjInterface"
+)
 {
-    pyBoundInterface_Type.tp_new = pyBoundInterface_new;
-    pyBoundInterface_Type.tp_getset = pyBoundInterface_GetSet;
-    pyBoundInterface_Type.tp_base = &pyObjInterface_Type;
-    if (PyType_CheckAndReady(&pyBoundInterface_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(BoundInterface, "kDisable", plBoundInterface::kDisable);
     PY_TYPE_ADD_CONST(BoundInterface, "kNumProps", plBoundInterface::kNumProps);
-
-    Py_INCREF(&pyBoundInterface_Type);
-    return (PyObject*)&pyBoundInterface_Type;
 }
 
 PY_PLASMA_IFC_METHODS(BoundInterface, plBoundInterface)

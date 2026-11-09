@@ -21,17 +21,12 @@
 
 PY_PLASMA_NEW(QuatBlend, plQuatBlend)
 
-PY_PLASMA_TYPE(QuatBlend, plQuatBlend, "plQuatBlend wrapper")
+static PyType_Slot pyQuatBlend_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plQuatBlend wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyQuatBlend_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(QuatBlend)
-{
-    pyQuatBlend_Type.tp_new = pyQuatBlend_new;
-    pyQuatBlend_Type.tp_base = &pyQuatChannel_Type;
-    if (PyType_CheckAndReady(&pyQuatBlend_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyQuatBlend_Type);
-    return (PyObject*)&pyQuatBlend_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(QuatBlend, "plQuatBlend", QuatChannel, "plQuatChannel") { }
 
 PY_PLASMA_IFC_METHODS(QuatBlend, plQuatBlend)

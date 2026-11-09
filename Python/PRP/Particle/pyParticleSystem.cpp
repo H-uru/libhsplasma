@@ -328,26 +328,25 @@ static PyGetSetDef pyParticleSystem_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(ParticleSystem, plParticleSystem, "plParticleSystem wrapper")
+static PyType_Slot pyParticleSystem_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plParticleSystem wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyParticleSystem_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyParticleSystem_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyParticleSystem_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ParticleSystem)
+PY_PLASMA_TYPE_WITH_BASE(
+    ParticleSystem, "plParticleSystem",
+    Modifier, "plModifier"
+)
 {
-    pyParticleSystem_Type.tp_new = pyParticleSystem_new;
-    pyParticleSystem_Type.tp_methods = pyParticleSystem_Methods;
-    pyParticleSystem_Type.tp_getset = pyParticleSystem_GetSet;
-    pyParticleSystem_Type.tp_base = &pyModifier_Type;
-    if (PyType_CheckAndReady(&pyParticleSystem_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(ParticleSystem, "kEffectForce", plParticleSystem::kEffectForce);
     PY_TYPE_ADD_CONST(ParticleSystem, "kEffectMisc", plParticleSystem::kEffectMisc);
     PY_TYPE_ADD_CONST(ParticleSystem, "kEffectConstraint", plParticleSystem::kEffectConstraint);
 
     PY_TYPE_ADD_CONST(ParticleSystem, "kParticleSystemAlwaysUpdate",
                       plParticleSystem::kParticleSystemAlwaysUpdate);
-
-    Py_INCREF(&pyParticleSystem_Type);
-    return (PyObject*)&pyParticleSystem_Type;
 }
 
 PY_PLASMA_IFC_METHODS(ParticleSystem, plParticleSystem)

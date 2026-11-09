@@ -39,22 +39,18 @@ static PyGetSetDef pyShadowMaster_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(ShadowMaster, plShadowMaster, "plShadowMaster wrapper")
+static PyType_Slot pyShadowMaster_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plShadowMaster wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyShadowMaster_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyShadowMaster_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ShadowMaster)
+PY_PLASMA_TYPE_WITH_BASE(ShadowMaster, "plShadowMaster", ObjInterface, "plObjInterface")
 {
-    pyShadowMaster_Type.tp_new = pyShadowMaster_new;
-    pyShadowMaster_Type.tp_getset = pyShadowMaster_GetSet;
-    pyShadowMaster_Type.tp_base = &pyObjInterface_Type;
-    if (PyType_CheckAndReady(&pyShadowMaster_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(ShadowMaster, "kDisable", plShadowMaster::kDisable);
     PY_TYPE_ADD_CONST(ShadowMaster, "kSelfShadow", plShadowMaster::kSelfShadow);
     PY_TYPE_ADD_CONST(ShadowMaster, "kNumProps", plShadowMaster::kNumProps);
-
-    Py_INCREF(&pyShadowMaster_Type);
-    return (PyObject*)&pyShadowMaster_Type;
 }
 
 PY_PLASMA_IFC_METHODS(ShadowMaster, plShadowMaster)

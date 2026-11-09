@@ -38,18 +38,16 @@ static PyGetSetDef pyATCEaseCurve_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(ATCEaseCurve, plATCEaseCurve, "plATCEaseCurve wrapper")
+static PyType_Slot pyATCEaseCurve_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plATCEaseCurve wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyATCEaseCurve_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyATCEaseCurve_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ATCEaseCurve)
-{
-    pyATCEaseCurve_Type.tp_new = pyATCEaseCurve_new;
-    pyATCEaseCurve_Type.tp_getset = pyATCEaseCurve_GetSet;
-    pyATCEaseCurve_Type.tp_base = &pyCreatable_Type;
-    if (PyType_CheckAndReady(&pyATCEaseCurve_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyATCEaseCurve_Type);
-    return (PyObject*)&pyATCEaseCurve_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    ATCEaseCurve, "plATCEaseCurve",
+    Creatable, "plCreatable"
+) { }
 
 PY_PLASMA_IFC_METHODS(ATCEaseCurve, plATCEaseCurve)

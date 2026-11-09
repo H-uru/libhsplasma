@@ -56,18 +56,13 @@ PyGetSetDef pyAgeInfoStruct_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(AgeInfoStruct, plAgeInfoStruct, "plAgeInfoStruct wrapper")
+static PyType_Slot pyAgeInfoStruct_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plAgeInfoStruct wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyAgeInfoStruct_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyAgeInfoStruct_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(AgeInfoStruct)
-{
-    pyAgeInfoStruct_Type.tp_new = pyAgeInfoStruct_new;
-    pyAgeInfoStruct_Type.tp_getset = pyAgeInfoStruct_GetSet;
-    pyAgeInfoStruct_Type.tp_base = &pyCreatable_Type;
-    if (PyType_CheckAndReady(&pyAgeInfoStruct_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyAgeInfoStruct_Type);
-    return (PyObject*)&pyAgeInfoStruct_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(AgeInfoStruct, "plAgeInfoStruct", Creatable, "plCreatable") { }
 
 PY_PLASMA_IFC_METHODS(AgeInfoStruct, plAgeInfoStruct)

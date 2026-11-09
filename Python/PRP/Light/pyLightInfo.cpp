@@ -77,17 +77,16 @@ static PyGetSetDef pyLightInfo_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(LightInfo, plLightInfo, "plLightInfo wrapper")
+static PyType_Slot pyLightInfo_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plLightInfo wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyLightInfo_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyLightInfo_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyLightInfo_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(LightInfo)
+PY_PLASMA_TYPE_WITH_BASE(LightInfo, "plLightInfo", ObjInterface, "plObjInterface")
 {
-    pyLightInfo_Type.tp_new = pyLightInfo_new;
-    pyLightInfo_Type.tp_methods = pyLightInfo_Methods;
-    pyLightInfo_Type.tp_getset = pyLightInfo_GetSet;
-    pyLightInfo_Type.tp_base = &pyObjInterface_Type;
-    if (PyType_CheckAndReady(&pyLightInfo_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(LightInfo, "kLPObsolete", plLightInfo::kLPObsolete);
     PY_TYPE_ADD_CONST(LightInfo, "kLPCastShadows", plLightInfo::kLPCastShadows);
     PY_TYPE_ADD_CONST(LightInfo, "kLPMovable", plLightInfo::kLPMovable);
@@ -98,9 +97,6 @@ PY_PLASMA_TYPE_INIT(LightInfo)
     PY_TYPE_ADD_CONST(LightInfo, "kLPShadowOnly", plLightInfo::kLPShadowOnly);
     PY_TYPE_ADD_CONST(LightInfo, "kLPShadowLightGroup", plLightInfo::kLPShadowLightGroup);
     PY_TYPE_ADD_CONST(LightInfo, "kLPForceProj", plLightInfo::kLPForceProj);
-
-    Py_INCREF(&pyLightInfo_Type);
-    return (PyObject*)&pyLightInfo_Type;
 }
 
 PY_PLASMA_IFC_METHODS(LightInfo, plLightInfo)

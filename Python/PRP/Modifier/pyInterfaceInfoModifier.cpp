@@ -73,20 +73,17 @@ static PyGetSetDef pyInterfaceInfoModifier_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(InterfaceInfoModifier, plInterfaceInfoModifier,
-               "plInterfaceInfoModifier wrapper")
+static PyType_Slot pyInterfaceInfoModifier_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plInterfaceInfoModifier wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyInterfaceInfoModifier_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyInterfaceInfoModifier_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyInterfaceInfoModifier_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(InterfaceInfoModifier)
-{
-    pyInterfaceInfoModifier_Type.tp_new = pyInterfaceInfoModifier_new;
-    pyInterfaceInfoModifier_Type.tp_methods = pyInterfaceInfoModifier_Methods;
-    pyInterfaceInfoModifier_Type.tp_getset = pyInterfaceInfoModifier_GetSet;
-    pyInterfaceInfoModifier_Type.tp_base = &pySingleModifier_Type;
-    if (PyType_CheckAndReady(&pyInterfaceInfoModifier_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyInterfaceInfoModifier_Type);
-    return (PyObject*)&pyInterfaceInfoModifier_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    InterfaceInfoModifier, "plInterfaceInfoModifier",
+    SingleModifier, "plSingleModifier"
+) { }
 
 PY_PLASMA_IFC_METHODS(InterfaceInfoModifier, plInterfaceInfoModifier)

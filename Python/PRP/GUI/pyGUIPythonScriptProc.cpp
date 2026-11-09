@@ -20,18 +20,15 @@
 
 PY_PLASMA_NEW(GUIPythonScriptProc, pfGUIPythonScriptProc)
 
-PY_PLASMA_TYPE(GUIPythonScriptProc, pfGUIPythonScriptProc,
-               "pfGUIPythonScriptProc wrapper")
+static PyType_Slot pyGUIPythonScriptProc_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "pfGUIPythonScriptProc wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyGUIPythonScriptProc_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(GUIPythonScriptProc)
-{
-    pyGUIPythonScriptProc_Type.tp_new = pyGUIPythonScriptProc_new;
-    pyGUIPythonScriptProc_Type.tp_base = &pyGUICtrlProcWriteableObject_Type;
-    if (PyType_CheckAndReady(&pyGUIPythonScriptProc_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyGUIPythonScriptProc_Type);
-    return (PyObject*)&pyGUIPythonScriptProc_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    GUIPythonScriptProc, "pfGUIPythonScriptProc",
+    GUICtrlProcWriteableObject, "pfGUICtrlProcWriteableObject"
+) { }
 
 PY_PLASMA_IFC_METHODS(GUIPythonScriptProc, pfGUIPythonScriptProc)

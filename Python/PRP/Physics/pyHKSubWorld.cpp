@@ -29,18 +29,16 @@ static PyGetSetDef pyHKSubWorld_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(HKSubWorld, plHKSubWorld, "plHKSubWorld wrapper")
+static PyType_Slot pyHKSubWorld_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plHKSubWorld wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyHKSubWorld_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyHKSubWorld_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(HKSubWorld)
-{
-    pyHKSubWorld_Type.tp_new = pyHKSubWorld_new;
-    pyHKSubWorld_Type.tp_getset = pyHKSubWorld_GetSet;
-    pyHKSubWorld_Type.tp_base = &pyObjInterface_Type;
-    if (PyType_CheckAndReady(&pyHKSubWorld_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyHKSubWorld_Type);
-    return (PyObject*)&pyHKSubWorld_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    HKSubWorld, "plHKSubWorld",
+    ObjInterface, "plObjInterface"
+) { }
 
 PY_PLASMA_IFC_METHODS(HKSubWorld, plHKSubWorld)

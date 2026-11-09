@@ -423,20 +423,16 @@ static PyGetSetDef pyStream_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(Stream, hsStream, "hsStream wrapper")
+static PyType_Slot pyStream_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "hsStream wrapper"),
+    PY_TYPE_SLOT(Py_tp_dealloc, pyStream_dealloc),
+    PY_TYPE_SLOT(Py_tp_getset, pyStream_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pyStream___init__),
+    PY_TYPE_SLOT(Py_tp_methods, pyStream_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyStream_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(Stream)
-{
-    pyStream_Type.tp_dealloc = pyStream_dealloc;
-    pyStream_Type.tp_init = pyStream___init__;
-    pyStream_Type.tp_new = pyStream_new;
-    pyStream_Type.tp_methods = pyStream_Methods;
-    pyStream_Type.tp_getset = pyStream_GetSet;
-    if (PyType_CheckAndReady(&pyStream_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyStream_Type);
-    return (PyObject*)&pyStream_Type;
-}
+PY_PLASMA_TYPE_NO_BASE(Stream, "hsStream") { }
 
 PY_PLASMA_IFC_METHODS(Stream, hsStream)

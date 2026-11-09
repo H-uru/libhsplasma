@@ -182,19 +182,19 @@ static PyGetSetDef pyColorRGBA_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(ColorRGBA, hsColorRGBA, "hsColorRGBA wrapper")
+static PyType_Slot pyColorRGBA_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "hsColorRGBA wrapper"),
+    PY_TYPE_SLOT(Py_tp_dealloc, pyColorRGBA_dealloc),
+    PY_TYPE_SLOT(Py_tp_getset, pyColorRGBA_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pyColorRGBA___init__),
+    PY_TYPE_SLOT(Py_tp_methods, pyColorRGBA_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyColorRGBA_new),
+    PY_TYPE_SLOT(Py_tp_repr, pyColorRGBA_repr),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ColorRGBA)
+PY_PLASMA_TYPE_NO_BASE(ColorRGBA, "hsColorRGBA")
 {
-    pyColorRGBA_Type.tp_dealloc = pyColorRGBA_dealloc;
-    pyColorRGBA_Type.tp_init = pyColorRGBA___init__;
-    pyColorRGBA_Type.tp_new = pyColorRGBA_new;
-    pyColorRGBA_Type.tp_repr = pyColorRGBA_repr;
-    pyColorRGBA_Type.tp_methods = pyColorRGBA_Methods;
-    pyColorRGBA_Type.tp_getset = pyColorRGBA_GetSet;
-    if (PyType_CheckAndReady(&pyColorRGBA_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(ColorRGBA, "kBlack", hsColorRGBA::kBlack);
     PY_TYPE_ADD_CONST(ColorRGBA, "kWhite", hsColorRGBA::kWhite);
     PY_TYPE_ADD_CONST(ColorRGBA, "kRed", hsColorRGBA::kRed);
@@ -205,9 +205,6 @@ PY_PLASMA_TYPE_INIT(ColorRGBA)
     PY_TYPE_ADD_CONST(ColorRGBA, "kCyan", hsColorRGBA::kCyan);
     PY_TYPE_ADD_CONST(ColorRGBA, "kGray", hsColorRGBA::kGray);
     PY_TYPE_ADD_CONST(ColorRGBA, "kNone", hsColorRGBA::kNone);
-
-    Py_INCREF(&pyColorRGBA_Type);
-    return (PyObject*)&pyColorRGBA_Type;
 }
 
 PY_PLASMA_VALUE_IFC_METHODS(ColorRGBA, hsColorRGBA)

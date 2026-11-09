@@ -31,18 +31,16 @@ static PyGetSetDef pyGUIValueCtrl_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(GUIValueCtrl, pfGUIValueCtrl, "pfGUIValueCtrl wrapper")
+static PyType_Slot pyGUIValueCtrl_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "pfGUIValueCtrl wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyGUIValueCtrl_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyGUIValueCtrl_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(GUIValueCtrl)
-{
-    pyGUIValueCtrl_Type.tp_new = pyGUIValueCtrl_new;
-    pyGUIValueCtrl_Type.tp_getset = pyGUIValueCtrl_GetSet;
-    pyGUIValueCtrl_Type.tp_base = &pyGUIControlMod_Type;
-    if (PyType_CheckAndReady(&pyGUIValueCtrl_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyGUIValueCtrl_Type);
-    return (PyObject*)&pyGUIValueCtrl_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    GUIValueCtrl, "pfGUIValueCtrl",
+    GUIControlMod, "pfGUIControlMod"
+) { }
 
 PY_PLASMA_IFC_METHODS(GUIValueCtrl, pfGUIValueCtrl)

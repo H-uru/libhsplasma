@@ -28,18 +28,16 @@ static PyGetSetDef pyCallbackEventData_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(CallbackEventData, proCallbackEventData, "proCallbackEventData wrapper")
+static PyType_Slot pyCallbackEventData_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "proCallbackEventData wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyCallbackEventData_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyCallbackEventData_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(CallbackEventData)
-{
-    pyCallbackEventData_Type.tp_new = pyCallbackEventData_new;
-    pyCallbackEventData_Type.tp_getset = pyCallbackEventData_GetSet;
-    pyCallbackEventData_Type.tp_base = &pyEventData_Type;
-    if (PyType_CheckAndReady(&pyCallbackEventData_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyCallbackEventData_Type);
-    return (PyObject*)&pyCallbackEventData_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    CallbackEventData, "proCallbackEventData",
+    EventData, "proEventData"
+) { }
 
 PY_PLASMA_IFC_METHODS(CallbackEventData, proCallbackEventData)

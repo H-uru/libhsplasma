@@ -32,18 +32,16 @@ static PyGetSetDef pyBoundsOriented_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(BoundsOriented, hsBoundsOriented, "hsBoundsOriented wrapper")
+static PyType_Slot pyBoundsOriented_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "hsBoundsOriented wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyBoundsOriented_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyBoundsOriented_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(BoundsOriented)
-{
-    pyBoundsOriented_Type.tp_new = pyBoundsOriented_new;
-    pyBoundsOriented_Type.tp_getset = pyBoundsOriented_GetSet;
-    pyBoundsOriented_Type.tp_base = &pyBounds_Type;
-    if (PyType_CheckAndReady(&pyBoundsOriented_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyBoundsOriented_Type);
-    return (PyObject*)&pyBoundsOriented_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    BoundsOriented, "hsBoundsOriented",
+    Bounds, "hsBounds"
+) { }
 
 PY_PLASMA_VALUE_IFC_METHODS(BoundsOriented, hsBoundsOriented)

@@ -21,7 +21,6 @@
 #include "Math/pyGeometry3.h"
 
 PY_PLASMA_NEW(DynaWakeMgr, plDynaWakeMgr)
-PY_PLASMA_TYPE(DynaWakeMgr, plDynaWakeMgr, "plDynaWakeMgr wrapper")
 
 PY_PROPERTY(hsVector3, DynaWakeMgr, defaultDir, getDefaultDir, setDefaultDir)
 
@@ -56,16 +55,13 @@ static PyGetSetDef pyDynaWakeMgr_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE_INIT(DynaWakeMgr)
-{
-    pyDynaWakeMgr_Type.tp_new = pyDynaWakeMgr_new;
-    pyDynaWakeMgr_Type.tp_getset = pyDynaWakeMgr_GetSet;
-    pyDynaWakeMgr_Type.tp_base = &pyDynaRippleMgr_Type;
-    if (PyType_CheckAndReady(&pyDynaWakeMgr_Type) < 0)
-        return nullptr;
+static PyType_Slot pyDynaWakeMgr_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plDynaWakeMgr wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyDynaWakeMgr_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyDynaWakeMgr_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-    Py_INCREF(&pyDynaWakeMgr_Type);
-    return (PyObject*)&pyDynaWakeMgr_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(DynaWakeMgr, "plDynaWakeMgr", DynaRippleMgr, "plDynaRippleMgr") { }
 
 PY_PLASMA_IFC_METHODS(DynaWakeMgr, plDynaWakeMgr)

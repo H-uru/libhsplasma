@@ -21,18 +21,15 @@
 
 PY_PLASMA_NEW(SpotOuterApplicator, plSpotOuterApplicator)
 
-PY_PLASMA_TYPE(SpotOuterApplicator, plSpotOuterApplicator,
-               "plSpotOuterApplicator wrapper")
+static PyType_Slot pySpotOuterApplicator_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plSpotOuterApplicator wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pySpotOuterApplicator_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(SpotOuterApplicator)
-{
-    pySpotOuterApplicator_Type.tp_new = pySpotOuterApplicator_new;
-    pySpotOuterApplicator_Type.tp_base = &pyAGApplicator_Type;
-    if (PyType_CheckAndReady(&pySpotOuterApplicator_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pySpotOuterApplicator_Type);
-    return (PyObject*)&pySpotOuterApplicator_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    SpotOuterApplicator, "plSpotOuterApplicator",
+    AGApplicator, "plAGApplicator"
+) { }
 
 PY_PLASMA_IFC_METHODS(SpotOuterApplicator, plSpotOuterApplicator)

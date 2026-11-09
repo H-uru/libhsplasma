@@ -72,19 +72,17 @@ static PyGetSetDef pyCameraRegionDetector_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(CameraRegionDetector, plCameraRegionDetector, "plCameraRegionDetector wrapper")
+static PyType_Slot pyCameraRegionDetector_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plCameraRegionDetector wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyCameraRegionDetector_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyCameraRegionDetector_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyCameraRegionDetector_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(CameraRegionDetector)
-{
-    pyCameraRegionDetector_Type.tp_new = pyCameraRegionDetector_new;
-    pyCameraRegionDetector_Type.tp_methods = pyCameraRegionDetector_Methods;
-    pyCameraRegionDetector_Type.tp_getset = pyCameraRegionDetector_GetSet;
-    pyCameraRegionDetector_Type.tp_base = &pyObjectInVolumeDetector_Type;
-    if (PyType_CheckAndReady(&pyCameraRegionDetector_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyCameraRegionDetector_Type);
-    return (PyObject*)&pyCameraRegionDetector_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    CameraRegionDetector, "plCameraRegionDetector",
+    ObjectInVolumeDetector, "plObjectInVolumeDetector"
+) { }
 
 PY_PLASMA_IFC_METHODS(CameraRegionDetector, plCameraRegionDetector)

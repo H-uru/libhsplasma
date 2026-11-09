@@ -104,25 +104,21 @@ PyGetSetDef pyAgeLinkStruct_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(AgeLinkStruct, plAgeLinkStruct, "plAgeLinkStruct wrapper")
+static PyType_Slot pyAgeLinkStruct_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plAgeLinkStruct wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyAgeLinkStruct_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyAgeLinkStruct_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(AgeLinkStruct)
+PY_PLASMA_TYPE_WITH_BASE(AgeLinkStruct, "plAgeLinkStruct", Creatable, "plCreatable")
 {
-    pyAgeLinkStruct_Type.tp_new = pyAgeLinkStruct_new;
-    pyAgeLinkStruct_Type.tp_getset = pyAgeLinkStruct_GetSet;
-    pyAgeLinkStruct_Type.tp_base = &pyCreatable_Type;
-    if (PyType_CheckAndReady(&pyAgeLinkStruct_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(AgeLinkStruct, "kBasicLink", plAgeLinkStruct::kBasicLink);
     PY_TYPE_ADD_CONST(AgeLinkStruct, "kOriginalBook", plAgeLinkStruct::kOriginalBook);
     PY_TYPE_ADD_CONST(AgeLinkStruct, "kSubAgeBook", plAgeLinkStruct::kSubAgeBook);
     PY_TYPE_ADD_CONST(AgeLinkStruct, "kOwnedBook", plAgeLinkStruct::kOwnedBook);
     PY_TYPE_ADD_CONST(AgeLinkStruct, "kVisitBook", plAgeLinkStruct::kVisitBook);
     PY_TYPE_ADD_CONST(AgeLinkStruct, "kChildAgeBook", plAgeLinkStruct::kChildAgeBook);
-
-    Py_INCREF(&pyAgeLinkStruct_Type);
-    return (PyObject*)&pyAgeLinkStruct_Type;
 }
 
 PY_PLASMA_IFC_METHODS(AgeLinkStruct, plAgeLinkStruct)

@@ -31,20 +31,17 @@ static PyGetSetDef pySimplePosController_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(SimplePosController, plSimplePosController,
-               "plSimplePosController wrapper")
+static PyType_Slot pySimplePosController_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plSimplePosController wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pySimplePosController_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pySimplePosController___init__),
+    PY_TYPE_SLOT(Py_tp_new, pySimplePosController_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(SimplePosController)
-{
-    pySimplePosController_Type.tp_init = pySimplePosController___init__;
-    pySimplePosController_Type.tp_new = pySimplePosController_new;
-    pySimplePosController_Type.tp_getset = pySimplePosController_GetSet;
-    pySimplePosController_Type.tp_base = &pyPosController_Type;
-    if (PyType_CheckAndReady(&pySimplePosController_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pySimplePosController_Type);
-    return (PyObject*)&pySimplePosController_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    SimplePosController, "plSimplePosController",
+    PosController, "plPosController"
+) { }
 
 PY_PLASMA_IFC_METHODS(SimplePosController, plSimplePosController)

@@ -22,19 +22,16 @@
 PY_PLASMA_EMPTY_INIT(ScaleValueController)
 PY_PLASMA_NEW(ScaleValueController, plScaleValueController)
 
-PY_PLASMA_TYPE(ScaleValueController, plScaleValueController,
-               "plScaleValueController wrapper")
+static PyType_Slot pyScaleValueController_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plScaleValueController wrapper"),
+    PY_TYPE_SLOT(Py_tp_init, pyScaleValueController___init__),
+    PY_TYPE_SLOT(Py_tp_new, pyScaleValueController_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ScaleValueController)
-{
-    pyScaleValueController_Type.tp_init = pyScaleValueController___init__;
-    pyScaleValueController_Type.tp_new = pyScaleValueController_new;
-    pyScaleValueController_Type.tp_base = &pyLeafController_Type;
-    if (PyType_CheckAndReady(&pyScaleValueController_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyScaleValueController_Type);
-    return (PyObject*)&pyScaleValueController_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    ScaleValueController, "plScaleValueController",
+    LeafController, "plLeafController"
+) { }
 
 PY_PLASMA_IFC_METHODS(ScaleValueController, plScaleValueController)

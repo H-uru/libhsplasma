@@ -653,20 +653,16 @@ static PyGetSetDef pyResManager_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(ResManager, plResManager, "Resource Manager")
+static PyType_Slot pyResManager_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "Resource Manager"),
+    PY_TYPE_SLOT(Py_tp_dealloc, pyResManager_dealloc),
+    PY_TYPE_SLOT(Py_tp_getset, pyResManager_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pyResManager___init__),
+    PY_TYPE_SLOT(Py_tp_methods, pyResManager_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyResManager_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ResManager)
-{
-    pyResManager_Type.tp_dealloc = pyResManager_dealloc;
-    pyResManager_Type.tp_init = pyResManager___init__;
-    pyResManager_Type.tp_new = pyResManager_new;
-    pyResManager_Type.tp_methods = pyResManager_Methods;
-    pyResManager_Type.tp_getset = pyResManager_GetSet;
-    if (PyType_CheckAndReady(&pyResManager_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyResManager_Type);
-    return (PyObject*)&pyResManager_Type;
-}
+PY_PLASMA_TYPE_NO_BASE(ResManager, "plResManager") { }
 
 PY_PLASMA_IFC_METHODS(ResManager, plResManager)

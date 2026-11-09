@@ -37,20 +37,17 @@ static PyGetSetDef pyCompoundRotController_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(CompoundRotController, plCompoundRotController,
-               "plCompoundRotController wrapper")
+static PyType_Slot pyCompoundRotController_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plCompoundRotController wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyCompoundRotController_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pyCompoundRotController___init__),
+    PY_TYPE_SLOT(Py_tp_new, pyCompoundRotController_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(CompoundRotController)
-{
-    pyCompoundRotController_Type.tp_init = pyCompoundRotController___init__;
-    pyCompoundRotController_Type.tp_new = pyCompoundRotController_new;
-    pyCompoundRotController_Type.tp_getset = pyCompoundRotController_GetSet;
-    pyCompoundRotController_Type.tp_base = &pyRotController_Type;
-    if (PyType_CheckAndReady(&pyCompoundRotController_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyCompoundRotController_Type);
-    return (PyObject*)&pyCompoundRotController_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    CompoundRotController, "plCompoundRotController",
+    RotController, "plRotController"
+) { }
 
 PY_PLASMA_IFC_METHODS(CompoundRotController, plCompoundRotController)

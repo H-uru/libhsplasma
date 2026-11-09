@@ -33,24 +33,23 @@ PyGetSetDef pySoftVolume_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(SoftVolume, plSoftVolume, "plSoftVolume wrapper")
+static PyType_Slot pySoftVolume_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plSoftVolume wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pySoftVolume_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pySoftVolume_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(SoftVolume)
+PY_PLASMA_TYPE_WITH_BASE(
+    SoftVolume, "plSoftVolume",
+    ObjInterface, "plObjInterface"
+)
 {
-    pySoftVolume_Type.tp_new = pySoftVolume_new;
-    pySoftVolume_Type.tp_getset = pySoftVolume_GetSet;
-    pySoftVolume_Type.tp_base = &pyObjInterface_Type;
-    if (PyType_CheckAndReady(&pySoftVolume_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(SoftVolume, "kListenNone", plSoftVolume::kListenNone);
     PY_TYPE_ADD_CONST(SoftVolume, "kListenCheck", plSoftVolume::kListenCheck);
     PY_TYPE_ADD_CONST(SoftVolume, "kListenPosSet", plSoftVolume::kListenPosSet);
     PY_TYPE_ADD_CONST(SoftVolume, "kListenDirty", plSoftVolume::kListenDirty);
     PY_TYPE_ADD_CONST(SoftVolume, "kListenRegistered", plSoftVolume::kListenRegistered);
-
-    Py_INCREF(&pySoftVolume_Type);
-    return (PyObject*)&pySoftVolume_Type;
 }
 
 PY_PLASMA_IFC_METHODS(SoftVolume, plSoftVolume)

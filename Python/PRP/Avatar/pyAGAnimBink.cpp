@@ -32,18 +32,13 @@ static PyGetSetDef pyAGAnimBink_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(AGAnimBink, plAGAnimBink, "plAGAnimBink wrapper")
+static PyType_Slot pyAGAnimBink_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plAGAnimBink wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyAGAnimBink_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyAGAnimBink_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(AGAnimBink)
-{
-    pyAGAnimBink_Type.tp_new = pyAGAnimBink_new;
-    pyAGAnimBink_Type.tp_getset = pyAGAnimBink_GetSet;
-    pyAGAnimBink_Type.tp_base = &pyATCAnim_Type;
-    if (PyType_CheckAndReady(&pyAGAnimBink_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyAGAnimBink_Type);
-    return (PyObject*)&pyAGAnimBink_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(AGAnimBink, "plAGAnimBink", ATCAnim, "plATCAnim") { }
 
 PY_PLASMA_IFC_METHODS(AGAnimBink, plAGAnimBink)

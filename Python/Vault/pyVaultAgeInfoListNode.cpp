@@ -18,17 +18,15 @@
 
 PY_PLASMA_VALUE_NEW(VaultAgeInfoListNode, plVaultAgeInfoListNode)
 
-PY_PLASMA_TYPE(VaultAgeInfoListNode, plVaultAgeInfoListNode, "plVaultAgeInfoListNode wrapper")
+static PyType_Slot pyVaultAgeInfoListNode_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plVaultAgeInfoListNode wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyVaultAgeInfoListNode_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(VaultAgeInfoListNode)
-{
-    pyVaultAgeInfoListNode_Type.tp_new = pyVaultAgeInfoListNode_new;
-    pyVaultAgeInfoListNode_Type.tp_base = &pyVaultFolderNode_Type;
-    if (PyType_CheckAndReady(&pyVaultAgeInfoListNode_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyVaultAgeInfoListNode_Type);
-    return (PyObject*)&pyVaultAgeInfoListNode_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    VaultAgeInfoListNode, "plVaultAgeInfoListNode",
+    VaultFolderNode, "plVaultFolderNode"
+) { }
 
 PY_PLASMA_VALUE_IFC_METHODS(VaultAgeInfoListNode, plVaultAgeInfoListNode)

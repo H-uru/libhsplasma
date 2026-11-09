@@ -34,18 +34,16 @@ static PyGetSetDef pyAGApplicator_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(AGApplicator, plAGApplicator, "plAGApplicator wrapper")
+static PyType_Slot pyAGApplicator_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plAGApplicator wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyAGApplicator_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyAGApplicator_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(AGApplicator)
-{
-    pyAGApplicator_Type.tp_new = pyAGApplicator_new;
-    pyAGApplicator_Type.tp_getset = pyAGApplicator_GetSet;
-    pyAGApplicator_Type.tp_base = &pyCreatable_Type;
-    if (PyType_CheckAndReady(&pyAGApplicator_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyAGApplicator_Type);
-    return (PyObject*)&pyAGApplicator_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    AGApplicator, "plAGApplicator",
+    Creatable, "plCreatable"
+) { }
 
 PY_PLASMA_IFC_METHODS(AGApplicator, plAGApplicator)

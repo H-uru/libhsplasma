@@ -51,19 +51,14 @@ static PyGetSetDef pyEAXSourceSettings_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(EAXSourceSettings, plEAXSourceSettings,
-    "plEAXSourceSettings wrapper")
+static PyType_Slot pyEAXSourceSettings_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plEAXSourceSettings wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyEAXSourceSettings_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyEAXSourceSettings_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(EAXSourceSettings)
-{
-    pyEAXSourceSettings_Type.tp_new = pyEAXSourceSettings_new;
-    pyEAXSourceSettings_Type.tp_getset = pyEAXSourceSettings_GetSet;
-    if (PyType_CheckAndReady(&pyEAXSourceSettings_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyEAXSourceSettings_Type);
-    return (PyObject*)&pyEAXSourceSettings_Type;
-}
+PY_PLASMA_TYPE_NO_BASE(EAXSourceSettings, "plEAXSourceSettings") { }
 
 PY_PLASMA_IFC_METHODS(EAXSourceSettings, plEAXSourceSettings)
 
@@ -96,19 +91,14 @@ static PyGetSetDef pyEAXSourceSoftSettings_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(EAXSourceSoftSettings, plEAXSourceSoftSettings,
-    "plEAXSourceSoftSettings wrapper")
+static PyType_Slot pyEAXSourceSoftSettings_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plEAXSourceSoftSettings wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyEAXSourceSoftSettings_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyEAXSourceSoftSettings_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyEAXSourceSoftSettings_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(EAXSourceSoftSettings)
-{
-    pyEAXSourceSoftSettings_Type.tp_new = pyEAXSourceSoftSettings_new;
-    pyEAXSourceSoftSettings_Type.tp_methods = pyEAXSourceSoftSettings_Methods;
-    pyEAXSourceSoftSettings_Type.tp_getset = pyEAXSourceSoftSettings_GetSet;
-    if (PyType_CheckAndReady(&pyEAXSourceSoftSettings_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyEAXSourceSoftSettings_Type);
-    return (PyObject*)&pyEAXSourceSoftSettings_Type;
-}
+PY_PLASMA_TYPE_NO_BASE(EAXSourceSoftSettings, "plEAXSourceSoftSettings") { }
 
 PY_PLASMA_IFC_METHODS(EAXSourceSoftSettings, plEAXSourceSoftSettings)

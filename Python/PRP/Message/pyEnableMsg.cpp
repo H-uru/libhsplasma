@@ -71,16 +71,15 @@ static PyMethodDef pyEnableMsg_Methods[] = {
     PY_METHOD_TERMINATOR
 };
 
-PY_PLASMA_TYPE(EnableMsg, plEnableMsg, "plEnableMsg wrapper")
+static PyType_Slot pyEnableMsg_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plEnableMsg wrapper"),
+    PY_TYPE_SLOT(Py_tp_methods, pyEnableMsg_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyEnableMsg_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(EnableMsg)
+PY_PLASMA_TYPE_WITH_BASE(EnableMsg, "plEnableMsg", Message, "plMessage")
 {
-    pyEnableMsg_Type.tp_new = pyEnableMsg_new;
-    pyEnableMsg_Type.tp_methods = pyEnableMsg_Methods;
-    pyEnableMsg_Type.tp_base = &pyMessage_Type;
-    if (PyType_CheckAndReady(&pyEnableMsg_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(EnableMsg, "kDisable", plEnableMsg::kDisable);
     PY_TYPE_ADD_CONST(EnableMsg, "kEnable", plEnableMsg::kEnable);
     PY_TYPE_ADD_CONST(EnableMsg, "kDrawable", plEnableMsg::kDrawable);
@@ -88,9 +87,6 @@ PY_PLASMA_TYPE_INIT(EnableMsg)
     PY_TYPE_ADD_CONST(EnableMsg, "kAudible", plEnableMsg::kAudible);
     PY_TYPE_ADD_CONST(EnableMsg, "kAll", plEnableMsg::kAll);
     PY_TYPE_ADD_CONST(EnableMsg, "kByType", plEnableMsg::kByType);
-
-    Py_INCREF(&pyEnableMsg_Type);
-    return (PyObject*)&pyEnableMsg_Type;
 }
 
 PY_PLASMA_IFC_METHODS(EnableMsg, plEnableMsg)

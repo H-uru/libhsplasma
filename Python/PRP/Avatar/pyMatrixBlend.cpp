@@ -21,17 +21,15 @@
 
 PY_PLASMA_NEW(MatrixBlend, plMatrixBlend)
 
-PY_PLASMA_TYPE(MatrixBlend, plMatrixBlend, "plMatrixBlend wrapper")
+static PyType_Slot pyMatrixBlend_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plMatrixBlend wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyMatrixBlend_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(MatrixBlend)
-{
-    pyMatrixBlend_Type.tp_new = pyMatrixBlend_new;
-    pyMatrixBlend_Type.tp_base = &pyMatrixChannel_Type;
-    if (PyType_CheckAndReady(&pyMatrixBlend_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyMatrixBlend_Type);
-    return (PyObject*)&pyMatrixBlend_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    MatrixBlend, "plMatrixBlend",
+    MatrixChannel, "plMatrixChannel"
+) { }
 
 PY_PLASMA_IFC_METHODS(MatrixBlend, plMatrixBlend)

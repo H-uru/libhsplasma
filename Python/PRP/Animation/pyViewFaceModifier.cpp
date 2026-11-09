@@ -43,16 +43,18 @@ static PyGetSetDef pyViewFaceModifier_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(ViewFaceModifier, plViewFaceModifier, "plViewFaceModifier wrapper")
+static PyType_Slot pyViewFaceModifier_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plViewFaceModifier wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyViewFaceModifier_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyViewFaceModifier_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ViewFaceModifier)
+PY_PLASMA_TYPE_WITH_BASE(
+    ViewFaceModifier, "plViewFaceModifier",
+    SingleModifier, "plSingleModifier"
+)
 {
-    pyViewFaceModifier_Type.tp_new = pyViewFaceModifier_new;
-    pyViewFaceModifier_Type.tp_getset = pyViewFaceModifier_GetSet;
-    pyViewFaceModifier_Type.tp_base = &pySingleModifier_Type;
-    if (PyType_CheckAndReady(&pyViewFaceModifier_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(ViewFaceModifier, "kPivotFace", plViewFaceModifier::kPivotFace);
     PY_TYPE_ADD_CONST(ViewFaceModifier, "kPivotFavorY", plViewFaceModifier::kPivotFavorY);
     PY_TYPE_ADD_CONST(ViewFaceModifier, "kPivotY", plViewFaceModifier::kPivotY);
@@ -65,9 +67,6 @@ PY_PLASMA_TYPE_INIT(ViewFaceModifier)
     PY_TYPE_ADD_CONST(ViewFaceModifier, "kOffset", plViewFaceModifier::kOffset);
     PY_TYPE_ADD_CONST(ViewFaceModifier, "kOffsetLocal", plViewFaceModifier::kOffsetLocal);
     PY_TYPE_ADD_CONST(ViewFaceModifier, "kMaxBounds", plViewFaceModifier::kMaxBounds);
-
-    Py_INCREF(&pyViewFaceModifier_Type);
-    return (PyObject*)&pyViewFaceModifier_Type;
 }
 
 PY_PLASMA_IFC_METHODS(ViewFaceModifier, plViewFaceModifier)

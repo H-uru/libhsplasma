@@ -25,18 +25,16 @@ static PyGetSetDef pyVaultSystemNode_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(VaultSystemNode, plVaultSystemNode, "plVaultSystemNode wrapper")
+static PyType_Slot pyVaultSystemNode_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plVaultSystemNode wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyVaultSystemNode_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyVaultSystemNode_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(VaultSystemNode)
-{
-    pyVaultSystemNode_Type.tp_new = pyVaultSystemNode_new;
-    pyVaultSystemNode_Type.tp_getset = pyVaultSystemNode_GetSet;
-    pyVaultSystemNode_Type.tp_base = &pyVaultNode_Type;
-    if (PyType_CheckAndReady(&pyVaultSystemNode_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyVaultSystemNode_Type);
-    return (PyObject*)&pyVaultSystemNode_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    VaultSystemNode, "plVaultSystemNode",
+    VaultNode, "plVaultNode"
+) { }
 
 PY_PLASMA_VALUE_IFC_METHODS(VaultSystemNode, plVaultSystemNode)

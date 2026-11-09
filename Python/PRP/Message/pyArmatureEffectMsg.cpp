@@ -30,19 +30,16 @@ static PyGetSetDef pyArmatureEffectStateMsg_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(ArmatureEffectStateMsg, plArmatureEffectStateMsg,
-               "plArmatureEffectStateMsg wrapper")
+static PyType_Slot pyArmatureEffectStateMsg_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plArmatureEffectStateMsg wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyArmatureEffectStateMsg_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyArmatureEffectStateMsg_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ArmatureEffectStateMsg)
-{
-    pyArmatureEffectStateMsg_Type.tp_new = pyArmatureEffectStateMsg_new;
-    pyArmatureEffectStateMsg_Type.tp_getset = pyArmatureEffectStateMsg_GetSet;
-    pyArmatureEffectStateMsg_Type.tp_base = &pyMessage_Type;
-    if (PyType_CheckAndReady(&pyArmatureEffectStateMsg_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyArmatureEffectStateMsg_Type);
-    return (PyObject*)&pyArmatureEffectStateMsg_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    ArmatureEffectStateMsg, "plArmatureEffectStateMsg",
+    Message, "plMessage"
+) { }
 
 PY_PLASMA_IFC_METHODS(ArmatureEffectStateMsg, plArmatureEffectStateMsg)

@@ -172,19 +172,14 @@ static PyGetSetDef pyClusterGroup_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(ClusterGroup, plClusterGroup, "pyClusterGroup wrapper")
+static PyType_Slot pyClusterGroup_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "pyClusterGroup wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyClusterGroup_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyClusterGroup_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyClusterGroup_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ClusterGroup)
-{
-    pyClusterGroup_Type.tp_new = pyClusterGroup_new;
-    pyClusterGroup_Type.tp_methods = pyClusterGroup_Methods;
-    pyClusterGroup_Type.tp_getset = pyClusterGroup_GetSet;
-    pyClusterGroup_Type.tp_base = &pyKeyedObject_Type;
-    if (PyType_CheckAndReady(&pyClusterGroup_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyClusterGroup_Type);
-    return (PyObject*)&pyClusterGroup_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(ClusterGroup, "plClusterGroup", KeyedObject, "hsKeyedObject") { }
 
 PY_PLASMA_IFC_METHODS(ClusterGroup, plClusterGroup)

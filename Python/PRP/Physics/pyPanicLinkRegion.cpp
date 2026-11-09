@@ -28,18 +28,16 @@ static PyGetSetDef pyPanicLinkRegion_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(PanicLinkRegion, plPanicLinkRegion, "plPanicLinkRegion wrapper")
+static PyType_Slot pyPanicLinkRegion_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plPanicLinkRegion wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyPanicLinkRegion_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyPanicLinkRegion_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(PanicLinkRegion)
-{
-    pyPanicLinkRegion_Type.tp_new = pyPanicLinkRegion_new;
-    pyPanicLinkRegion_Type.tp_getset = pyPanicLinkRegion_GetSet;
-    pyPanicLinkRegion_Type.tp_base = &pyCollisionDetector_Type;
-    if (PyType_CheckAndReady(&pyPanicLinkRegion_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyPanicLinkRegion_Type);
-    return (PyObject*)&pyPanicLinkRegion_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    PanicLinkRegion, "plPanicLinkRegion",
+    CollisionDetector, "plCollisionDetector"
+) { }
 
 PY_PLASMA_IFC_METHODS(PanicLinkRegion, plPanicLinkRegion)

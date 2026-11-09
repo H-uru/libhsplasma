@@ -33,24 +33,21 @@ static PyGetSetDef pyVolumeSensorConditionalObject_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(VolumeSensorConditionalObject, plVolumeSensorConditionalObject,
-               "plVolumeSensorConditionalObject wrapper")
+static PyType_Slot pyVolumeSensorConditionalObject_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plVolumeSensorConditionalObject wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyVolumeSensorConditionalObject_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyVolumeSensorConditionalObject_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(VolumeSensorConditionalObject)
-{
-    pyVolumeSensorConditionalObject_Type.tp_new = pyVolumeSensorConditionalObject_new;
-    pyVolumeSensorConditionalObject_Type.tp_getset = pyVolumeSensorConditionalObject_GetSet;
-    pyVolumeSensorConditionalObject_Type.tp_base = &pyConditionalObject_Type;
-    if (PyType_CheckAndReady(&pyVolumeSensorConditionalObject_Type) < 0)
-        return nullptr;
-
+PY_PLASMA_TYPE_WITH_BASE(
+    VolumeSensorConditionalObject, "plVolumeSensorConditionalObject",
+    ConditionalObject, "plConditionalObject"
+) {
     PY_TYPE_ADD_CONST(VolumeSensorConditionalObject, "kTypeEnter",
                       plVolumeSensorConditionalObject::kTypeEnter);
     PY_TYPE_ADD_CONST(VolumeSensorConditionalObject, "kTypeExit",
                       plVolumeSensorConditionalObject::kTypeExit);
-
-    Py_INCREF(&pyVolumeSensorConditionalObject_Type);
-    return (PyObject*)&pyVolumeSensorConditionalObject_Type;
 }
 
 PY_PLASMA_IFC_METHODS(VolumeSensorConditionalObject, plVolumeSensorConditionalObject)

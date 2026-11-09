@@ -33,25 +33,24 @@ static PyGetSetDef pyFilterCoordInterface_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(FilterCoordInterface, plFilterCoordInterface, "plFilterCoordInterface wrapper")
+static PyType_Slot pyFilterCoordInterface_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plFilterCoordInterface wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyFilterCoordInterface_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyFilterCoordInterface_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(FilterCoordInterface)
+PY_PLASMA_TYPE_WITH_BASE(
+    FilterCoordInterface, "plFilterCoordInterface",
+    CoordinateInterface, "plCoordinateInterface"
+)
 {
-    pyFilterCoordInterface_Type.tp_new = pyFilterCoordInterface_new;
-    pyFilterCoordInterface_Type.tp_getset = pyFilterCoordInterface_GetSet;
-    pyFilterCoordInterface_Type.tp_base = &pyCoordinateInterface_Type;
-    if (PyType_CheckAndReady(&pyFilterCoordInterface_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(FilterCoordInterface, "kNoRotation", plFilterCoordInterface::kNoRotation);
     PY_TYPE_ADD_CONST(FilterCoordInterface, "kNoTransX", plFilterCoordInterface::kNoTransX);
     PY_TYPE_ADD_CONST(FilterCoordInterface, "kNoTransY", plFilterCoordInterface::kNoTransY);
     PY_TYPE_ADD_CONST(FilterCoordInterface, "kNoTransZ", plFilterCoordInterface::kNoTransZ);
     PY_TYPE_ADD_CONST(FilterCoordInterface, "kNoMove", plFilterCoordInterface::kNoMove);
     PY_TYPE_ADD_CONST(FilterCoordInterface, "kNoNothing", plFilterCoordInterface::kNoNothing);
-
-    Py_INCREF(&pyFilterCoordInterface_Type);
-    return (PyObject*)&pyFilterCoordInterface_Type;
 }
 
 PY_PLASMA_IFC_METHODS(FilterCoordInterface, plFilterCoordInterface)

@@ -112,19 +112,15 @@ static PyGetSetDef pySpanTemplateVertex_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(SpanTemplateVertex, plSpanTemplateVertex, "plSpanTemplate::Vertex wrapper")
+static PyType_Slot pySpanTemplateVertex_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plSpanTemplate::Vertex wrapper"),
+    PY_TYPE_SLOT(Py_tp_dealloc, pySpanTemplateVertex_dealloc),
+    PY_TYPE_SLOT(Py_tp_getset, pySpanTemplateVertex_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pySpanTemplateVertex___init__),
+    PY_TYPE_SLOT(Py_tp_new, pySpanTemplateVertex_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(SpanTemplateVertex)
-{
-    pySpanTemplateVertex_Type.tp_dealloc = pySpanTemplateVertex_dealloc;
-    pySpanTemplateVertex_Type.tp_init = pySpanTemplateVertex___init__;
-    pySpanTemplateVertex_Type.tp_new = pySpanTemplateVertex_new;
-    pySpanTemplateVertex_Type.tp_getset = pySpanTemplateVertex_GetSet;
-    if (PyType_CheckAndReady(&pySpanTemplateVertex_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pySpanTemplateVertex_Type);
-    return (PyObject*)&pySpanTemplateVertex_Type;
-}
+PY_PLASMA_TYPE_NO_BASE(SpanTemplateVertex, "plSpanTemplateVertex") { }
 
 PY_PLASMA_VALUE_IFC_METHODS(SpanTemplateVertex, plSpanTemplate::Vertex)

@@ -35,15 +35,15 @@ static PyGetSetDef pyGMatState_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(GMatState, hsGMatState, "hsGMatState wrapper")
+static PyType_Slot pyGMatState_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "hsGMatState wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyGMatState_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyGMatState_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(GMatState)
+PY_PLASMA_TYPE_NO_BASE(GMatState, "hsGMatState")
 {
-    pyGMatState_Type.tp_new = pyGMatState_new;
-    pyGMatState_Type.tp_getset = pyGMatState_GetSet;
-    if (PyType_CheckAndReady(&pyGMatState_Type) < 0)
-        return nullptr;
-
     /* Blend Flags */
     PY_TYPE_ADD_CONST(GMatState, "kBlendTest", hsGMatState::kBlendTest);
     PY_TYPE_ADD_CONST(GMatState, "kBlendAlpha", hsGMatState::kBlendAlpha);
@@ -134,9 +134,6 @@ PY_PLASMA_TYPE_INIT(GMatState)
     PY_TYPE_ADD_CONST(GMatState, "kMiscUseRefractionXform", hsGMatState::kMiscUseRefractionXform);
     PY_TYPE_ADD_CONST(GMatState, "kMiscCam2Screen", hsGMatState::kMiscCam2Screen);
     PY_TYPE_ADD_CONST(GMatState, "kAllMiscFlags", hsGMatState::kAllMiscFlags);
-
-    Py_INCREF(&pyGMatState_Type);
-    return (PyObject*)&pyGMatState_Type;
 }
 
 PY_PLASMA_IFC_METHODS(GMatState, hsGMatState)

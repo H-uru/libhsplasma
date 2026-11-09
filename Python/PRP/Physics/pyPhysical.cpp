@@ -22,17 +22,15 @@
 
 PY_PLASMA_NEW_MSG(Physical, "plPhysical is abstract")
 
-PY_PLASMA_TYPE(Physical, plPhysical, "plPhysical wrapper")
+static PyType_Slot pyPhysical_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plPhysical wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyPhysical_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(Physical)
-{
-    pyPhysical_Type.tp_new = pyPhysical_new;
-    pyPhysical_Type.tp_base = &pySynchedObject_Type;
-    if (PyType_CheckAndReady(&pyPhysical_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyPhysical_Type);
-    return (PyObject*)&pyPhysical_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    Physical, "plPhysical",
+    SynchedObject, "plSynchedObject"
+) { }
 
 PY_PLASMA_IFC_METHODS(Physical, plPhysical)

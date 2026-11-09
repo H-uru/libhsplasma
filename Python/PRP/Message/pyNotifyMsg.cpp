@@ -83,25 +83,21 @@ static PyGetSetDef pyNotifyMsg_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(NotifyMsg, plNotifyMsg, "plNotifyMsg wrapper")
+static PyType_Slot pyNotifyMsg_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plNotifyMsg wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyNotifyMsg_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyNotifyMsg_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyNotifyMsg_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(NotifyMsg)
+PY_PLASMA_TYPE_WITH_BASE(NotifyMsg, "plNotifyMsg", Message, "plMessage")
 {
-    pyNotifyMsg_Type.tp_new = pyNotifyMsg_new;
-    pyNotifyMsg_Type.tp_methods = pyNotifyMsg_Methods;
-    pyNotifyMsg_Type.tp_getset = pyNotifyMsg_GetSet;
-    pyNotifyMsg_Type.tp_base = &pyMessage_Type;
-    if (PyType_CheckAndReady(&pyNotifyMsg_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(NotifyMsg, "kActivator", plNotifyMsg::kActivator);
     PY_TYPE_ADD_CONST(NotifyMsg, "kVarNotification", plNotifyMsg::kVarNotification);
     PY_TYPE_ADD_CONST(NotifyMsg, "kNotifySelf", plNotifyMsg::kNotifySelf);
     PY_TYPE_ADD_CONST(NotifyMsg, "kResponderFF", plNotifyMsg::kResponderFF);
     PY_TYPE_ADD_CONST(NotifyMsg, "kResponderChangeState", plNotifyMsg::kResponderChangeState);
-
-    Py_INCREF(&pyNotifyMsg_Type);
-    return (PyObject*)&pyNotifyMsg_Type;
 }
 
 PY_PLASMA_IFC_METHODS(NotifyMsg, plNotifyMsg)

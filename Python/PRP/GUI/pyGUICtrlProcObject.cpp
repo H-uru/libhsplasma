@@ -22,18 +22,14 @@ PY_PLASMA_DEALLOC(GUICtrlProcObject)
 PY_PLASMA_EMPTY_INIT(GUICtrlProcObject)
 PY_PLASMA_NEW_MSG(GUICtrlProcObject, "pfGUICtrlProcObject is abstract")
 
-PY_PLASMA_TYPE(GUICtrlProcObject, pfGUICtrlProcObject, "pfGUICtrlProcObject wrapper")
+static PyType_Slot pyGUICtrlProcObject_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "pfGUICtrlProcObject wrapper"),
+    PY_TYPE_SLOT(Py_tp_dealloc, pyGUICtrlProcObject_dealloc),
+    PY_TYPE_SLOT(Py_tp_init, pyGUICtrlProcObject___init__),
+    PY_TYPE_SLOT(Py_tp_new, pyGUICtrlProcObject_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(GUICtrlProcObject)
-{
-    pyGUICtrlProcObject_Type.tp_dealloc = pyGUICtrlProcObject_dealloc;
-    pyGUICtrlProcObject_Type.tp_init = pyGUICtrlProcObject___init__;
-    pyGUICtrlProcObject_Type.tp_new = pyGUICtrlProcObject_new;
-    if (PyType_CheckAndReady(&pyGUICtrlProcObject_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyGUICtrlProcObject_Type);
-    return (PyObject*)&pyGUICtrlProcObject_Type;
-}
+PY_PLASMA_TYPE_NO_BASE(GUICtrlProcObject, "pfGUICtrlProcObject") { }
 
 PY_PLASMA_IFC_METHODS(GUICtrlProcObject, pfGUICtrlProcObject)

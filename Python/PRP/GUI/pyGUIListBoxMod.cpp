@@ -29,22 +29,18 @@ static PyGetSetDef pyGUIListElement_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(GUIListElement, pfGUIListElement, "pfGUIListElement wrapper")
+static PyType_Slot pyGUIListElement_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "pfGUIListElement wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyGUIListElement_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyGUIListElement_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(GUIListElement)
+PY_PLASMA_TYPE_NO_BASE(GUIListElement, "pfGUIListElement")
 {
-    pyGUIListElement_Type.tp_new = pyGUIListElement_new;
-    pyGUIListElement_Type.tp_getset = pyGUIListElement_GetSet;
-    if (PyType_CheckAndReady(&pyGUIListElement_Type) < 0)
-        return nullptr;
-
-    /* Konstants */
     PY_TYPE_ADD_CONST(GUIListElement, "kText", pfGUIListElement::kText);
     PY_TYPE_ADD_CONST(GUIListElement, "kPicture", pfGUIListElement::kPicture);
     PY_TYPE_ADD_CONST(GUIListElement, "kTreeRoot", pfGUIListElement::kTreeRoot);
-
-    Py_INCREF(&pyGUIListElement_Type);
-    return (PyObject*)&pyGUIListElement_Type;
 }
 
 PY_PLASMA_VALUE_IFC_METHODS(GUIListElement, pfGUIListElement)
@@ -60,17 +56,17 @@ static PyGetSetDef pyGUIListBoxMod_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(GUIListBoxMod, pfGUIListBoxMod, "pfGUIListBoxMod wrapper")
+static PyType_Slot pyGUIListBoxMod_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "pfGUIListBoxMod wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyGUIListBoxMod_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyGUIListBoxMod_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(GUIListBoxMod)
-{
-    pyGUIListBoxMod_Type.tp_new = pyGUIListBoxMod_new;
-    pyGUIListBoxMod_Type.tp_getset = pyGUIListBoxMod_GetSet;
-    pyGUIListBoxMod_Type.tp_base = &pyGUIControlMod_Type;
-    if (PyType_CheckAndReady(&pyGUIListBoxMod_Type) < 0)
-        return nullptr;
-
-    /* Konstants */
+PY_PLASMA_TYPE_WITH_BASE(
+    GUIListBoxMod, "pfGUIListBoxMod",
+    GUIControlMod, "pfGUIControlMod"
+) {
     PY_TYPE_ADD_CONST(GUIListBoxMod, "kSingleSelect", pfGUIListBoxMod::kSingleSelect);
     PY_TYPE_ADD_CONST(GUIListBoxMod, "kDragAndDropCapable", pfGUIListBoxMod::kDragAndDropCapable);
     PY_TYPE_ADD_CONST(GUIListBoxMod, "kDisableSelection", pfGUIListBoxMod::kDisableSelection);
@@ -81,9 +77,6 @@ PY_PLASMA_TYPE_INIT(GUIListBoxMod)
     PY_TYPE_ADD_CONST(GUIListBoxMod, "kGrowLeavesAndProcessOxygen", pfGUIListBoxMod::kGrowLeavesAndProcessOxygen);
     PY_TYPE_ADD_CONST(GUIListBoxMod, "kHandsOffMultiSelect", pfGUIListBoxMod::kHandsOffMultiSelect);
     PY_TYPE_ADD_CONST(GUIListBoxMod, "kForbidNoSelection", pfGUIListBoxMod::kForbidNoSelection);
-
-    Py_INCREF(&pyGUIListBoxMod_Type);
-    return (PyObject*)&pyGUIListBoxMod_Type;
 }
 
 PY_PLASMA_IFC_METHODS(GUIListBoxMod, pfGUIListBoxMod)

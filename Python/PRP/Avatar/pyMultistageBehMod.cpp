@@ -127,19 +127,17 @@ static PyGetSetDef pyMultistageBehMod_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(MultistageBehMod, plMultistageBehMod, "plMultistageBehMod wrapper")
+static PyType_Slot pyMultistageBehMod_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plMultistageBehMod wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyMultistageBehMod_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyMultistageBehMod_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyMultistageBehMod_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(MultistageBehMod)
-{
-    pyMultistageBehMod_Type.tp_new = pyMultistageBehMod_new;
-    pyMultistageBehMod_Type.tp_methods = pyMultistageBehMod_Methods;
-    pyMultistageBehMod_Type.tp_getset = pyMultistageBehMod_GetSet;
-    pyMultistageBehMod_Type.tp_base = &pySingleModifier_Type;
-    if (PyType_CheckAndReady(&pyMultistageBehMod_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyMultistageBehMod_Type);
-    return (PyObject*)&pyMultistageBehMod_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    MultistageBehMod, "plMultistageBehMod",
+    SingleModifier, "plSingleModifier"
+) { }
 
 PY_PLASMA_IFC_METHODS(MultistageBehMod, plMultistageBehMod)

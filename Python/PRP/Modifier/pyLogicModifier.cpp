@@ -76,19 +76,17 @@ static PyGetSetDef pyLogicModifier_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(LogicModifier, plLogicModifier, "plLogicModifier wrapper")
+static PyType_Slot pyLogicModifier_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plLogicModifier wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyLogicModifier_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyLogicModifier_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyLogicModifier_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(LogicModifier)
-{
-    pyLogicModifier_Type.tp_new = pyLogicModifier_new;
-    pyLogicModifier_Type.tp_methods = pyLogicModifier_Methods;
-    pyLogicModifier_Type.tp_getset = pyLogicModifier_GetSet;
-    pyLogicModifier_Type.tp_base = &pyLogicModBase_Type;
-    if (PyType_CheckAndReady(&pyLogicModifier_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyLogicModifier_Type);
-    return (PyObject*)&pyLogicModifier_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    LogicModifier, "plLogicModifier",
+    LogicModBase, "plLogicModBase"
+) { }
 
 PY_PLASMA_IFC_METHODS(LogicModifier, plLogicModifier)

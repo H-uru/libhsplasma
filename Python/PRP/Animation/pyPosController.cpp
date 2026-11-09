@@ -29,21 +29,20 @@ static PyGetSetDef pyPosController_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(PosController, plPosController, "plPosController wrapper")
+static PyType_Slot pyPosController_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plPosController wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyPosController_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyPosController_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(PosController)
+PY_PLASMA_TYPE_WITH_BASE(
+    PosController, "plPosController",
+    Controller, "plController"
+)
 {
-    pyPosController_Type.tp_new = pyPosController_new;
-    pyPosController_Type.tp_getset = pyPosController_GetSet;
-    pyPosController_Type.tp_base = &pyController_Type;
-    if (PyType_CheckAndReady(&pyPosController_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(PosController, "kSimple", plPosController::kSimple);
     PY_TYPE_ADD_CONST(PosController, "kCompound", plPosController::kCompound);
-
-    Py_INCREF(&pyPosController_Type);
-    return (PyObject*)&pyPosController_Type;
 }
 
 PY_PLASMA_IFC_METHODS(PosController, plPosController)

@@ -73,19 +73,17 @@ PyGetSetDef pySoftVolumeComplex_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(SoftVolumeComplex, plSoftVolumeComplex, "plSoftVolumeComplex wrapper")
+static PyType_Slot pySoftVolumeComplex_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plSoftVolumeComplex wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pySoftVolumeComplex_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pySoftVolumeComplex_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pySoftVolumeComplex_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(SoftVolumeComplex)
-{
-    pySoftVolumeComplex_Type.tp_new = pySoftVolumeComplex_new;
-    pySoftVolumeComplex_Type.tp_methods = pySoftVolumeComplex_Methods;
-    pySoftVolumeComplex_Type.tp_getset = pySoftVolumeComplex_GetSet;
-    pySoftVolumeComplex_Type.tp_base = &pySoftVolume_Type;
-    if (PyType_CheckAndReady(&pySoftVolumeComplex_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pySoftVolumeComplex_Type);
-    return (PyObject*)&pySoftVolumeComplex_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    SoftVolumeComplex, "plSoftVolumeComplex",
+    SoftVolume, "plSoftVolume"
+) { }
 
 PY_PLASMA_IFC_METHODS(SoftVolumeComplex, plSoftVolumeComplex)

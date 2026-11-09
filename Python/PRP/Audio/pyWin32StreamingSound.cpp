@@ -20,18 +20,15 @@
 
 PY_PLASMA_NEW(Win32StreamingSound, plWin32StreamingSound)
 
-PY_PLASMA_TYPE(Win32StreamingSound, plWin32StreamingSound,
-               "plWin32StreamingSound wrapper")
+static PyType_Slot pyWin32StreamingSound_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plWin32StreamingSound wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyWin32StreamingSound_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(Win32StreamingSound)
-{
-    pyWin32StreamingSound_Type.tp_new = pyWin32StreamingSound_new;
-    pyWin32StreamingSound_Type.tp_base = &pyWin32Sound_Type;
-    if (PyType_CheckAndReady(&pyWin32StreamingSound_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyWin32StreamingSound_Type);
-    return (PyObject*)&pyWin32StreamingSound_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    Win32StreamingSound, "plWin32StreamingSound",
+    Win32Sound, "plWin32Sound"
+) { }
 
 PY_PLASMA_IFC_METHODS(Win32StreamingSound, plWin32StreamingSound)

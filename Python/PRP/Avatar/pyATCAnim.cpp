@@ -131,19 +131,14 @@ static PyGetSetDef pyATCAnim_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(ATCAnim, plATCAnim, "plATCAnim wrapper")
+static PyType_Slot pyATCAnim_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plATCAnim wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyATCAnim_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyATCAnim_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyATCAnim_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ATCAnim)
-{
-    pyATCAnim_Type.tp_new = pyATCAnim_new;
-    pyATCAnim_Type.tp_methods = pyATCAnim_Methods;
-    pyATCAnim_Type.tp_getset = pyATCAnim_GetSet;
-    pyATCAnim_Type.tp_base = &pyAGAnim_Type;
-    if (PyType_CheckAndReady(&pyATCAnim_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyATCAnim_Type);
-    return (PyObject*)&pyATCAnim_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(ATCAnim, "plATCAnim", AGAnim, "plAGAnim") { }
 
 PY_PLASMA_IFC_METHODS(ATCAnim, plATCAnim)

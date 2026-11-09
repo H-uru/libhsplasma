@@ -30,18 +30,16 @@ static PyGetSetDef pyGUIUpDownPairMod_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(GUIUpDownPairMod, pfGUIUpDownPairMod, "pfGUIUpDownPairMod wrapper")
+static PyType_Slot pyGUIUpDownPairMod_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "pfGUIUpDownPairMod wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyGUIUpDownPairMod_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyGUIUpDownPairMod_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(GUIUpDownPairMod)
-{
-    pyGUIUpDownPairMod_Type.tp_new = pyGUIUpDownPairMod_new;
-    pyGUIUpDownPairMod_Type.tp_getset = pyGUIUpDownPairMod_GetSet;
-    pyGUIUpDownPairMod_Type.tp_base = &pyGUIValueCtrl_Type;
-    if (PyType_CheckAndReady(&pyGUIUpDownPairMod_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyGUIUpDownPairMod_Type);
-    return (PyObject*)&pyGUIUpDownPairMod_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    GUIUpDownPairMod, "pfGUIUpDownPairMod",
+    GUIValueCtrl, "pfGUIValueCtrl"
+) { }
 
 PY_PLASMA_IFC_METHODS(GUIUpDownPairMod, pfGUIUpDownPairMod)

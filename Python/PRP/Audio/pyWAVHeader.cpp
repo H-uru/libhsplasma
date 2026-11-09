@@ -79,21 +79,18 @@ static PyGetSetDef pyWAVHeader_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(WAVHeader, plWAVHeader, "plWAVHeader wrapper")
+static PyType_Slot pyWAVHeader_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plWAVHeader wrapper"),
+    PY_TYPE_SLOT(Py_tp_dealloc, pyWAVHeader_dealloc),
+    PY_TYPE_SLOT(Py_tp_getset, pyWAVHeader_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyWAVHeader_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyWAVHeader_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(WAVHeader)
+PY_PLASMA_TYPE_NO_BASE(WAVHeader, "plWAVHeader")
 {
-    pyWAVHeader_Type.tp_dealloc = pyWAVHeader_dealloc;
-    pyWAVHeader_Type.tp_new = pyWAVHeader_new;
-    pyWAVHeader_Type.tp_methods = pyWAVHeader_Methods;
-    pyWAVHeader_Type.tp_getset = pyWAVHeader_GetSet;
-    if (PyType_CheckAndReady(&pyWAVHeader_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(WAVHeader, "kPCMFormatTag", plWAVHeader::kPCMFormatTag);
-
-    Py_INCREF(&pyWAVHeader_Type);
-    return (PyObject*)&pyWAVHeader_Type;
 }
 
 PY_PLASMA_IFC_METHODS(WAVHeader, plWAVHeader)

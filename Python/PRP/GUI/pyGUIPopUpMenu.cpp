@@ -36,17 +36,17 @@ static PyGetSetDef pyGUIPopUpMenu_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(GUIPopUpMenu, pfGUIPopUpMenu, "pfGUIPopUpMenu wrapper")
+static PyType_Slot pyGUIPopUpMenu_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "pfGUIPopUpMenu wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyGUIPopUpMenu_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyGUIPopUpMenu_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(GUIPopUpMenu)
-{
-    pyGUIPopUpMenu_Type.tp_new = pyGUIPopUpMenu_new;
-    pyGUIPopUpMenu_Type.tp_getset = pyGUIPopUpMenu_GetSet;
-    pyGUIPopUpMenu_Type.tp_base = &pyGUIDialogMod_Type;
-    if (PyType_CheckAndReady(&pyGUIPopUpMenu_Type) < 0)
-        return nullptr;
-
-    /* Konstants */
+PY_PLASMA_TYPE_WITH_BASE(
+    GUIPopUpMenu, "pfGUIPopUpMenu",
+    GUIDialogMod, "pfGUIDialogMod"
+) {
     PY_TYPE_ADD_CONST(GUIPopUpMenu, "kAlignUpLeft", pfGUIPopUpMenu::kAlignUpLeft);
     PY_TYPE_ADD_CONST(GUIPopUpMenu, "kAlignUpRight", pfGUIPopUpMenu::kAlignUpRight);
     PY_TYPE_ADD_CONST(GUIPopUpMenu, "kAlignDownLeft", pfGUIPopUpMenu::kAlignDownLeft);
@@ -56,9 +56,6 @@ PY_PLASMA_TYPE_INIT(GUIPopUpMenu)
     PY_TYPE_ADD_CONST(GUIPopUpMenu, "kModalOutsideMenus", pfGUIPopUpMenu::kModalOutsideMenus);
     PY_TYPE_ADD_CONST(GUIPopUpMenu, "kOpenSubMenusOnHover", pfGUIPopUpMenu::kOpenSubMenusOnHover);
     PY_TYPE_ADD_CONST(GUIPopUpMenu, "kScaleWithResolution", pfGUIPopUpMenu::kScaleWithResolution);
-    
-    Py_INCREF(&pyGUIPopUpMenu_Type);
-    return (PyObject*)&pyGUIPopUpMenu_Type;
 }
 
 PY_PLASMA_IFC_METHODS(GUIPopUpMenu, pfGUIPopUpMenu)

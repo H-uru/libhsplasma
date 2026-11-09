@@ -78,17 +78,18 @@ static PyGetSetDef pySoundMsg_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(SoundMsg, plSoundMsg, "plSoundMsg wrapper")
+static PyType_Slot pySoundMsg_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plSoundMsg wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pySoundMsg_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pySoundMsg_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pySoundMsg_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(SoundMsg)
-{
-    pySoundMsg_Type.tp_new = pySoundMsg_new;
-    pySoundMsg_Type.tp_methods = pySoundMsg_Methods;
-    pySoundMsg_Type.tp_getset = pySoundMsg_GetSet;
-    pySoundMsg_Type.tp_base = &pyMessageWithCallbacks_Type;
-    if (PyType_CheckAndReady(&pySoundMsg_Type) < 0)
-        return nullptr;
-
+PY_PLASMA_TYPE_WITH_BASE(
+    SoundMsg, "plSoundMsg",
+    MessageWithCallbacks, "plMessageWithCallbacks"
+) {
     PY_TYPE_ADD_CONST(SoundMsg, "kPlay", plSoundMsg::kPlay);
     PY_TYPE_ADD_CONST(SoundMsg, "kStop", plSoundMsg::kStop);
     PY_TYPE_ADD_CONST(SoundMsg, "kSetLooping", plSoundMsg::kSetLooping);
@@ -115,9 +116,6 @@ PY_PLASMA_TYPE_INIT(SoundMsg)
     PY_TYPE_ADD_CONST(SoundMsg, "kLinear", plSoundMsg::kLinear);
     PY_TYPE_ADD_CONST(SoundMsg, "kLogarithmic", plSoundMsg::kLogarithmic);
     PY_TYPE_ADD_CONST(SoundMsg, "kExponential", plSoundMsg::kExponential);
-
-    Py_INCREF(&pySoundMsg_Type);
-    return (PyObject*)&pySoundMsg_Type;
 }
 
 PY_PLASMA_IFC_METHODS(SoundMsg, plSoundMsg)

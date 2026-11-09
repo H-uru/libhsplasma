@@ -51,18 +51,16 @@ static PyGetSetDef pyVaultSDLNode_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(VaultSDLNode, plVaultSDLNode, "plVaultSDLNode wrapper")
+static PyType_Slot pyVaultSDLNode_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plVaultSDLNode wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyVaultSDLNode_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyVaultSDLNode_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(VaultSDLNode)
-{
-    pyVaultSDLNode_Type.tp_new = pyVaultSDLNode_new;
-    pyVaultSDLNode_Type.tp_getset = pyVaultSDLNode_GetSet;
-    pyVaultSDLNode_Type.tp_base = &pyVaultNode_Type;
-    if (PyType_CheckAndReady(&pyVaultSDLNode_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyVaultSDLNode_Type);
-    return (PyObject*)&pyVaultSDLNode_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    VaultSDLNode, "plVaultSDLNode",
+    VaultNode, "plVaultNode"
+) { }
 
 PY_PLASMA_VALUE_IFC_METHODS(VaultSDLNode, plVaultSDLNode)

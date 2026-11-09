@@ -29,18 +29,13 @@ static PyGetSetDef pyLayerMovie_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(LayerMovie, plLayerMovie, "plLayerMovie wrapper")
+static PyType_Slot pyLayerMovie_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plLayerMovie wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyLayerMovie_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyLayerMovie_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(LayerMovie)
-{
-    pyLayerMovie_Type.tp_new = pyLayerMovie_new;
-    pyLayerMovie_Type.tp_getset = pyLayerMovie_GetSet;
-    pyLayerMovie_Type.tp_base = &pyLayerAnimation_Type;
-    if (PyType_CheckAndReady(&pyLayerMovie_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyLayerMovie_Type);
-    return (PyObject*)&pyLayerMovie_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(LayerMovie, "plLayerMovie", LayerAnimation, "plLayerAnimation") { }
 
 PY_PLASMA_IFC_METHODS(LayerMovie, plLayerMovie)

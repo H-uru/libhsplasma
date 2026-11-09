@@ -88,21 +88,18 @@ PyGetSetDef pySharedMesh_GetSet[] = {
 };
 
 
-PY_PLASMA_TYPE(SharedMesh, plSharedMesh, "plSharedMesh wrapper")
+static PyType_Slot pySharedMesh_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plSharedMesh wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pySharedMesh_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pySharedMesh_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pySharedMesh_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(SharedMesh) {
-    pySharedMesh_Type.tp_new = pySharedMesh_new;
-    pySharedMesh_Type.tp_base = &pyKeyedObject_Type;
-    pySharedMesh_Type.tp_methods = pySharedMesh_Methods;
-    pySharedMesh_Type.tp_getset = pySharedMesh_GetSet;
-    if (PyType_CheckAndReady(&pySharedMesh_Type) < 0)
-        return NULL;
-
+PY_PLASMA_TYPE_WITH_BASE(SharedMesh, "plSharedMesh", KeyedObject, "hsKeyedObject")
+{
     PY_TYPE_ADD_CONST(SharedMesh, "kDontSaveMorphState", plSharedMesh::kDontSaveMorphState);
     PY_TYPE_ADD_CONST(SharedMesh, "kLayer0GlobalToMod", plSharedMesh::kLayer0GlobalToMod);
-
-    Py_INCREF(&pySharedMesh_Type);
-    return (PyObject*)&pySharedMesh_Type;
 }
 
 PY_PLASMA_IFC_METHODS(SharedMesh, plSharedMesh)

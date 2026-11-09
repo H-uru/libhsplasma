@@ -34,16 +34,17 @@ static PyGetSetDef pyFollowMod_GetSet [] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(FollowMod, plFollowMod, "plFollowMod wrapper")
+static PyType_Slot pyFollowMod_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plFollowMod wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyFollowMod_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyFollowMod_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(FollowMod)
-{
-    pyFollowMod_Type.tp_new = pyFollowMod_new;
-    pyFollowMod_Type.tp_getset = pyFollowMod_GetSet;
-    pyFollowMod_Type.tp_base = &pySingleModifier_Type;
-    if (PyType_CheckAndReady(&pyFollowMod_Type) < 0)
-        return nullptr;
-
+PY_PLASMA_TYPE_WITH_BASE(
+    FollowMod, "plFollowMod",
+    SingleModifier, "plSingleModifier"
+) {
     PY_TYPE_ADD_CONST(FollowMod, "kFollowPlayer", plFollowMod::kFollowPlayer);
     PY_TYPE_ADD_CONST(FollowMod, "kFollowObject", plFollowMod::kFollowObject);
     PY_TYPE_ADD_CONST(FollowMod, "kFollowCamera", plFollowMod::kFollowCamera);
@@ -55,9 +56,6 @@ PY_PLASMA_TYPE_INIT(FollowMod)
     PY_TYPE_ADD_CONST(FollowMod, "kPosition", plFollowMod::kPosition);
     PY_TYPE_ADD_CONST(FollowMod, "kRotate", plFollowMod::kRotate);
     PY_TYPE_ADD_CONST(FollowMod, "kFullTransform", plFollowMod::kFullTransform);
-
-    Py_INCREF(&pyFollowMod_Type);
-    return (PyObject*) &pyFollowMod_Type;
 }
 
 PY_PLASMA_IFC_METHODS(FollowMod, plFollowMod)

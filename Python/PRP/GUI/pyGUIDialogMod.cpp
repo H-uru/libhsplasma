@@ -87,23 +87,20 @@ static PyGetSetDef pyGUIDialogMod_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(GUIDialogMod, pfGUIDialogMod, "pfGUIDialogMod wrapper")
+static PyType_Slot pyGUIDialogMod_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "pfGUIDialogMod wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyGUIDialogMod_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyGUIDialogMod_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyGUIDialogMod_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(GUIDialogMod)
-{
-    pyGUIDialogMod_Type.tp_new = pyGUIDialogMod_new;
-    pyGUIDialogMod_Type.tp_methods = pyGUIDialogMod_Methods;
-    pyGUIDialogMod_Type.tp_getset = pyGUIDialogMod_GetSet;
-    pyGUIDialogMod_Type.tp_base = &pySingleModifier_Type;
-    if (PyType_CheckAndReady(&pyGUIDialogMod_Type) < 0)
-        return nullptr;
-
-    /* Konstants */
+PY_PLASMA_TYPE_WITH_BASE(
+    GUIDialogMod, "pfGUIDialogMod",
+    SingleModifier, "plSingleModifier"
+) {
     PY_TYPE_ADD_CONST(GUIDialogMod, "kModal", pfGUIDialogMod::kModal);
     PY_TYPE_ADD_CONST(GUIDialogMod, "kDerivedFlagsStart", pfGUIDialogMod::kDerivedFlagsStart);
-
-    Py_INCREF(&pyGUIDialogMod_Type);
-    return (PyObject*) &pyGUIDialogMod_Type;
 }
 
 PY_PLASMA_IFC_METHODS(GUIDialogMod, pfGUIDialogMod)

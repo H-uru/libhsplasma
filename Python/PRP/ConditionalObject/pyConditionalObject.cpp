@@ -31,18 +31,16 @@ static PyGetSetDef pyConditionalObject_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(ConditionalObject, plConditionalObject, "plConditionalObject wrapper")
+static PyType_Slot pyConditionalObject_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plConditionalObject wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyConditionalObject_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyConditionalObject_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ConditionalObject)
-{
-    pyConditionalObject_Type.tp_new = pyConditionalObject_new;
-    pyConditionalObject_Type.tp_getset = pyConditionalObject_GetSet;
-    pyConditionalObject_Type.tp_base = &pyKeyedObject_Type;
-    if (PyType_CheckAndReady(&pyConditionalObject_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyConditionalObject_Type);
-    return (PyObject*)&pyConditionalObject_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    ConditionalObject, "plConditionalObject",
+    KeyedObject, "hsKeyedObject"
+) { }
 
 PY_PLASMA_IFC_METHODS(ConditionalObject, plConditionalObject)

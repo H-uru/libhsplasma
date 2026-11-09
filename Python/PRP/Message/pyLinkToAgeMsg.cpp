@@ -72,18 +72,13 @@ static PyGetSetDef pyLinkToAgeMsg_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(LinkToAgeMsg, plLinkToAgeMsg, "plLinkToAgeMsg wrapper")
+static PyType_Slot pyLinkToAgeMsg_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plLinkToAgeMsg wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyLinkToAgeMsg_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyLinkToAgeMsg_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(LinkToAgeMsg)
-{
-    pyLinkToAgeMsg_Type.tp_new = pyLinkToAgeMsg_new;
-    pyLinkToAgeMsg_Type.tp_getset = pyLinkToAgeMsg_GetSet;
-    pyLinkToAgeMsg_Type.tp_base = &pyMessage_Type;
-    if (PyType_CheckAndReady(&pyLinkToAgeMsg_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyLinkToAgeMsg_Type);
-    return (PyObject*)&pyLinkToAgeMsg_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(LinkToAgeMsg, "plLinkToAgeMsg", Message, "plMessage") { }
 
 PY_PLASMA_IFC_METHODS(LinkToAgeMsg, plLinkToAgeMsg)

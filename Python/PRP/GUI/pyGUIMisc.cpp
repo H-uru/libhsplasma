@@ -22,21 +22,18 @@
 /* pyGUIClickMapCtrl */
 PY_PLASMA_NEW(GUIClickMapCtrl, pfGUIClickMapCtrl)
 
-PY_PLASMA_TYPE(GUIClickMapCtrl, pfGUIClickMapCtrl, "pfGUIClickMapCtrl wrapper")
+static PyType_Slot pyGUIClickMapCtrl_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "pfGUIClickMapCtrl wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyGUIClickMapCtrl_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(GUIClickMapCtrl)
-{
-    pyGUIClickMapCtrl_Type.tp_new = pyGUIClickMapCtrl_new;
-    pyGUIClickMapCtrl_Type.tp_base = &pyGUIControlMod_Type;
-    if (PyType_CheckAndReady(&pyGUIClickMapCtrl_Type) < 0)
-        return nullptr;
-
-    /* Konstants */
+PY_PLASMA_TYPE_WITH_BASE(
+    GUIClickMapCtrl, "pfGUIClickMapCtrl",
+    GUIControlMod, "pfGUIControlMod"
+) {
     PY_TYPE_ADD_CONST(GUIClickMapCtrl, "kReportDragging", pfGUIClickMapCtrl::kReportDragging);
     PY_TYPE_ADD_CONST(GUIClickMapCtrl, "kReportHovering", pfGUIClickMapCtrl::kReportHovering);
-
-    Py_INCREF(&pyGUIClickMapCtrl_Type);
-    return (PyObject*)&pyGUIClickMapCtrl_Type;
 }
 
 PY_PLASMA_IFC_METHODS(GUIClickMapCtrl, pfGUIClickMapCtrl)
@@ -45,18 +42,16 @@ PY_PLASMA_IFC_METHODS(GUIClickMapCtrl, pfGUIClickMapCtrl)
 /* pyGUIDragBarCtrl */
 PY_PLASMA_NEW(GUIDragBarCtrl, pfGUIDragBarCtrl)
 
-PY_PLASMA_TYPE(GUIDragBarCtrl, pfGUIDragBarCtrl, "pfGUIDragBarCtrl wrapper")
+static PyType_Slot pyGUIDragBarCtrl_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "pfGUIDragBarCtrl wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyGUIDragBarCtrl_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(GUIDragBarCtrl)
-{
-    pyGUIDragBarCtrl_Type.tp_new = pyGUIDragBarCtrl_new;
-    pyGUIDragBarCtrl_Type.tp_base = &pyGUIControlMod_Type;
-    if (PyType_CheckAndReady(&pyGUIDragBarCtrl_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyGUIDragBarCtrl_Type);
-    return (PyObject*)&pyGUIDragBarCtrl_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    GUIDragBarCtrl, "pfGUIDragBarCtrl",
+    GUIControlMod, "pfGUIControlMod"
+) { }
 
 PY_PLASMA_IFC_METHODS(GUIDragBarCtrl, pfGUIDragBarCtrl)
 
@@ -64,22 +59,19 @@ PY_PLASMA_IFC_METHODS(GUIDragBarCtrl, pfGUIDragBarCtrl)
 /* pyGUIDraggableMod */
 PY_PLASMA_NEW(GUIDraggableMod, pfGUIDraggableMod)
 
-PY_PLASMA_TYPE(GUIDraggableMod, pfGUIDraggableMod, "pfGUIDraggableMod wrapper")
+static PyType_Slot pyGUIDraggableMod_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "pfGUIDraggableMod wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyGUIDraggableMod_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(GUIDraggableMod)
-{
-    pyGUIDraggableMod_Type.tp_new = pyGUIDraggableMod_new;
-    pyGUIDraggableMod_Type.tp_base = &pyGUIControlMod_Type;
-    if (PyType_CheckAndReady(&pyGUIDraggableMod_Type) < 0)
-        return nullptr;
-
-    /* Konstants */
+PY_PLASMA_TYPE_WITH_BASE(
+    GUIDraggableMod, "pfGUIDraggableMod",
+    GUIControlMod, "pfGUIControlMod"
+) {
     PY_TYPE_ADD_CONST(GUIDraggableMod, "kReportDragging", pfGUIDraggableMod::kReportDragging);
     PY_TYPE_ADD_CONST(GUIDraggableMod, "kHideCursorWhileDragging", pfGUIDraggableMod::kHideCursorWhileDragging);
     PY_TYPE_ADD_CONST(GUIDraggableMod, "kAlwaysSnapBackToStart", pfGUIDraggableMod::kAlwaysSnapBackToStart);
-
-    Py_INCREF(&pyGUIDraggableMod_Type);
-    return (PyObject*)&pyGUIDraggableMod_Type;
 }
 
 PY_PLASMA_IFC_METHODS(GUIDraggableMod, pfGUIDraggableMod)
@@ -88,17 +80,15 @@ PY_PLASMA_IFC_METHODS(GUIDraggableMod, pfGUIDraggableMod)
 /* pyGUIEditBoxMod */
 PY_PLASMA_NEW(GUIEditBoxMod, pfGUIEditBoxMod)
 
-PY_PLASMA_TYPE(GUIEditBoxMod, pfGUIEditBoxMod, "pfGUIEditBoxMod wrapper")
+static PyType_Slot pyGUIEditBoxMod_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "pfGUIEditBoxMod wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyGUIEditBoxMod_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(GUIEditBoxMod)
-{
-    pyGUIEditBoxMod_Type.tp_new = pyGUIEditBoxMod_new;
-    pyGUIEditBoxMod_Type.tp_base = &pyGUIControlMod_Type;
-    if (PyType_CheckAndReady(&pyGUIEditBoxMod_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyGUIEditBoxMod_Type);
-    return (PyObject*)&pyGUIEditBoxMod_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    GUIEditBoxMod, "pfGUIEditBoxMod",
+    GUIControlMod, "pfGUIControlMod"
+) { }
 
 PY_PLASMA_IFC_METHODS(GUIEditBoxMod, pfGUIEditBoxMod)

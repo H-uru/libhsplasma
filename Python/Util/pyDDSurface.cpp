@@ -299,18 +299,18 @@ static PyGetSetDef pyDDSurface_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(DDSurface, plDDSurface, "plDDSurface wrapper")
+static PyType_Slot pyDDSurface_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plDDSurface wrapper"),
+    PY_TYPE_SLOT(Py_tp_dealloc, pyDDSurface_dealloc),
+    PY_TYPE_SLOT(Py_tp_getset, pyDDSurface_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pyDDSurface___init__),
+    PY_TYPE_SLOT(Py_tp_methods, pyDDSurface_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyDDSurface_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(DDSurface)
+PY_PLASMA_TYPE_NO_BASE(DDSurface, "plDDSurface")
 {
-    pyDDSurface_Type.tp_dealloc = pyDDSurface_dealloc;
-    pyDDSurface_Type.tp_init = pyDDSurface___init__;
-    pyDDSurface_Type.tp_new = pyDDSurface_new;
-    pyDDSurface_Type.tp_methods = pyDDSurface_Methods;
-    pyDDSurface_Type.tp_getset = pyDDSurface_GetSet;
-    if (PyType_CheckAndReady(&pyDDSurface_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(DDSurface, "DDSD_CAPS", plDDSurface::DDSD_CAPS);
     PY_TYPE_ADD_CONST(DDSurface, "DDSD_HEIGHT", plDDSurface::DDSD_HEIGHT);
     PY_TYPE_ADD_CONST(DDSurface, "DDSD_WIDTH", plDDSurface::DDSD_WIDTH);
@@ -501,9 +501,6 @@ PY_PLASMA_TYPE_INIT(DDSurface)
     PY_TYPE_ADD_CONST(DDSurface, "FOURCC_DXT1", plDDSurface::FOURCC_DXT1);
     PY_TYPE_ADD_CONST(DDSurface, "FOURCC_DXT3", plDDSurface::FOURCC_DXT3);
     PY_TYPE_ADD_CONST(DDSurface, "FOURCC_DXT5", plDDSurface::FOURCC_DXT5);
-
-    Py_INCREF(&pyDDSurface_Type);
-    return (PyObject*)&pyDDSurface_Type;
 }
 
 PY_PLASMA_IFC_METHODS(DDSurface, plDDSurface)

@@ -38,19 +38,16 @@ PyGetSetDef pySwimCircularCurrentRegion_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(SwimCircularCurrentRegion, plSwimCircularCurrentRegion,
-               "plSwimCircularCurrentRegion wrapper")
+static PyType_Slot pySwimCircularCurrentRegion_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plSwimCircularCurrentRegion wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pySwimCircularCurrentRegion_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pySwimCircularCurrentRegion_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(SwimCircularCurrentRegion)
-{
-    pySwimCircularCurrentRegion_Type.tp_new = pySwimCircularCurrentRegion_new;
-    pySwimCircularCurrentRegion_Type.tp_getset = pySwimCircularCurrentRegion_GetSet;
-    pySwimCircularCurrentRegion_Type.tp_base = &pySwimRegionInterface_Type;
-    if (PyType_CheckAndReady(&pySwimCircularCurrentRegion_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pySwimCircularCurrentRegion_Type);
-    return (PyObject*)&pySwimCircularCurrentRegion_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    SwimCircularCurrentRegion, "plSwimCircularCurrentRegion",
+    SwimRegionInterface, "plSwimRegionInterface"
+) { }
 
 PY_PLASMA_IFC_METHODS(SwimCircularCurrentRegion, plSwimCircularCurrentRegion);

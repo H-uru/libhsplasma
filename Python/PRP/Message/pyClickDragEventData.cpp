@@ -20,18 +20,15 @@
 
 PY_PLASMA_NEW(ClickDragEventData, proClickDragEventData)
 
-PY_PLASMA_TYPE(ClickDragEventData, proClickDragEventData,
-               "proClickDragEventData wrapper")
+static PyType_Slot pyClickDragEventData_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "proClickDragEventData wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyClickDragEventData_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ClickDragEventData)
-{
-    pyClickDragEventData_Type.tp_new = pyClickDragEventData_new;
-    pyClickDragEventData_Type.tp_base = &pyEventData_Type;
-    if (PyType_CheckAndReady(&pyClickDragEventData_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyClickDragEventData_Type);
-    return (PyObject*)&pyClickDragEventData_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    ClickDragEventData, "proClickDragEventData",
+    EventData, "proEventData"
+) { }
 
 PY_PLASMA_IFC_METHODS(ClickDragEventData, proClickDragEventData)

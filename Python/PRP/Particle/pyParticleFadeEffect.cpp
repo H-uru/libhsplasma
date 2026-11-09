@@ -30,20 +30,17 @@ static PyGetSetDef pyParticleFadeOutEffect_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(ParticleFadeOutEffect, plParticleFadeOutEffect,
-               "plParticleFadeOutEffect wrapper")
+static PyType_Slot pyParticleFadeOutEffect_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plParticleFadeOutEffect wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyParticleFadeOutEffect_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyParticleFadeOutEffect_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ParticleFadeOutEffect)
-{
-    pyParticleFadeOutEffect_Type.tp_new = pyParticleFadeOutEffect_new;
-    pyParticleFadeOutEffect_Type.tp_getset = pyParticleFadeOutEffect_GetSet;
-    pyParticleFadeOutEffect_Type.tp_base = &pyParticleEffect_Type;
-    if (PyType_CheckAndReady(&pyParticleFadeOutEffect_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyParticleFadeOutEffect_Type);
-    return (PyObject*)&pyParticleFadeOutEffect_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    ParticleFadeOutEffect, "plParticleFadeOutEffect",
+    ParticleEffect, "plParticleEffect"
+) { }
 
 PY_PLASMA_IFC_METHODS(ParticleFadeOutEffect, plParticleFadeOutEffect)
 
@@ -60,19 +57,16 @@ static PyGetSetDef pyParticleFadeVolumeEffect_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(ParticleFadeVolumeEffect, plParticleFadeVolumeEffect,
-               "plParticleFadeVolumeEffect wrapper")
+static PyType_Slot pyParticleFadeVolumeEffect_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plParticleFadeVolumeEffect wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyParticleFadeVolumeEffect_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyParticleFadeVolumeEffect_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ParticleFadeVolumeEffect)
-{
-    pyParticleFadeVolumeEffect_Type.tp_new = pyParticleFadeVolumeEffect_new;
-    pyParticleFadeVolumeEffect_Type.tp_getset = pyParticleFadeVolumeEffect_GetSet;
-    pyParticleFadeVolumeEffect_Type.tp_base = &pyParticleEffect_Type;
-    if (PyType_CheckAndReady(&pyParticleFadeVolumeEffect_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyParticleFadeVolumeEffect_Type);
-    return (PyObject*)&pyParticleFadeVolumeEffect_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    ParticleFadeVolumeEffect, "plParticleFadeVolumeEffect",
+    ParticleEffect, "plParticleEffect"
+) { }
 
 PY_PLASMA_IFC_METHODS(ParticleFadeVolumeEffect, plParticleFadeVolumeEffect)

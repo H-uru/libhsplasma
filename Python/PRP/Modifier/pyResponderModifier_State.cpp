@@ -116,21 +116,16 @@ static PyGetSetDef pyResponderModifier_State_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(ResponderModifier_State, plResponderModifier_State,
-               "plResponderModifier::plResponderState wrapper")
+static PyType_Slot pyResponderModifier_State_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plResponderModifier::plResponderState wrapper"),
+    PY_TYPE_SLOT(Py_tp_dealloc, pyResponderModifier_State_dealloc),
+    PY_TYPE_SLOT(Py_tp_getset, pyResponderModifier_State_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pyResponderModifier_State___init__),
+    PY_TYPE_SLOT(Py_tp_methods, pyResponderModifier_State_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyResponderModifier_State_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ResponderModifier_State)
-{
-    pyResponderModifier_State_Type.tp_dealloc = pyResponderModifier_State_dealloc;
-    pyResponderModifier_State_Type.tp_init = pyResponderModifier_State___init__;
-    pyResponderModifier_State_Type.tp_new = pyResponderModifier_State_new;
-    pyResponderModifier_State_Type.tp_methods = pyResponderModifier_State_Methods;
-    pyResponderModifier_State_Type.tp_getset = pyResponderModifier_State_GetSet;
-    if (PyType_CheckAndReady(&pyResponderModifier_State_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyResponderModifier_State_Type);
-    return (PyObject*)&pyResponderModifier_State_Type;
-}
+PY_PLASMA_TYPE_NO_BASE(ResponderModifier_State, "plResponderModifier_State") { }
 
 PY_PLASMA_IFC_METHODS(ResponderModifier_State, plResponderModifier::plResponderState)

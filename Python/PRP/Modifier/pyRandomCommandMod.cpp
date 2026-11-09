@@ -35,16 +35,17 @@ static PyGetSetDef pyRandomCommandMod_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(RandomCommandMod, plRandomCommandMod, "plRandomCommandMod wrapper")
+static PyType_Slot pyRandomCommandMod_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plRandomCommandMod wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyRandomCommandMod_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyRandomCommandMod_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(RandomCommandMod)
-{
-    pyRandomCommandMod_Type.tp_new = pyRandomCommandMod_new;
-    pyRandomCommandMod_Type.tp_getset = pyRandomCommandMod_GetSet;
-    pyRandomCommandMod_Type.tp_base = &pySingleModifier_Type;
-    if (PyType_CheckAndReady(&pyRandomCommandMod_Type) < 0)
-        return nullptr;
-
+PY_PLASMA_TYPE_WITH_BASE(
+    RandomCommandMod, "plRandomCommandMod",
+    SingleModifier, "plSingleModifier"
+) {
     PY_TYPE_ADD_CONST(RandomCommandMod, "kNormal", plRandomCommandMod::kNormal);
     PY_TYPE_ADD_CONST(RandomCommandMod, "kNoRepeats", plRandomCommandMod::kNoRepeats);
     PY_TYPE_ADD_CONST(RandomCommandMod, "kCoverall", plRandomCommandMod::kCoverall);
@@ -53,9 +54,6 @@ PY_PLASMA_TYPE_INIT(RandomCommandMod)
     PY_TYPE_ADD_CONST(RandomCommandMod, "kDelayFromEnd", plRandomCommandMod::kDelayFromEnd);
     PY_TYPE_ADD_CONST(RandomCommandMod, "kSequential", plRandomCommandMod::kSequential);
     PY_TYPE_ADD_CONST(RandomCommandMod, "kStopped", plRandomCommandMod::kStopped);
-
-    Py_INCREF(&pyRandomCommandMod_Type);
-    return (PyObject*)&pyRandomCommandMod_Type;
 }
 
 PY_PLASMA_IFC_METHODS(RandomCommandMod, plRandomCommandMod)

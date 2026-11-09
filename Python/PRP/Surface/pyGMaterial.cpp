@@ -119,17 +119,16 @@ static PyGetSetDef pyGMaterial_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(GMaterial, hsGMaterial, "hsGMaterial wrapper")
+static PyType_Slot pyGMaterial_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "hsGMaterial wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyGMaterial_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyGMaterial_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyGMaterial_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(GMaterial)
+PY_PLASMA_TYPE_WITH_BASE(GMaterial, "hsGMaterial", SynchedObject, "plSynchedObject")
 {
-    pyGMaterial_Type.tp_new = pyGMaterial_new;
-    pyGMaterial_Type.tp_methods = pyGMaterial_Methods;
-    pyGMaterial_Type.tp_getset = pyGMaterial_GetSet;
-    pyGMaterial_Type.tp_base = &pySynchedObject_Type;
-    if (PyType_CheckAndReady(&pyGMaterial_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(GMaterial, "kCompShaded", hsGMaterial::kCompShaded);
     PY_TYPE_ADD_CONST(GMaterial, "kCompEnvironMap", hsGMaterial::kCompEnvironMap);
     PY_TYPE_ADD_CONST(GMaterial, "kCompProjectOnto", hsGMaterial::kCompProjectOnto);
@@ -144,9 +143,6 @@ PY_PLASMA_TYPE_INIT(GMaterial)
     PY_TYPE_ADD_CONST(GMaterial, "kCompIsEmissive", hsGMaterial::kCompIsEmissive);
     PY_TYPE_ADD_CONST(GMaterial, "kCompIsLightMapped", hsGMaterial::kCompIsLightMapped);
     PY_TYPE_ADD_CONST(GMaterial, "kCompNeedsBlendChannel", hsGMaterial::kCompNeedsBlendChannel);
-
-    Py_INCREF(&pyGMaterial_Type);
-    return (PyObject*)&pyGMaterial_Type;
 }
 
 PY_PLASMA_IFC_METHODS(GMaterial, hsGMaterial)

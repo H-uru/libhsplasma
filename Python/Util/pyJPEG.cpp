@@ -47,7 +47,7 @@ PY_METHOD_STATIC_VA(JPEG, DecompressJPEG,
 
     // We're doing this manually because the new Mipmap object is being
     // released to Python code.
-    pyMipmap* mmObj = PyObject_New(pyMipmap, &pyMipmap_Type);
+    pyMipmap* mmObj = PyObject_New(pyMipmap, pyMipmap_Type);
     mmObj->fPyOwned = true;
     mmObj->fThis = mm;
     return (PyObject*)mmObj;
@@ -58,15 +58,11 @@ static PyMethodDef pyJPEG_Methods[] = {
     PY_METHOD_TERMINATOR,
 };
 
-PY_PLASMA_TYPE(JPEG, plJPEG, "plJPEG wrapper")
+static PyType_Slot pyJPEG_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plJPEG wrapper"),
+    PY_TYPE_SLOT(Py_tp_methods, pyJPEG_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyJPEG_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(JPEG)
-{
-    pyJPEG_Type.tp_new = pyJPEG_new;
-    pyJPEG_Type.tp_methods = pyJPEG_Methods;
-    if (PyType_CheckAndReady(&pyJPEG_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyJPEG_Type);
-    return (PyObject*)&pyJPEG_Type;
-}
+PY_PLASMA_TYPE_NO_BASE(JPEG, "plJPEG") { }

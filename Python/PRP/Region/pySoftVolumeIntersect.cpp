@@ -20,18 +20,15 @@
 
 PY_PLASMA_NEW(SoftVolumeIntersect, plSoftVolumeIntersect)
 
-PY_PLASMA_TYPE(SoftVolumeIntersect, plSoftVolumeIntersect,
-               "plSoftVolumeIntersect wrapper")
+static PyType_Slot pySoftVolumeIntersect_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plSoftVolumeIntersect wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pySoftVolumeIntersect_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(SoftVolumeIntersect)
-{
-    pySoftVolumeIntersect_Type.tp_new = pySoftVolumeIntersect_new;
-    pySoftVolumeIntersect_Type.tp_base = &pySoftVolumeComplex_Type;
-    if (PyType_CheckAndReady(&pySoftVolumeIntersect_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pySoftVolumeIntersect_Type);
-    return (PyObject*)&pySoftVolumeIntersect_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    SoftVolumeIntersect, "plSoftVolumeIntersect",
+    SoftVolumeComplex, "plSoftVolumeComplex"
+) { }
 
 PY_PLASMA_IFC_METHODS(SoftVolumeIntersect, plSoftVolumeIntersect)

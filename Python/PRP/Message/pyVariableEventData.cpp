@@ -34,19 +34,16 @@ static PyGetSetDef pyVariableEventData_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(VariableEventData, proVariableEventData,
-               "proVariableEventData wrapper")
+static PyType_Slot pyVariableEventData_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "proVariableEventData wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyVariableEventData_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyVariableEventData_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(VariableEventData)
-{
-    pyVariableEventData_Type.tp_new = pyVariableEventData_new;
-    pyVariableEventData_Type.tp_getset = pyVariableEventData_GetSet;
-    pyVariableEventData_Type.tp_base = &pyEventData_Type;
-    if (PyType_CheckAndReady(&pyVariableEventData_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyVariableEventData_Type);
-    return (PyObject*)&pyVariableEventData_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    VariableEventData, "proVariableEventData",
+    EventData, "proEventData"
+) { }
 
 PY_PLASMA_IFC_METHODS(VariableEventData, proVariableEventData)

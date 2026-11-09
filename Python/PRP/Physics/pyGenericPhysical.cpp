@@ -192,19 +192,17 @@ static PyGetSetDef pyGenericPhysical_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(GenericPhysical, plGenericPhysical, "plGenericPhysical wrapper")
+static PyType_Slot pyGenericPhysical_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plGenericPhysical wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyGenericPhysical_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyGenericPhysical_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyGenericPhysical_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(GenericPhysical)
-{
-    pyGenericPhysical_Type.tp_new = pyGenericPhysical_new;
-    pyGenericPhysical_Type.tp_methods = pyGenericPhysical_Methods;
-    pyGenericPhysical_Type.tp_getset = pyGenericPhysical_GetSet;
-    pyGenericPhysical_Type.tp_base = &pyPhysical_Type;
-    if (PyType_CheckAndReady(&pyGenericPhysical_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyGenericPhysical_Type);
-    return (PyObject*)&pyGenericPhysical_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    GenericPhysical, "plGenericPhysical",
+    Physical, "plPhysical"
+) { }
 
 PY_PLASMA_IFC_METHODS(GenericPhysical, plGenericPhysical)

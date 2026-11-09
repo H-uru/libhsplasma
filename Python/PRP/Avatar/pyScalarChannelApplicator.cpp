@@ -21,18 +21,15 @@
 
 PY_PLASMA_NEW(ScalarChannelApplicator, plScalarChannelApplicator)
 
-PY_PLASMA_TYPE(ScalarChannelApplicator, plScalarChannelApplicator,
-               "plScalarChannelApplicator wrapper")
+static PyType_Slot pyScalarChannelApplicator_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plScalarChannelApplicator wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyScalarChannelApplicator_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ScalarChannelApplicator)
-{
-    pyScalarChannelApplicator_Type.tp_new = pyScalarChannelApplicator_new;
-    pyScalarChannelApplicator_Type.tp_base = &pyAGApplicator_Type;
-    if (PyType_CheckAndReady(&pyScalarChannelApplicator_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyScalarChannelApplicator_Type);
-    return (PyObject*)&pyScalarChannelApplicator_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    ScalarChannelApplicator, "plScalarChannelApplicator",
+    AGApplicator, "plAGApplicator"
+) { }
 
 PY_PLASMA_IFC_METHODS(ScalarChannelApplicator, plScalarChannelApplicator)

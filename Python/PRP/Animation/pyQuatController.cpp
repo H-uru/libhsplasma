@@ -22,18 +22,16 @@
 PY_PLASMA_EMPTY_INIT(QuatController)
 PY_PLASMA_NEW(QuatController, plQuatController)
 
-PY_PLASMA_TYPE(QuatController, plQuatController, "plQuatController wrapper")
+static PyType_Slot pyQuatController_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plQuatController wrapper"),
+    PY_TYPE_SLOT(Py_tp_init, pyQuatController___init__),
+    PY_TYPE_SLOT(Py_tp_new, pyQuatController_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(QuatController)
-{
-    pyQuatController_Type.tp_init = pyQuatController___init__;
-    pyQuatController_Type.tp_new = pyQuatController_new;
-    pyQuatController_Type.tp_base = &pyLeafController_Type;
-    if (PyType_CheckAndReady(&pyQuatController_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyQuatController_Type);
-    return (PyObject*)&pyQuatController_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    QuatController, "plQuatController",
+    LeafController, "plLeafController"
+) { }
 
 PY_PLASMA_IFC_METHODS(QuatController, plQuatController)

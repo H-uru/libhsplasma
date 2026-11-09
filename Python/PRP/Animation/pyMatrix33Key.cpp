@@ -29,19 +29,14 @@ static PyGetSetDef pyMatrix33Key_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(Matrix33Key, hsMatrix33Key, "hsMatrix33Key wrapper")
+static PyType_Slot pyMatrix33Key_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "hsMatrix33Key wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyMatrix33Key_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pyMatrix33Key___init__),
+    PY_TYPE_SLOT(Py_tp_new, pyMatrix33Key_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(Matrix33Key)
-{
-    pyMatrix33Key_Type.tp_init = pyMatrix33Key___init__;
-    pyMatrix33Key_Type.tp_new = pyMatrix33Key_new;
-    pyMatrix33Key_Type.tp_getset = pyMatrix33Key_GetSet;
-    pyMatrix33Key_Type.tp_base = &pyKeyFrame_Type;
-    if (PyType_CheckAndReady(&pyMatrix33Key_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyMatrix33Key_Type);
-    return (PyObject*)&pyMatrix33Key_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(Matrix33Key, "hsMatrix33Key", KeyFrame, "hsKeyFrame") { }
 
 PY_PLASMA_IFC_METHODS(Matrix33Key, hsMatrix33Key)

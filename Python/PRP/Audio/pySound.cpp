@@ -68,16 +68,15 @@ static PyGetSetDef pySound_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(Sound, plSound, "plSound wrapper")
+static PyType_Slot pySound_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plSound wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pySound_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pySound_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(Sound)
+PY_PLASMA_TYPE_WITH_BASE(Sound, "plSound", SynchedObject, "plSynchedObject")
 {
-    pySound_Type.tp_new = pySound_new;
-    pySound_Type.tp_getset = pySound_GetSet;
-    pySound_Type.tp_base = &pySynchedObject_Type;
-    if (PyType_CheckAndReady(&pySound_Type) < 0)
-        return nullptr;
-
     /* Konstants */
     PY_TYPE_ADD_CONST(Sound, "kPropIs3DSound", plSound::kPropIs3DSound);
     PY_TYPE_ADD_CONST(Sound, "kPropDisableLOD", plSound::kPropDisableLOD);
@@ -96,11 +95,8 @@ PY_PLASMA_TYPE_INIT(Sound)
     PY_TYPE_ADD_CONST(Sound, "kNPCVoices", plSound::kNPCVoices);
 
     /* Nested class */
-    PyDict_SetItemString(pySound_Type.tp_dict,
+    PyDict_SetItemString(pySound_Type->tp_dict,
                          "plFadeParams", Init_pyFadeParams_Type());
-
-    Py_INCREF(&pySound_Type);
-    return (PyObject*)&pySound_Type;
 }
 
 PY_PLASMA_IFC_METHODS(Sound, plSound)

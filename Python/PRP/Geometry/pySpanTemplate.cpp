@@ -72,18 +72,14 @@ static PyGetSetDef pySpanTemplate_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(SpanTemplate, plSpanTemplate, "plSpanTemplate wrapper")
+static PyType_Slot pySpanTemplate_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plSpanTemplate wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pySpanTemplate_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pySpanTemplate_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pySpanTemplate_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(SpanTemplate)
-{
-    pySpanTemplate_Type.tp_new = pySpanTemplate_new;
-    pySpanTemplate_Type.tp_methods = pySpanTemplate_Methods;
-    pySpanTemplate_Type.tp_getset = pySpanTemplate_GetSet;
-    if (PyType_CheckAndReady(&pySpanTemplate_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pySpanTemplate_Type);
-    return (PyObject*)&pySpanTemplate_Type;
-}
+PY_PLASMA_TYPE_NO_BASE(SpanTemplate, "plSpanTemplate") { }
 
 PY_PLASMA_IFC_METHODS(SpanTemplate, plSpanTemplate)

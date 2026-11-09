@@ -69,20 +69,17 @@ static PyGetSetDef pyORConditionalObject_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(ORConditionalObject, plORConditionalObject,
-               "plORConditionalObject wrapper")
+static PyType_Slot pyORConditionalObject_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plORConditionalObject wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyORConditionalObject_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyORConditionalObject_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyORConditionalObject_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ORConditionalObject)
-{
-    pyORConditionalObject_Type.tp_new = pyORConditionalObject_new;
-    pyORConditionalObject_Type.tp_methods = pyORConditionalObject_Methods;
-    pyORConditionalObject_Type.tp_getset = pyORConditionalObject_GetSet;
-    pyORConditionalObject_Type.tp_base = &pyConditionalObject_Type;
-    if (PyType_CheckAndReady(&pyORConditionalObject_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyORConditionalObject_Type);
-    return (PyObject*)&pyORConditionalObject_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    ORConditionalObject, "plORConditionalObject",
+    ConditionalObject, "plConditionalObject"
+) { }
 
 PY_PLASMA_IFC_METHODS(ORConditionalObject, plORConditionalObject)

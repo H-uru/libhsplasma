@@ -21,17 +21,15 @@
 
 PY_PLASMA_NEW(2WayWinAudible, pl2WayWinAudible)
 
-PY_PLASMA_TYPE(2WayWinAudible, pl2WayWinAudible, "pl2WayWinAudible wrapper")
+static PyType_Slot py2WayWinAudible_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "pl2WayWinAudible wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, py2WayWinAudible_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(2WayWinAudible)
-{
-    py2WayWinAudible_Type.tp_new = py2WayWinAudible_new;
-    py2WayWinAudible_Type.tp_base = &pyWinAudible_Type;
-    if (PyType_CheckAndReady(&py2WayWinAudible_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&py2WayWinAudible_Type);
-    return (PyObject*)&py2WayWinAudible_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    2WayWinAudible, "pl2WayWinAudible",
+    WinAudible, "plWinAudible"
+) { }
 
 PY_PLASMA_IFC_METHODS(2WayWinAudible, pl2WayWinAudible)

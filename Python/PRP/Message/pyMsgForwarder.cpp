@@ -74,19 +74,17 @@ static PyGetSetDef pyMsgForwarder_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(MsgForwarder, plMsgForwarder, "plMsgForwarder wrapper")
+static PyType_Slot pyMsgForwarder_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plMsgForwarder wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyMsgForwarder_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyMsgForwarder_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyMsgForwarder_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(MsgForwarder)
-{
-    pyMsgForwarder_Type.tp_new = pyMsgForwarder_new;
-    pyMsgForwarder_Type.tp_methods = pyMsgForwarder_Methods;
-    pyMsgForwarder_Type.tp_getset = pyMsgForwarder_GetSet;
-    pyMsgForwarder_Type.tp_base = &pyKeyedObject_Type;
-    if (PyType_CheckAndReady(&pyMsgForwarder_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyMsgForwarder_Type);
-    return (PyObject*)&pyMsgForwarder_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    MsgForwarder, "plMsgForwarder",
+    KeyedObject, "hsKeyedObject"
+) { }
 
 PY_PLASMA_IFC_METHODS(MsgForwarder, plMsgForwarder)

@@ -27,18 +27,13 @@
 
 PY_PLASMA_NEW(CameraBrain, plCameraBrain)
 
-PY_PLASMA_TYPE(CameraBrain, plCameraBrain, "plCameraBrain wrapper")
+static PyType_Slot pyCameraBrain_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plCameraBrain wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyCameraBrain_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(CameraBrain)
-{
-    pyCameraBrain_Type.tp_new = pyCameraBrain_new;
-    pyCameraBrain_Type.tp_base = &pyKeyedObject_Type;
-    if (PyType_CheckAndReady(&pyCameraBrain_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyCameraBrain_Type);
-    return (PyObject*)&pyCameraBrain_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(CameraBrain, "plCameraBrain", KeyedObject, "hsKeyedObject") { }
 
 PY_PLASMA_IFC_METHODS(CameraBrain, plCameraBrain)
 
@@ -133,18 +128,16 @@ static PyGetSetDef pyCameraBrain1_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(CameraBrain1, plCameraBrain1, "plCameraBrain1 wrapper")
+static PyType_Slot pyCameraBrain1_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plCameraBrain1 wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyCameraBrain1_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyCameraBrain1_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyCameraBrain1_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(CameraBrain1)
+PY_PLASMA_TYPE_WITH_BASE(CameraBrain1, "plCameraBrain1", CameraBrain, "plCameraBrain")
 {
-    pyCameraBrain1_Type.tp_new = pyCameraBrain1_new;
-    pyCameraBrain1_Type.tp_methods = pyCameraBrain1_Methods;
-    pyCameraBrain1_Type.tp_getset = pyCameraBrain1_GetSet;
-    pyCameraBrain1_Type.tp_base = &pyCameraBrain_Type;
-    if (PyType_CheckAndReady(&pyCameraBrain1_Type) < 0)
-        return nullptr;
-
-    /* Konstants */
     PY_TYPE_ADD_CONST(CameraBrain1, "kCutPos", plCameraBrain1::kCutPos);
     PY_TYPE_ADD_CONST(CameraBrain1, "kCutPosOnce", plCameraBrain1::kCutPosOnce);
     PY_TYPE_ADD_CONST(CameraBrain1, "kCutPOA", plCameraBrain1::kCutPOA);
@@ -171,9 +164,6 @@ PY_PLASMA_TYPE_INIT(CameraBrain1)
     PY_TYPE_ADD_CONST(CameraBrain1, "kSpeedUpWhenRunning", plCameraBrain1::kSpeedUpWhenRunning);
     PY_TYPE_ADD_CONST(CameraBrain1, "kFallingStopped", plCameraBrain1::kFallingStopped);
     PY_TYPE_ADD_CONST(CameraBrain1, "kBeginFalling", plCameraBrain1::kBeginFalling);
-
-    Py_INCREF(&pyCameraBrain1_Type);
-    return (PyObject*)&pyCameraBrain1_Type;
 }
 
 PY_PLASMA_IFC_METHODS(CameraBrain1, plCameraBrain1)
@@ -189,19 +179,15 @@ static PyGetSetDef pyCameraBrain1_Avatar_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(CameraBrain1_Avatar, plCameraBrain1_Avatar, "plCameraBrain1_Avatar wrapper")
+static PyType_Slot pyCameraBrain1_Avatar_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plCameraBrain1_Avatar wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyCameraBrain1_Avatar_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyCameraBrain1_Avatar_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(CameraBrain1_Avatar)
-{
-    pyCameraBrain1_Avatar_Type.tp_new = pyCameraBrain1_Avatar_new;
-    pyCameraBrain1_Avatar_Type.tp_getset = pyCameraBrain1_Avatar_GetSet;
-    pyCameraBrain1_Avatar_Type.tp_base = &pyCameraBrain1_Type;
-    if (PyType_CheckAndReady(&pyCameraBrain1_Avatar_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyCameraBrain1_Avatar_Type);
-    return (PyObject*)&pyCameraBrain1_Avatar_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(CameraBrain1_Avatar, "plCameraBrain1_Avatar",
+                         CameraBrain1, "plCameraBrain1") { }
 
 PY_PLASMA_IFC_METHODS(CameraBrain1_Avatar, plCameraBrain1_Avatar)
 
@@ -209,19 +195,14 @@ PY_PLASMA_IFC_METHODS(CameraBrain1_Avatar, plCameraBrain1_Avatar)
 
 PY_PLASMA_NEW(CameraBrain1_FirstPerson, plCameraBrain1_FirstPerson)
 
-PY_PLASMA_TYPE(CameraBrain1_FirstPerson, plCameraBrain1_FirstPerson,
-               "plCameraBrain1_FirstPerson wrapper")
+static PyType_Slot pyCameraBrain1_FirstPerson_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plCameraBrain1_FirstPerson wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyCameraBrain1_FirstPerson_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(CameraBrain1_FirstPerson)
-{
-    pyCameraBrain1_FirstPerson_Type.tp_new = pyCameraBrain1_FirstPerson_new;
-    pyCameraBrain1_FirstPerson_Type.tp_base = &pyCameraBrain1_Avatar_Type;
-    if (PyType_CheckAndReady(&pyCameraBrain1_FirstPerson_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyCameraBrain1_FirstPerson_Type);
-    return (PyObject*)&pyCameraBrain1_FirstPerson_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(CameraBrain1_FirstPerson, "plCameraBrain1_FirstPerson",
+                         CameraBrain1_Avatar, "plCameraBrain1_Avatar") { }
 
 PY_PLASMA_IFC_METHODS(CameraBrain1_FirstPerson, plCameraBrain1_FirstPerson)
 
@@ -236,19 +217,14 @@ static PyGetSetDef pyCameraBrain1_Fixed_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(CameraBrain1_Fixed, plCameraBrain1_Fixed, "plCameraBrain1_Fixed wrapper")
+static PyType_Slot pyCameraBrain1_Fixed_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plCameraBrain1_Fixed wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyCameraBrain1_Fixed_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyCameraBrain1_Fixed_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(CameraBrain1_Fixed)
-{
-    pyCameraBrain1_Fixed_Type.tp_new = pyCameraBrain1_Fixed_new;
-    pyCameraBrain1_Fixed_Type.tp_getset = pyCameraBrain1_Fixed_GetSet;
-    pyCameraBrain1_Fixed_Type.tp_base = &pyCameraBrain1_Type;
-    if (PyType_CheckAndReady(&pyCameraBrain1_Fixed_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyCameraBrain1_Fixed_Type);
-    return (PyObject*)&pyCameraBrain1_Fixed_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(CameraBrain1_Fixed, "plCameraBrain1_Fixed", CameraBrain1, "plCameraBrain1") { }
 
 PY_PLASMA_IFC_METHODS(CameraBrain1_Fixed, plCameraBrain1_Fixed)
 
@@ -273,16 +249,16 @@ static PyGetSetDef pyCameraBrain1_Circle_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(CameraBrain1_Circle, plCameraBrain1_Circle, "plCameraBrain1_Circle wrapper")
+static PyType_Slot pyCameraBrain1_Circle_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plCameraBrain1_Circle wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyCameraBrain1_Circle_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyCameraBrain1_Circle_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(CameraBrain1_Circle)
+PY_PLASMA_TYPE_WITH_BASE(CameraBrain1_Circle, "plCameraBrain1_Circle",
+                         CameraBrain1_Fixed, "plCameraBrain1_Fixed")
 {
-    pyCameraBrain1_Circle_Type.tp_new = pyCameraBrain1_Circle_new;
-    pyCameraBrain1_Circle_Type.tp_getset = pyCameraBrain1_Circle_GetSet;
-    pyCameraBrain1_Circle_Type.tp_base = &pyCameraBrain1_Fixed_Type;
-    if (PyType_CheckAndReady(&pyCameraBrain1_Circle_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(CameraBrain1_Circle, "kLagged", plCameraBrain1_Circle::kLagged);
     PY_TYPE_ADD_CONST(CameraBrain1_Circle, "kAbsoluteLag", plCameraBrain1_Circle::kAbsoluteLag);
     PY_TYPE_ADD_CONST(CameraBrain1_Circle, "kFarthest", plCameraBrain1_Circle::kFarthest);
@@ -290,9 +266,6 @@ PY_PLASMA_TYPE_INIT(CameraBrain1_Circle)
     PY_TYPE_ADD_CONST(CameraBrain1_Circle, "kHasCenterObject", plCameraBrain1_Circle::kHasCenterObject);
     PY_TYPE_ADD_CONST(CameraBrain1_Circle, "kPOAObject", plCameraBrain1_Circle::kPOAObject);
     PY_TYPE_ADD_CONST(CameraBrain1_Circle, "kCircleLocalAvatar", plCameraBrain1_Circle::kCircleLocalAvatar);
-
-    Py_INCREF(&pyCameraBrain1_Circle_Type);
-    return (PyObject*)&pyCameraBrain1_Circle_Type;
 }
 
 PY_PLASMA_IFC_METHODS(CameraBrain1_Circle, plCameraBrain1_Circle)

@@ -32,19 +32,16 @@ static PyGetSetDef pyOfferLinkBookEventData_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(OfferLinkBookEventData, proOfferLinkBookEventData,
-               "proOfferLinkBookEventData wrapper")
+static PyType_Slot pyOfferLinkBookEventData_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "proOfferLinkBookEventData wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyOfferLinkBookEventData_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyOfferLinkBookEventData_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(OfferLinkBookEventData)
-{
-    pyOfferLinkBookEventData_Type.tp_new = pyOfferLinkBookEventData_new;
-    pyOfferLinkBookEventData_Type.tp_getset = pyOfferLinkBookEventData_GetSet;
-    pyOfferLinkBookEventData_Type.tp_base = &pyEventData_Type;
-    if (PyType_CheckAndReady(&pyOfferLinkBookEventData_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyOfferLinkBookEventData_Type);
-    return (PyObject*)&pyOfferLinkBookEventData_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    OfferLinkBookEventData, "proOfferLinkBookEventData",
+    EventData, "proEventData"
+) { }
 
 PY_PLASMA_IFC_METHODS(OfferLinkBookEventData, proOfferLinkBookEventData)

@@ -56,20 +56,17 @@ static PyGetSetDef pyEAXListenerMod_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(EAXListenerMod, plEAXListenerMod,
-               "plEAXListenerMod wrapper")
+static PyType_Slot pyEAXListenerMod_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plEAXListenerMod wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyEAXListenerMod_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyEAXListenerMod_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(EAXListenerMod)
-{
-    pyEAXListenerMod_Type.tp_new = pyEAXListenerMod_new;
-    pyEAXListenerMod_Type.tp_getset = pyEAXListenerMod_GetSet;
-    pyEAXListenerMod_Type.tp_base = &pySingleModifier_Type;
-    if (PyType_CheckAndReady(&pyEAXListenerMod_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyEAXListenerMod_Type);
-    return (PyObject*)&pyEAXListenerMod_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    EAXListenerMod, "plEAXListenerMod",
+    SingleModifier, "plSingleModifier"
+) { }
 
 PY_PLASMA_IFC_METHODS(EAXListenerMod, plEAXListenerMod)
 

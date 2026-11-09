@@ -87,17 +87,16 @@ static PyGetSetDef pyBitmap_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(Bitmap, plBitmap, "plBitmap wrapper")
+static PyType_Slot pyBitmap_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plBitmap wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyBitmap_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyBitmap_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyBitmap_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(Bitmap)
+PY_PLASMA_TYPE_WITH_BASE(Bitmap, "plBitmap", KeyedObject, "hsKeyedObject")
 {
-    pyBitmap_Type.tp_new = pyBitmap_new;
-    pyBitmap_Type.tp_methods = pyBitmap_Methods;
-    pyBitmap_Type.tp_getset = pyBitmap_GetSet;
-    pyBitmap_Type.tp_base = &pyKeyedObject_Type;
-    if (PyType_CheckAndReady(&pyBitmap_Type) < 0)
-        return nullptr;
-
     // Flags
     PY_TYPE_ADD_CONST(Bitmap, "kAlphaChannelFlag", plBitmap::kAlphaChannelFlag);
     PY_TYPE_ADD_CONST(Bitmap, "kAlphaBitFlag", plBitmap::kAlphaBitFlag);
@@ -140,9 +139,6 @@ PY_PLASMA_TYPE_INIT(Bitmap)
     PY_TYPE_ADD_CONST(Bitmap, "kRGB1555", plBitmap::kRGB1555);
     PY_TYPE_ADD_CONST(Bitmap, "kInten8", plBitmap::kInten8);
     PY_TYPE_ADD_CONST(Bitmap, "kAInten88", plBitmap::kAInten88);
-
-    Py_INCREF(&pyBitmap_Type);
-    return (PyObject*)&pyBitmap_Type;
 }
 
 PY_PLASMA_IFC_METHODS(Bitmap, plBitmap)

@@ -29,19 +29,14 @@ static PyGetSetDef pyQuatKey_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(QuatKey, hsQuatKey, "hsQuatKey wrapper")
+static PyType_Slot pyQuatKey_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "hsQuatKey wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyQuatKey_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pyQuatKey___init__),
+    PY_TYPE_SLOT(Py_tp_new, pyQuatKey_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(QuatKey)
-{
-    pyQuatKey_Type.tp_init = pyQuatKey___init__;
-    pyQuatKey_Type.tp_new = pyQuatKey_new;
-    pyQuatKey_Type.tp_getset = pyQuatKey_GetSet;
-    pyQuatKey_Type.tp_base = &pyKeyFrame_Type;
-    if (PyType_CheckAndReady(&pyQuatKey_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyQuatKey_Type);
-    return (PyObject*)&pyQuatKey_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(QuatKey, "hsQuatKey", KeyFrame, "hsKeyFrame") { }
 
 PY_PLASMA_IFC_METHODS(QuatKey, hsQuatKey)

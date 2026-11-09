@@ -22,17 +22,15 @@
 
 PY_PLASMA_NEW(SpawnModifier, plSpawnModifier)
 
-PY_PLASMA_TYPE(SpawnModifier, plSpawnModifier, "plSpawnModifier wrapper")
+static PyType_Slot pySpawnModifier_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plSpawnModifier wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pySpawnModifier_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(SpawnModifier)
-{
-    pySpawnModifier_Type.tp_new = pySpawnModifier_new;
-    pySpawnModifier_Type.tp_base = &pyMultiModifier_Type;
-    if (PyType_CheckAndReady(&pySpawnModifier_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pySpawnModifier_Type);
-    return (PyObject*)&pySpawnModifier_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    SpawnModifier, "plSpawnModifier",
+    MultiModifier, "plMultiModifier"
+) { }
 
 PY_PLASMA_IFC_METHODS(SpawnModifier, plSpawnModifier)

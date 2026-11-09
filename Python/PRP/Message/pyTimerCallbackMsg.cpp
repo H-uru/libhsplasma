@@ -30,18 +30,16 @@ static PyGetSetDef pyTimerCallbackMsg_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(TimerCallbackMsg, plTimerCallbackMsg, "plTimerCallbackMsg wrapper")
+static PyType_Slot pyTimerCallbackMsg_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plTimerCallbackMsg wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyTimerCallbackMsg_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyTimerCallbackMsg_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(TimerCallbackMsg)
-{
-    pyTimerCallbackMsg_Type.tp_new = pyTimerCallbackMsg_new;
-    pyTimerCallbackMsg_Type.tp_getset = pyTimerCallbackMsg_GetSet;
-    pyTimerCallbackMsg_Type.tp_base = &pyMessage_Type;
-    if (PyType_CheckAndReady(&pyTimerCallbackMsg_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyTimerCallbackMsg_Type);
-    return (PyObject*)&pyTimerCallbackMsg_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    TimerCallbackMsg, "plTimerCallbackMsg",
+    Message, "plMessage"
+) { }
 
 PY_PLASMA_IFC_METHODS(TimerCallbackMsg, plTimerCallbackMsg)

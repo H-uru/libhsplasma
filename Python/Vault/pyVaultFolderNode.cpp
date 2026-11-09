@@ -27,18 +27,16 @@ static PyGetSetDef pyVaultFolderNode_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(VaultFolderNode, plVaultFolderNode, "plVaultFolderNode wrapper")
+static PyType_Slot pyVaultFolderNode_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plVaultFolderNode wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyVaultFolderNode_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyVaultFolderNode_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(VaultFolderNode)
-{
-    pyVaultFolderNode_Type.tp_new = pyVaultFolderNode_new;
-    pyVaultFolderNode_Type.tp_getset = pyVaultFolderNode_GetSet;
-    pyVaultFolderNode_Type.tp_base = &pyVaultNode_Type;
-    if (PyType_CheckAndReady(&pyVaultFolderNode_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyVaultFolderNode_Type);
-    return (PyObject*)&pyVaultFolderNode_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    VaultFolderNode, "plVaultFolderNode",
+    VaultNode, "plVaultNode"
+) { }
 
 PY_PLASMA_VALUE_IFC_METHODS(VaultFolderNode, plVaultFolderNode)

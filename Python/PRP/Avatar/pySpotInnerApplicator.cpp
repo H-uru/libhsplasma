@@ -21,18 +21,15 @@
 
 PY_PLASMA_NEW(SpotInnerApplicator, plSpotInnerApplicator)
 
-PY_PLASMA_TYPE(SpotInnerApplicator, plSpotInnerApplicator,
-               "plSpotInnerApplicator wrapper")
+static PyType_Slot pySpotInnerApplicator_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plSpotInnerApplicator wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pySpotInnerApplicator_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(SpotInnerApplicator)
-{
-    pySpotInnerApplicator_Type.tp_new = pySpotInnerApplicator_new;
-    pySpotInnerApplicator_Type.tp_base = &pyAGApplicator_Type;
-    if (PyType_CheckAndReady(&pySpotInnerApplicator_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pySpotInnerApplicator_Type);
-    return (PyObject*)&pySpotInnerApplicator_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    SpotInnerApplicator, "plSpotInnerApplicator",
+    AGApplicator, "plAGApplicator"
+) { }
 
 PY_PLASMA_IFC_METHODS(SpotInnerApplicator, plSpotInnerApplicator)

@@ -28,19 +28,16 @@ static PyGetSetDef pyClimbingBlockerHitEventData_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(ClimbingBlockerHitEventData, proClimbingBlockerHitEventData,
-               "proClimbingBlockerHitEventData wrapper")
+static PyType_Slot pyClimbingBlockerHitEventData_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "proClimbingBlockerHitEventData wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyClimbingBlockerHitEventData_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyClimbingBlockerHitEventData_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ClimbingBlockerHitEventData)
-{
-    pyClimbingBlockerHitEventData_Type.tp_new = pyClimbingBlockerHitEventData_new;
-    pyClimbingBlockerHitEventData_Type.tp_getset = pyClimbingBlockerHitEventData_GetSet;
-    pyClimbingBlockerHitEventData_Type.tp_base = &pyEventData_Type;
-    if (PyType_CheckAndReady(&pyClimbingBlockerHitEventData_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyClimbingBlockerHitEventData_Type);
-    return (PyObject*)&pyClimbingBlockerHitEventData_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    ClimbingBlockerHitEventData, "proClimbingBlockerHitEventData",
+    EventData, "proEventData"
+) { }
 
 PY_PLASMA_IFC_METHODS(ClimbingBlockerHitEventData, proClimbingBlockerHitEventData)

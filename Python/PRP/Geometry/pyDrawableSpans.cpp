@@ -453,19 +453,14 @@ static PyGetSetDef pyDrawableSpans_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(DrawableSpans, plDrawableSpans, "plDrawableSpans wrapper")
+static PyType_Slot pyDrawableSpans_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plDrawableSpans wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyDrawableSpans_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyDrawableSpans_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyDrawableSpans_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(DrawableSpans)
-{
-    pyDrawableSpans_Type.tp_new = pyDrawableSpans_new;
-    pyDrawableSpans_Type.tp_methods = pyDrawableSpans_Methods;
-    pyDrawableSpans_Type.tp_getset = pyDrawableSpans_GetSet;
-    pyDrawableSpans_Type.tp_base = &pyDrawable_Type;
-    if (PyType_CheckAndReady(&pyDrawableSpans_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyDrawableSpans_Type);
-    return (PyObject*)&pyDrawableSpans_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(DrawableSpans, "plDrawableSpans", Drawable, "plDrawable") { }
 
 PY_PLASMA_IFC_METHODS(DrawableSpans, plDrawableSpans)

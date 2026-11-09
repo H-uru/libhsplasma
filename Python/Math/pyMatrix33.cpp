@@ -136,24 +136,18 @@ PyMethodDef pyMatrix33_Methods[] = {
     PY_METHOD_TERMINATOR
 };
 
-PY_PLASMA_TYPE(Matrix33, hsMatrix33, "hsMatrix33 wrapper");
-PY_PLASMA_TYPE_AS_MAPPING(Matrix33)
+static PyType_Slot pyMatrix33_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "hsMatrix33 wrapper"),
+    PY_TYPE_SLOT(Py_tp_dealloc, pyMatrix33_dealloc),
+    PY_TYPE_SLOT(Py_tp_getset, pyMatrix33_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pyMatrix33___init__),
+    PY_TYPE_SLOT(Py_tp_methods, pyMatrix33_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyMatrix33_new),
+    PY_TYPE_SLOT(Py_mp_ass_subscript, pyMatrix33_mp_ass_subscript),
+    PY_TYPE_SLOT(Py_mp_subscript, pyMatrix33_mp_subscript),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(Matrix33)
-{
-    pyMatrix33_As_Mapping.mp_subscript = pyMatrix33_mp_subscript;
-    pyMatrix33_As_Mapping.mp_ass_subscript = pyMatrix33_mp_ass_subscript;
-    pyMatrix33_Type.tp_dealloc = pyMatrix33_dealloc;
-    pyMatrix33_Type.tp_init = pyMatrix33___init__;
-    pyMatrix33_Type.tp_new = pyMatrix33_new;
-    pyMatrix33_Type.tp_as_mapping = &pyMatrix33_As_Mapping;
-    pyMatrix33_Type.tp_methods = pyMatrix33_Methods;
-    pyMatrix33_Type.tp_getset = pyMatrix33_GetSet;
-    if (PyType_CheckAndReady(&pyMatrix33_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyMatrix33_Type);
-    return (PyObject*)&pyMatrix33_Type;
-}
+PY_PLASMA_TYPE_NO_BASE(Matrix33, "hsMatrix33") { }
 
 PY_PLASMA_VALUE_IFC_METHODS(Matrix33, hsMatrix33)

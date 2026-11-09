@@ -43,19 +43,16 @@ static PyGetSetDef pyOneTimeParticleGenerator_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(OneTimeParticleGenerator, plOneTimeParticleGenerator,
-               "plOneTimeParticleGenerator wrapper")
+static PyType_Slot pyOneTimeParticleGenerator_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plOneTimeParticleGenerator wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyOneTimeParticleGenerator_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyOneTimeParticleGenerator_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(OneTimeParticleGenerator)
-{
-    pyOneTimeParticleGenerator_Type.tp_new = pyOneTimeParticleGenerator_new;
-    pyOneTimeParticleGenerator_Type.tp_getset = pyOneTimeParticleGenerator_GetSet;
-    pyOneTimeParticleGenerator_Type.tp_base = &pyParticleGenerator_Type;
-    if (PyType_CheckAndReady(&pyOneTimeParticleGenerator_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyOneTimeParticleGenerator_Type);
-    return (PyObject*)&pyOneTimeParticleGenerator_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    OneTimeParticleGenerator, "plOneTimeParticleGenerator",
+    ParticleGenerator, "plParticleGenerator"
+) { }
 
 PY_PLASMA_IFC_METHODS(OneTimeParticleGenerator, plOneTimeParticleGenerator)

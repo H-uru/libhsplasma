@@ -31,19 +31,16 @@ static PyGetSetDef pyObjectInVolumeAndFacingDetector_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(ObjectInVolumeAndFacingDetector, plObjectInVolumeAndFacingDetector,
-               "plObjectInVolumeAndFacingDetector wrapper")
+static PyType_Slot pyObjectInVolumeAndFacingDetector_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plObjectInVolumeAndFacingDetector wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyObjectInVolumeAndFacingDetector_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyObjectInVolumeAndFacingDetector_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ObjectInVolumeAndFacingDetector)
-{
-    pyObjectInVolumeAndFacingDetector_Type.tp_new = pyObjectInVolumeAndFacingDetector_new;
-    pyObjectInVolumeAndFacingDetector_Type.tp_getset = pyObjectInVolumeAndFacingDetector_GetSet;
-    pyObjectInVolumeAndFacingDetector_Type.tp_base = &pyObjectInVolumeDetector_Type;
-    if (PyType_CheckAndReady(&pyObjectInVolumeAndFacingDetector_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyObjectInVolumeAndFacingDetector_Type);
-    return (PyObject*)&pyObjectInVolumeAndFacingDetector_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    ObjectInVolumeAndFacingDetector, "plObjectInVolumeAndFacingDetector",
+    ObjectInVolumeDetector, "plObjectInVolumeDetector"
+) { }
 
 PY_PLASMA_IFC_METHODS(ObjectInVolumeAndFacingDetector, plObjectInVolumeAndFacingDetector)

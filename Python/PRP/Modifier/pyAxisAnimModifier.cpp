@@ -42,19 +42,16 @@ static PyGetSetDef pyAxisAnimModifier_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(AxisAnimModifier, plAxisAnimModifier,
-    "plAxisAnimModifier wrapper")
+static PyType_Slot pyAxisAnimModifier_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plAxisAnimModifier wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyAxisAnimModifier_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyAxisAnimModifier_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(AxisAnimModifier)
-{
-    pyAxisAnimModifier_Type.tp_new = pyAxisAnimModifier_new;
-    pyAxisAnimModifier_Type.tp_getset = pyAxisAnimModifier_GetSet;
-    pyAxisAnimModifier_Type.tp_base = &pySingleModifier_Type;
-    if (PyType_CheckAndReady(&pyAxisAnimModifier_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyAxisAnimModifier_Type);
-    return (PyObject*)&pyAxisAnimModifier_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    AxisAnimModifier, "plAxisAnimModifier",
+    SingleModifier, "plSingleModifier"
+) { }
 
 PY_PLASMA_IFC_METHODS(AxisAnimModifier, plAxisAnimModifier)

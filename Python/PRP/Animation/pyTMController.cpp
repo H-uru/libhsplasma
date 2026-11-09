@@ -50,20 +50,18 @@ static PyGetSetDef pyTMController_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(TMController, plTMController, "plTMController wrapper")
+static PyType_Slot pyTMController_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plTMController wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyTMController_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pyTMController___init__),
+    PY_TYPE_SLOT(Py_tp_methods, pyTMController_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyTMController_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(TMController)
-{
-    pyTMController_Type.tp_init = pyTMController___init__;
-    pyTMController_Type.tp_new = pyTMController_new;
-    pyTMController_Type.tp_methods = pyTMController_Methods;
-    pyTMController_Type.tp_getset = pyTMController_GetSet;
-    pyTMController_Type.tp_base = &pyController_Type;
-    if (PyType_CheckAndReady(&pyTMController_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyTMController_Type);
-    return (PyObject*)&pyTMController_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    TMController, "plTMController",
+    Controller, "plController"
+) { }
 
 PY_PLASMA_IFC_METHODS(TMController, plTMController)

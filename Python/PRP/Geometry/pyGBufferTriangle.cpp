@@ -79,20 +79,16 @@ static PyGetSetDef pyGBufferTriangle_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(GBufferTriangle, plGBufferTriangle, "plGBufferTriangle wrapper")
+static PyType_Slot pyGBufferTriangle_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plGBufferTriangle wrapper"),
+    PY_TYPE_SLOT(Py_tp_dealloc, pyGBufferTriangle_dealloc),
+    PY_TYPE_SLOT(Py_tp_getset, pyGBufferTriangle_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pyGBufferTriangle___init__),
+    PY_TYPE_SLOT(Py_tp_methods, pyGBufferTriangle_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyGBufferTriangle_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(GBufferTriangle)
-{
-    pyGBufferTriangle_Type.tp_dealloc = pyGBufferTriangle_dealloc;
-    pyGBufferTriangle_Type.tp_init = pyGBufferTriangle___init__;
-    pyGBufferTriangle_Type.tp_new = pyGBufferTriangle_new;
-    pyGBufferTriangle_Type.tp_methods = pyGBufferTriangle_Methods;
-    pyGBufferTriangle_Type.tp_getset = pyGBufferTriangle_GetSet;
-    if (PyType_CheckAndReady(&pyGBufferTriangle_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyGBufferTriangle_Type);
-    return (PyObject*)&pyGBufferTriangle_Type;
-}
+PY_PLASMA_TYPE_NO_BASE(GBufferTriangle, "plGBufferTriangle") { }
 
 PY_PLASMA_VALUE_IFC_METHODS(GBufferTriangle, plGBufferTriangle)

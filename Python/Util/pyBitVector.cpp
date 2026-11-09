@@ -164,23 +164,17 @@ static PyMethodDef pyBitVector_Methods[] = {
     PY_METHOD_TERMINATOR
 };
 
-PY_PLASMA_TYPE(BitVector, hsBitVector, "hsBitVector wrapper")
-PY_PLASMA_TYPE_AS_MAPPING(BitVector)
+static PyType_Slot pyBitVector_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "hsBitVector wrapper"),
+    PY_TYPE_SLOT(Py_tp_dealloc, pyBitVector_dealloc),
+    PY_TYPE_SLOT(Py_tp_init, pyBitVector___init__),
+    PY_TYPE_SLOT(Py_tp_methods, pyBitVector_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyBitVector_new),
+    PY_TYPE_SLOT(Py_mp_ass_subscript, pyBitVector_mp_ass_subscript),
+    PY_TYPE_SLOT(Py_mp_subscript, pyBitVector_mp_subscript),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(BitVector)
-{
-    pyBitVector_As_Mapping.mp_subscript = pyBitVector_mp_subscript;
-    pyBitVector_As_Mapping.mp_ass_subscript = pyBitVector_mp_ass_subscript;
-    pyBitVector_Type.tp_dealloc = pyBitVector_dealloc;
-    pyBitVector_Type.tp_init = pyBitVector___init__;
-    pyBitVector_Type.tp_new = pyBitVector_new;
-    pyBitVector_Type.tp_as_mapping = &pyBitVector_As_Mapping;
-    pyBitVector_Type.tp_methods = pyBitVector_Methods;
-    if (PyType_CheckAndReady(&pyBitVector_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyBitVector_Type);
-    return (PyObject*)&pyBitVector_Type;
-}
+PY_PLASMA_TYPE_NO_BASE(BitVector, "hsBitVector") { }
 
 PY_PLASMA_IFC_METHODS(BitVector, hsBitVector)

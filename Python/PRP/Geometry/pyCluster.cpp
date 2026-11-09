@@ -123,20 +123,16 @@ static PyGetSetDef pyCluster_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(Cluster, plCluster, "plCluster wrapper")
+static PyType_Slot pyCluster_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plCluster wrapper"),
+    PY_TYPE_SLOT(Py_tp_dealloc, pyCluster_dealloc),
+    PY_TYPE_SLOT(Py_tp_getset, pyCluster_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pyCluster___init__),
+    PY_TYPE_SLOT(Py_tp_methods, pyCluster_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyCluster_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(Cluster)
-{
-    pyCluster_Type.tp_dealloc = pyCluster_dealloc;
-    pyCluster_Type.tp_init = pyCluster___init__;
-    pyCluster_Type.tp_new = pyCluster_new;
-    pyCluster_Type.tp_methods = pyCluster_Methods;
-    pyCluster_Type.tp_getset = pyCluster_GetSet;
-    if (PyType_CheckAndReady(&pyCluster_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyCluster_Type);
-    return (PyObject*)&pyCluster_Type;
-}
+PY_PLASMA_TYPE_NO_BASE(Cluster, "plCluster") { }
 
 PY_PLASMA_IFC_METHODS(Cluster, plCluster)

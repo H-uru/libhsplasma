@@ -36,19 +36,16 @@ PyGetSetDef pySwimStraightCurrentRegion_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(SwimStraightCurrentRegion, plSwimStraightCurrentRegion,
-               "plSwimStraightCurrentRegion wrapper")
+static PyType_Slot pySwimStraightCurrentRegion_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plSwimStraightCurrentRegion wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pySwimStraightCurrentRegion_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pySwimStraightCurrentRegion_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(SwimStraightCurrentRegion)
-{
-    pySwimStraightCurrentRegion_Type.tp_new = pySwimStraightCurrentRegion_new;
-    pySwimStraightCurrentRegion_Type.tp_getset = pySwimStraightCurrentRegion_GetSet;
-    pySwimStraightCurrentRegion_Type.tp_base = &pySwimRegionInterface_Type;
-    if (PyType_CheckAndReady(&pySwimStraightCurrentRegion_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pySwimStraightCurrentRegion_Type);
-    return (PyObject*)&pySwimStraightCurrentRegion_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    SwimStraightCurrentRegion, "plSwimStraightCurrentRegion",
+    SwimRegionInterface, "plSwimRegionInterface"
+) { }
 
 PY_PLASMA_IFC_METHODS(SwimStraightCurrentRegion, plSwimStraightCurrentRegion);

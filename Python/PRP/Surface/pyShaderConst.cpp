@@ -142,25 +142,19 @@ static PyGetSetDef pyShaderConst_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(ShaderConst, plShaderConst, "plShaderConst wrapper")
-PY_PLASMA_TYPE_AS_MAPPING(ShaderConst)
+static PyType_Slot pyShaderConst_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plShaderConst wrapper"),
+    PY_TYPE_SLOT(Py_tp_dealloc, pyShaderConst_dealloc),
+    PY_TYPE_SLOT(Py_tp_getset, pyShaderConst_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pyShaderConst___init__),
+    PY_TYPE_SLOT(Py_tp_methods, pyShaderConst_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyShaderConst_new),
+    PY_TYPE_SLOT(Py_tp_repr, pyShaderConst_repr),
+    PY_TYPE_SLOT(Py_mp_ass_subscript, pyShaderConst_mp_ass_subscript),
+    PY_TYPE_SLOT(Py_mp_subscript, pyShaderConst_mp_subscript),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ShaderConst)
-{
-    pyShaderConst_As_Mapping.mp_subscript = pyShaderConst_mp_subscript;
-    pyShaderConst_As_Mapping.mp_ass_subscript = pyShaderConst_mp_ass_subscript;
-    pyShaderConst_Type.tp_dealloc = pyShaderConst_dealloc;
-    pyShaderConst_Type.tp_init = pyShaderConst___init__;
-    pyShaderConst_Type.tp_new = pyShaderConst_new;
-    pyShaderConst_Type.tp_repr = pyShaderConst_repr;
-    pyShaderConst_Type.tp_as_mapping = &pyShaderConst_As_Mapping;
-    pyShaderConst_Type.tp_methods = pyShaderConst_Methods;
-    pyShaderConst_Type.tp_getset = pyShaderConst_GetSet;
-    if (PyType_CheckAndReady(&pyShaderConst_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyShaderConst_Type);
-    return (PyObject*)&pyShaderConst_Type;
-}
+PY_PLASMA_TYPE_NO_BASE(ShaderConst, "plShaderConst") { }
 
 PY_PLASMA_VALUE_IFC_METHODS(ShaderConst, plShaderConst)

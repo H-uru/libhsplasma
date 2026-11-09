@@ -204,24 +204,18 @@ static PyGetSetDef pyVaultStore_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(VaultStore, plVaultStore, "plVaultStore wrapper")
-PY_PLASMA_TYPE_AS_MAPPING(VaultStore)
+static PyType_Slot pyVaultStore_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plVaultStore wrapper"),
+    PY_TYPE_SLOT(Py_tp_dealloc, pyVaultStore_dealloc),
+    PY_TYPE_SLOT(Py_tp_getset, pyVaultStore_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pyVaultStore___init__),
+    PY_TYPE_SLOT(Py_tp_methods, pyVaultStore_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyVaultStore_new),
+    PY_TYPE_SLOT(Py_mp_ass_subscript, pyVaultStore_mp_ass_subscript),
+    PY_TYPE_SLOT(Py_mp_subscript, pyVaultStore_mp_subscript),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(VaultStore)
-{
-    pyVaultStore_As_Mapping.mp_subscript = pyVaultStore_mp_subscript;
-    pyVaultStore_As_Mapping.mp_ass_subscript = pyVaultStore_mp_ass_subscript;
-    pyVaultStore_Type.tp_dealloc = pyVaultStore_dealloc;
-    pyVaultStore_Type.tp_init = pyVaultStore___init__;
-    pyVaultStore_Type.tp_new = pyVaultStore_new;
-    pyVaultStore_Type.tp_as_mapping = &pyVaultStore_As_Mapping;
-    pyVaultStore_Type.tp_methods = pyVaultStore_Methods;
-    pyVaultStore_Type.tp_getset = pyVaultStore_GetSet;
-    if (PyType_CheckAndReady(&pyVaultStore_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyVaultStore_Type);
-    return (PyObject*)&pyVaultStore_Type;
-}
+PY_PLASMA_TYPE_NO_BASE(VaultStore, "plVaultStore") { }
 
 PY_PLASMA_IFC_METHODS(VaultStore, plVaultStore)

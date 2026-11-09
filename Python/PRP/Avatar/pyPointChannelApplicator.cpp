@@ -21,18 +21,15 @@
 
 PY_PLASMA_NEW(PointChannelApplicator, plPointChannelApplicator)
 
-PY_PLASMA_TYPE(PointChannelApplicator, plPointChannelApplicator,
-               "plPointChannelApplicator wrapper")
+static PyType_Slot pyPointChannelApplicator_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plPointChannelApplicator wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyPointChannelApplicator_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(PointChannelApplicator)
-{
-    pyPointChannelApplicator_Type.tp_new = pyPointChannelApplicator_new;
-    pyPointChannelApplicator_Type.tp_base = &pyAGApplicator_Type;
-    if (PyType_CheckAndReady(&pyPointChannelApplicator_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyPointChannelApplicator_Type);
-    return (PyObject*)&pyPointChannelApplicator_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    PointChannelApplicator, "plPointChannelApplicator",
+    AGApplicator, "plAGApplicator"
+) { }
 
 PY_PLASMA_IFC_METHODS(PointChannelApplicator, plPointChannelApplicator)

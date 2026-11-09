@@ -32,18 +32,13 @@ static PyGetSetDef pyAGModifier_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(AGModifier, plAGModifier, "plAGModifier wrapper")
+static PyType_Slot pyAGModifier_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plAGModifier wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyAGModifier_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyAGModifier_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(AGModifier)
-{
-    pyAGModifier_Type.tp_new = pyAGModifier_new;
-    pyAGModifier_Type.tp_getset = pyAGModifier_GetSet;
-    pyAGModifier_Type.tp_base = &pyModifier_Type;
-    if (PyType_CheckAndReady(&pyAGModifier_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyAGModifier_Type);
-    return (PyObject*)&pyAGModifier_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(AGModifier, "plAGModifier", Modifier, "plModifier") { }
 
 PY_PLASMA_IFC_METHODS(AGModifier, plAGModifier)

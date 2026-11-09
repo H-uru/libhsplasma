@@ -87,19 +87,17 @@ static PyGetSetDef pyOneShotMsg_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(OneShotMsg, plOneShotMsg, "plOneShotMsg wrapper")
+static PyType_Slot pyOneShotMsg_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plOneShotMsg wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyOneShotMsg_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyOneShotMsg_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyOneShotMsg_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(OneShotMsg)
-{
-    pyOneShotMsg_Type.tp_new = pyOneShotMsg_new;
-    pyOneShotMsg_Type.tp_methods = pyOneShotMsg_Methods;
-    pyOneShotMsg_Type.tp_getset = pyOneShotMsg_GetSet;
-    pyOneShotMsg_Type.tp_base = &pyResponderMsg_Type;
-    if (PyType_CheckAndReady(&pyOneShotMsg_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyOneShotMsg_Type);
-    return (PyObject*)&pyOneShotMsg_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    OneShotMsg, "plOneShotMsg",
+    ResponderMsg, "plResponderMsg"
+) { }
 
 PY_PLASMA_IFC_METHODS(OneShotMsg, plOneShotMsg)

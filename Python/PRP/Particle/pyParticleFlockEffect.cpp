@@ -52,19 +52,16 @@ static PyGetSetDef pyParticleFlockEffect_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(ParticleFlockEffect, plParticleFlockEffect,
-               "plParticleFlockEffect wrapper")
+static PyType_Slot pyParticleFlockEffect_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plParticleFlockEffect wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyParticleFlockEffect_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyParticleFlockEffect_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ParticleFlockEffect)
-{
-    pyParticleFlockEffect_Type.tp_new = pyParticleFlockEffect_new;
-    pyParticleFlockEffect_Type.tp_getset = pyParticleFlockEffect_GetSet;
-    pyParticleFlockEffect_Type.tp_base = &pyParticleEffect_Type;
-    if (PyType_CheckAndReady(&pyParticleFlockEffect_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyParticleFlockEffect_Type);
-    return (PyObject*)&pyParticleFlockEffect_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    ParticleFlockEffect, "plParticleFlockEffect",
+    ParticleEffect, "plParticleEffect"
+) { }
 
 PY_PLASMA_IFC_METHODS(ParticleFlockEffect, plParticleFlockEffect)

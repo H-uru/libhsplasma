@@ -35,18 +35,16 @@ static PyGetSetDef pyVaultMarkerListNode_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(VaultMarkerListNode, plVaultMarkerListNode, "plVaultMarkerListNode wrapper")
+static PyType_Slot pyVaultMarkerListNode_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plVaultMarkerListNode wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyVaultMarkerListNode_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyVaultMarkerListNode_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(VaultMarkerListNode)
-{
-    pyVaultMarkerListNode_Type.tp_new = pyVaultMarkerListNode_new;
-    pyVaultMarkerListNode_Type.tp_getset = pyVaultMarkerListNode_GetSet;
-    pyVaultMarkerListNode_Type.tp_base = &pyVaultNode_Type;
-    if (PyType_CheckAndReady(&pyVaultMarkerListNode_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyVaultMarkerListNode_Type);
-    return (PyObject*)&pyVaultMarkerListNode_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    VaultMarkerListNode, "plVaultMarkerListNode",
+    VaultNode, "plVaultNode"
+) { }
 
 PY_PLASMA_VALUE_IFC_METHODS(VaultMarkerListNode, plVaultMarkerListNode)

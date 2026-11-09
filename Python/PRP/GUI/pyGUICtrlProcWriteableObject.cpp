@@ -85,18 +85,18 @@ static PyGetSetDef pyGUICtrlProcWriteableObject_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(GUICtrlProcWriteableObject, pfGUICtrlProcWriteableObject,
-               "pfGUICtrlProcWriteableObject wrapper")
+static PyType_Slot pyGUICtrlProcWriteableObject_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "pfGUICtrlProcWriteableObject wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyGUICtrlProcWriteableObject_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyGUICtrlProcWriteableObject_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyGUICtrlProcWriteableObject_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(GUICtrlProcWriteableObject)
-{
-    pyGUICtrlProcWriteableObject_Type.tp_new = pyGUICtrlProcWriteableObject_new;
-    pyGUICtrlProcWriteableObject_Type.tp_methods = pyGUICtrlProcWriteableObject_Methods;
-    pyGUICtrlProcWriteableObject_Type.tp_getset = pyGUICtrlProcWriteableObject_GetSet;
-    pyGUICtrlProcWriteableObject_Type.tp_base = &pyGUICtrlProcObject_Type;
-    if (PyType_CheckAndReady(&pyGUICtrlProcWriteableObject_Type) < 0)
-        return nullptr;
-
+PY_PLASMA_TYPE_WITH_BASE(
+    GUICtrlProcWriteableObject, "pfGUICtrlProcWriteableObject",
+    GUICtrlProcObject, "pfGUICtrlProcObject"
+) {
     PY_TYPE_ADD_CONST(GUICtrlProcWriteableObject, "kNull",
                       pfGUICtrlProcWriteableObject::kNull);
     PY_TYPE_ADD_CONST(GUICtrlProcWriteableObject, "kConsoleCmd",
@@ -105,9 +105,6 @@ PY_PLASMA_TYPE_INIT(GUICtrlProcWriteableObject)
                       pfGUICtrlProcWriteableObject::kPythonScript);
     PY_TYPE_ADD_CONST(GUICtrlProcWriteableObject, "kCloseDlg",
                       pfGUICtrlProcWriteableObject::kCloseDlg);
-
-    Py_INCREF(&pyGUICtrlProcWriteableObject_Type);
-    return (PyObject*)&pyGUICtrlProcWriteableObject_Type;
 }
 
 PY_PLASMA_IFC_METHODS(GUICtrlProcWriteableObject, pfGUICtrlProcWriteableObject)

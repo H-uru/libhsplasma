@@ -78,17 +78,16 @@ static PyGetSetDef pyMessage_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(Message, plMessage, "plMessage wrapper")
+static PyType_Slot pyMessage_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plMessage wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyMessage_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyMessage_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyMessage_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(Message)
+PY_PLASMA_TYPE_WITH_BASE(Message, "plMessage", Creatable, "plCreatable")
 {
-    pyMessage_Type.tp_new = pyMessage_new;
-    pyMessage_Type.tp_methods = pyMessage_Methods;
-    pyMessage_Type.tp_getset = pyMessage_GetSet;
-    pyMessage_Type.tp_base = &pyCreatable_Type;
-    if (PyType_CheckAndReady(&pyMessage_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(Message, "kBCastNone", plMessage::kBCastNone);
     PY_TYPE_ADD_CONST(Message, "kBCastByType", plMessage::kBCastByType);
     PY_TYPE_ADD_CONST(Message, "kPropagateToChildren", plMessage::kPropagateToChildren);
@@ -108,9 +107,6 @@ PY_PLASMA_TYPE_INIT(Message)
     PY_TYPE_ADD_CONST(Message, "kNetSendUnreliable", plMessage::kNetSendUnreliable);
     PY_TYPE_ADD_CONST(Message, "kCCRSendToAllPlayers", plMessage::kCCRSendToAllPlayers);
     PY_TYPE_ADD_CONST(Message, "kNetCreatedRemotely", plMessage::kNetCreatedRemotely);
-
-    Py_INCREF(&pyMessage_Type);
-    return (PyObject*)&pyMessage_Type;
 }
 
 PY_PLASMA_IFC_METHODS(Message, plMessage)

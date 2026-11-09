@@ -31,19 +31,14 @@ static PyGetSetDef pyLayerLinkAnimation_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(LayerLinkAnimation, plLayerLinkAnimation,
-               "plLayerLinkAnimation wrapper")
+static PyType_Slot pyLayerLinkAnimation_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plLayerLinkAnimation wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyLayerLinkAnimation_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyLayerLinkAnimation_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(LayerLinkAnimation)
-{
-    pyLayerLinkAnimation_Type.tp_new = pyLayerLinkAnimation_new;
-    pyLayerLinkAnimation_Type.tp_getset = pyLayerLinkAnimation_GetSet;
-    pyLayerLinkAnimation_Type.tp_base = &pyLayerAnimation_Type;
-    if (PyType_CheckAndReady(&pyLayerLinkAnimation_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyLayerLinkAnimation_Type);
-    return (PyObject*)&pyLayerLinkAnimation_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(LayerLinkAnimation, "plLayerLinkAnimation",
+                         LayerAnimation, "plLayerAnimation") { }
 
 PY_PLASMA_IFC_METHODS(LayerLinkAnimation, plLayerLinkAnimation)

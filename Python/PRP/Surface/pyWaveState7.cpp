@@ -36,19 +36,14 @@ static PyGetSetDef pyWaveState7_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(WaveState7, plFixedWaterState7.WaveState,
-               "plFixedWaterState7::WaveState wrapper")
+static PyType_Slot pyWaveState7_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plFixedWaterState7::WaveState wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyWaveState7_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pyWaveState7___init__),
+    PY_TYPE_SLOT(Py_tp_new, pyWaveState7_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(WaveState7)
-{
-    pyWaveState7_Type.tp_init = pyWaveState7___init__;
-    pyWaveState7_Type.tp_new = pyWaveState7_new;
-    pyWaveState7_Type.tp_getset = pyWaveState7_GetSet;
-    if (PyType_CheckAndReady(&pyWaveState7_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyWaveState7_Type);
-    return (PyObject*)&pyWaveState7_Type;
-}
+PY_PLASMA_TYPE_NO_BASE(WaveState7, "plFixedWaterState7.WaveState") { }
 
 PY_PLASMA_IFC_METHODS(WaveState7, plFixedWaterState7::WaveState)

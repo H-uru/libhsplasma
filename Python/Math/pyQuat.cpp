@@ -200,30 +200,24 @@ PyGetSetDef pyQuat_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(Quat, hsQuat, "Plasma Quaternion")
-PY_PLASMA_TYPE_AS_NUMBER(Quat)
+static PyType_Slot pyQuat_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "Plasma Quaternion"),
+    PY_TYPE_SLOT(Py_tp_dealloc, pyQuat_dealloc),
+    PY_TYPE_SLOT(Py_tp_getset, pyQuat_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pyQuat___init__),
+    PY_TYPE_SLOT(Py_tp_methods, pyQuat_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyQuat_new),
+    PY_TYPE_SLOT(Py_tp_repr, pyQuat_repr),
+    PY_TYPE_SLOT(Py_nb_absolute, pyQuat_nb_absolute),
+    PY_TYPE_SLOT(Py_nb_add, pyQuat_nb_add),
+    PY_TYPE_SLOT(Py_nb_bool, pyQuat_nb_nonzero),
+    PY_TYPE_SLOT(Py_nb_multiply, pyQuat_nb_multiply),
+    PY_TYPE_SLOT(Py_nb_negative, pyQuat_nb_negative),
+    PY_TYPE_SLOT(Py_nb_positive, pyQuat_nb_positive),
+    PY_TYPE_SLOT(Py_nb_subtract, pyQuat_nb_subtract),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(Quat)
-{
-    pyQuat_As_Number.nb_add = pyQuat_nb_add;
-    pyQuat_As_Number.nb_subtract = pyQuat_nb_subtract;
-    pyQuat_As_Number.nb_multiply = pyQuat_nb_multiply;
-    pyQuat_As_Number.nb_negative = pyQuat_nb_negative;
-    pyQuat_As_Number.nb_positive = pyQuat_nb_positive;
-    pyQuat_As_Number.nb_absolute = pyQuat_nb_absolute;
-    pyQuat_As_Number.nb_bool = pyQuat_nb_nonzero;
-    pyQuat_Type.tp_dealloc = pyQuat_dealloc;
-    pyQuat_Type.tp_init = pyQuat___init__;
-    pyQuat_Type.tp_new = pyQuat_new;
-    pyQuat_Type.tp_repr = pyQuat_repr;
-    pyQuat_Type.tp_as_number = &pyQuat_As_Number;
-    pyQuat_Type.tp_methods = pyQuat_Methods;
-    pyQuat_Type.tp_getset = pyQuat_GetSet;
-    if (PyType_CheckAndReady(&pyQuat_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyQuat_Type);
-    return (PyObject*)&pyQuat_Type;
-}
+PY_PLASMA_TYPE_NO_BASE(Quat, "hsQuat") { }
 
 PY_PLASMA_VALUE_IFC_METHODS(Quat, hsQuat)

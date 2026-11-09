@@ -20,17 +20,15 @@
 
 PY_PLASMA_NEW(SoftVolumeInvert, plSoftVolumeInvert)
 
-PY_PLASMA_TYPE(SoftVolumeInvert, plSoftVolumeInvert, "plSoftVolumeInvert wrapper")
+static PyType_Slot pySoftVolumeInvert_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plSoftVolumeInvert wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pySoftVolumeInvert_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(SoftVolumeInvert)
-{
-    pySoftVolumeInvert_Type.tp_new = pySoftVolumeInvert_new;
-    pySoftVolumeInvert_Type.tp_base = &pySoftVolumeComplex_Type;
-    if (PyType_CheckAndReady(&pySoftVolumeInvert_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pySoftVolumeInvert_Type);
-    return (PyObject*)&pySoftVolumeInvert_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    SoftVolumeInvert, "plSoftVolumeInvert",
+    SoftVolumeComplex, "plSoftVolumeComplex"
+) { }
 
 PY_PLASMA_IFC_METHODS(SoftVolumeInvert, plSoftVolumeInvert)

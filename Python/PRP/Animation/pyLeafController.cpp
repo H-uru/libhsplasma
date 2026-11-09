@@ -107,20 +107,18 @@ static PyGetSetDef pyLeafController_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(LeafController, plLeafController, "plLeafController wrapper")
+static PyType_Slot pyLeafController_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plLeafController wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyLeafController_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pyLeafController___init__),
+    PY_TYPE_SLOT(Py_tp_methods, pyLeafController_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyLeafController_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(LeafController)
-{
-    pyLeafController_Type.tp_init = pyLeafController___init__;
-    pyLeafController_Type.tp_new = pyLeafController_new;
-    pyLeafController_Type.tp_methods = pyLeafController_Methods;
-    pyLeafController_Type.tp_getset = pyLeafController_GetSet;
-    pyLeafController_Type.tp_base = &pyController_Type;
-    if (PyType_CheckAndReady(&pyLeafController_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyLeafController_Type);
-    return (PyObject*)&pyLeafController_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    LeafController, "plLeafController",
+    Controller, "plController"
+) { }
 
 PY_PLASMA_IFC_METHODS(LeafController, plLeafController)

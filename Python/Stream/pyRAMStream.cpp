@@ -69,19 +69,14 @@ static PyGetSetDef pyRAMStream_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(RAMStream, hsRAMStream, "hsRAMStream wrapper")
+static PyType_Slot pyRAMStream_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "hsRAMStream wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyRAMStream_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyRAMStream_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyRAMStream_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(RAMStream)
-{
-    pyRAMStream_Type.tp_new = pyRAMStream_new;
-    pyRAMStream_Type.tp_methods = pyRAMStream_Methods;
-    pyRAMStream_Type.tp_getset = pyRAMStream_GetSet;
-    pyRAMStream_Type.tp_base = &pyStream_Type;
-    if (PyType_CheckAndReady(&pyRAMStream_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyRAMStream_Type);
-    return (PyObject*)&pyRAMStream_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(RAMStream, "hsRAMStream", Stream, "hsStream") { }
 
 PY_PLASMA_IFC_METHODS(RAMStream, hsRAMStream)

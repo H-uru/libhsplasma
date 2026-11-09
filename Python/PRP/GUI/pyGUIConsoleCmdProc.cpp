@@ -27,18 +27,16 @@ static PyGetSetDef pyGUIConsoleCmdProc_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(GUIConsoleCmdProc, pfGUIConsoleCmdProc, "pfGUIConsoleCmdProc wrapper")
+static PyType_Slot pyGUIConsoleCmdProc_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "pfGUIConsoleCmdProc wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyGUIConsoleCmdProc_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyGUIConsoleCmdProc_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(GUIConsoleCmdProc)
-{
-    pyGUIConsoleCmdProc_Type.tp_new = pyGUIConsoleCmdProc_new;
-    pyGUIConsoleCmdProc_Type.tp_getset = pyGUIConsoleCmdProc_GetSet;
-    pyGUIConsoleCmdProc_Type.tp_base = &pyGUICtrlProcWriteableObject_Type;
-    if (PyType_CheckAndReady(&pyGUIConsoleCmdProc_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyGUIConsoleCmdProc_Type);
-    return (PyObject*)&pyGUIConsoleCmdProc_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    GUIConsoleCmdProc, "pfGUIConsoleCmdProc",
+    GUICtrlProcWriteableObject, "pfGUICtrlProcWriteableObject"
+) { }
 
 PY_PLASMA_IFC_METHODS(GUIConsoleCmdProc, pfGUIConsoleCmdProc)

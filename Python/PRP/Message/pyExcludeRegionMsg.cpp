@@ -30,21 +30,19 @@ static PyGetSetDef pyExcludeRegionMsg_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(ExcludeRegionMsg, plExcludeRegionMsg, "plExcludeRegionMsg wrapper")
+static PyType_Slot pyExcludeRegionMsg_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plExcludeRegionMsg wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyExcludeRegionMsg_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyExcludeRegionMsg_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ExcludeRegionMsg)
-{
-    pyExcludeRegionMsg_Type.tp_new = pyExcludeRegionMsg_new;
-    pyExcludeRegionMsg_Type.tp_getset = pyExcludeRegionMsg_GetSet;
-    pyExcludeRegionMsg_Type.tp_base = &pyMessage_Type;
-    if (PyType_CheckAndReady(&pyExcludeRegionMsg_Type) < 0)
-        return nullptr;
-
+PY_PLASMA_TYPE_WITH_BASE(
+    ExcludeRegionMsg, "plExcludeRegionMsg",
+    Message, "plMessage"
+) {
     PY_TYPE_ADD_CONST(ExcludeRegionMsg, "kClear", plExcludeRegionMsg::kClear);
     PY_TYPE_ADD_CONST(ExcludeRegionMsg, "kRelease", plExcludeRegionMsg::kRelease);
-
-    Py_INCREF(&pyExcludeRegionMsg_Type);
-    return (PyObject*)&pyExcludeRegionMsg_Type;
 }
 
 PY_PLASMA_IFC_METHODS(ExcludeRegionMsg, plExcludeRegionMsg)

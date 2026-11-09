@@ -55,18 +55,13 @@ static PyGetSetDef pyDynamicEnvMap_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(DynamicEnvMap, plDynamicEnvMap, "plDynamicEnvMap wrapper")
+static PyType_Slot pyDynamicEnvMap_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plDynamicEnvMap wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyDynamicEnvMap_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyDynamicEnvMap_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(DynamicEnvMap)
-{
-    pyDynamicEnvMap_Type.tp_new = pyDynamicEnvMap_new;
-    pyDynamicEnvMap_Type.tp_getset = pyDynamicEnvMap_GetSet;
-    pyDynamicEnvMap_Type.tp_base = &pyCubicRenderTarget_Type;
-    if (PyType_CheckAndReady(&pyDynamicEnvMap_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyDynamicEnvMap_Type);
-    return (PyObject*)&pyDynamicEnvMap_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(DynamicEnvMap, "plDynamicEnvMap", CubicRenderTarget, "plCubicRenderTarget") { }
 
 PY_PLASMA_IFC_METHODS(DynamicEnvMap, plDynamicEnvMap)

@@ -20,17 +20,15 @@
 
 PY_PLASMA_NEW(SoftVolumeUnion, plSoftVolumeUnion)
 
-PY_PLASMA_TYPE(SoftVolumeUnion, plSoftVolumeUnion, "plSoftVolumeUnion wrapper")
+static PyType_Slot pySoftVolumeUnion_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plSoftVolumeUnion wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pySoftVolumeUnion_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(SoftVolumeUnion)
-{
-    pySoftVolumeUnion_Type.tp_new = pySoftVolumeUnion_new;
-    pySoftVolumeUnion_Type.tp_base = &pySoftVolumeComplex_Type;
-    if (PyType_CheckAndReady(&pySoftVolumeUnion_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pySoftVolumeUnion_Type);
-    return (PyObject*)&pySoftVolumeUnion_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    SoftVolumeUnion, "plSoftVolumeUnion",
+    SoftVolumeComplex, "plSoftVolumeComplex"
+) { }
 
 PY_PLASMA_IFC_METHODS(SoftVolumeUnion, plSoftVolumeUnion)

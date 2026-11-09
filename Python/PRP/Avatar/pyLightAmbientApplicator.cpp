@@ -21,18 +21,15 @@
 
 PY_PLASMA_NEW(LightAmbientApplicator, plLightAmbientApplicator)
 
-PY_PLASMA_TYPE(LightAmbientApplicator, plLightAmbientApplicator,
-               "plLightAmbientApplicator wrapper")
+static PyType_Slot pyLightAmbientApplicator_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plLightAmbientApplicator wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyLightAmbientApplicator_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(LightAmbientApplicator)
-{
-    pyLightAmbientApplicator_Type.tp_new = pyLightAmbientApplicator_new;
-    pyLightAmbientApplicator_Type.tp_base = &pyAGApplicator_Type;
-    if (PyType_CheckAndReady(&pyLightAmbientApplicator_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyLightAmbientApplicator_Type);
-    return (PyObject*)&pyLightAmbientApplicator_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    LightAmbientApplicator, "plLightAmbientApplicator",
+    AGApplicator, "plAGApplicator"
+) { }
 
 PY_PLASMA_IFC_METHODS(LightAmbientApplicator, plLightAmbientApplicator)

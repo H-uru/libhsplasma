@@ -109,17 +109,19 @@ static PyGetSetDef pyAnimTimeConvert_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(AnimTimeConvert, plAnimTimeConvert, "plAnimTimeConvert wrapper")
+static PyType_Slot pyAnimTimeConvert_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plAnimTimeConvert wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyAnimTimeConvert_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyAnimTimeConvert_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyAnimTimeConvert_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(AnimTimeConvert)
+PY_PLASMA_TYPE_WITH_BASE(
+    AnimTimeConvert, "plAnimTimeConvert",
+    Creatable, "plCreatable"
+)
 {
-    pyAnimTimeConvert_Type.tp_new = pyAnimTimeConvert_new;
-    pyAnimTimeConvert_Type.tp_methods = pyAnimTimeConvert_Methods;
-    pyAnimTimeConvert_Type.tp_getset = pyAnimTimeConvert_GetSet;
-    pyAnimTimeConvert_Type.tp_base = &pyCreatable_Type;
-    if (PyType_CheckAndReady(&pyAnimTimeConvert_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(AnimTimeConvert, "kNone", plAnimTimeConvert::kNone);
     PY_TYPE_ADD_CONST(AnimTimeConvert, "kStopped",plAnimTimeConvert::kStopped);
     PY_TYPE_ADD_CONST(AnimTimeConvert, "kLoop",plAnimTimeConvert::kLoop);
@@ -130,9 +132,6 @@ PY_PLASMA_TYPE_INIT(AnimTimeConvert)
     PY_TYPE_ADD_CONST(AnimTimeConvert, "kForcedMove",plAnimTimeConvert::kForcedMove);
     PY_TYPE_ADD_CONST(AnimTimeConvert, "kNoCallbacks",plAnimTimeConvert::kNoCallbacks);
     PY_TYPE_ADD_CONST(AnimTimeConvert, "kFlagsMask",plAnimTimeConvert::kFlagsMask);
-
-    Py_INCREF(&pyAnimTimeConvert_Type);
-    return (PyObject*)&pyAnimTimeConvert_Type;
 }
 
 PY_PLASMA_IFC_METHODS(AnimTimeConvert, plAnimTimeConvert)

@@ -31,21 +31,17 @@ static PyGetSetDef pyWarpMsg_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(WarpMsg, plWarpMsg, "plWarpMsg wrapper")
+static PyType_Slot pyWarpMsg_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plWarpMsg wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyWarpMsg_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyWarpMsg_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(WarpMsg)
+PY_PLASMA_TYPE_WITH_BASE(WarpMsg, "plWarpMsg", Message, "plMessage")
 {
-    pyWarpMsg_Type.tp_new = pyWarpMsg_new;
-    pyWarpMsg_Type.tp_getset = pyWarpMsg_GetSet;
-    pyWarpMsg_Type.tp_base = &pyMessage_Type;
-    if (PyType_CheckAndReady(&pyWarpMsg_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(WarpMsg, "kFlushTransform", plWarpMsg::kFlushTransform);
     PY_TYPE_ADD_CONST(WarpMsg, "kZeroVelocity", plWarpMsg::kZeroVelocity);
-
-    Py_INCREF(&pyWarpMsg_Type);
-    return (PyObject*)&pyWarpMsg_Type;
 }
 
 PY_PLASMA_IFC_METHODS(WarpMsg, plWarpMsg)

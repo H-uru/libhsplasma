@@ -73,19 +73,16 @@ static PyGetSetDef pyFixedWaterState7_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(FixedWaterState7, plFixedWaterState7, "plFixedWaterState7 wrapper")
+static PyType_Slot pyFixedWaterState7_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plFixedWaterState7 wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyFixedWaterState7_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyFixedWaterState7_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(FixedWaterState7)
+PY_PLASMA_TYPE_NO_BASE(FixedWaterState7, "plFixedWaterState7")
 {
-    pyFixedWaterState7_Type.tp_new = pyFixedWaterState7_new;
-    pyFixedWaterState7_Type.tp_getset = pyFixedWaterState7_GetSet;
-    if (PyType_CheckAndReady(&pyFixedWaterState7_Type) < 0)
-        return nullptr;
-
-    PyDict_SetItemString(pyFixedWaterState7_Type.tp_dict, "WaveState", Init_pyWaveState7_Type());
-
-    Py_INCREF(&pyFixedWaterState7_Type);
-    return (PyObject*)&pyFixedWaterState7_Type;
+    PyDict_SetItemString(pyFixedWaterState7_Type->tp_dict, "WaveState", Init_pyWaveState7_Type());
 }
 
 PY_PLASMA_IFC_METHODS(FixedWaterState7, plFixedWaterState7)

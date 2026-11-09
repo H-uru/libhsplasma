@@ -62,21 +62,17 @@ PyGetSetDef pyObjInterface_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(ObjInterface, plObjInterface, "plObjInterface wrapper")
+static PyType_Slot pyObjInterface_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plObjInterface wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyObjInterface_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyObjInterface_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyObjInterface_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ObjInterface)
+PY_PLASMA_TYPE_WITH_BASE(ObjInterface, "plObjInterface", SynchedObject, "plSynchedObject")
 {
-    pyObjInterface_Type.tp_new = pyObjInterface_new;
-    pyObjInterface_Type.tp_methods = pyObjInterface_Methods;
-    pyObjInterface_Type.tp_getset = pyObjInterface_GetSet;
-    pyObjInterface_Type.tp_base = &pySynchedObject_Type;
-    if (PyType_CheckAndReady(&pyObjInterface_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(ObjInterface, "kDisable", plObjInterface::kDisable);
-
-    Py_INCREF(&pyObjInterface_Type);
-    return (PyObject*)&pyObjInterface_Type;
 }
 
 PY_PLASMA_IFC_METHODS(ObjInterface, plObjInterface)

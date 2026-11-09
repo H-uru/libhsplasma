@@ -20,7 +20,6 @@
 #include "PRP/KeyedObject/pyKey.h"
 
 PY_PLASMA_NEW(DynaRippleVSMgr, plDynaRippleVSMgr)
-PY_PLASMA_TYPE(DynaRippleVSMgr, plDynaRippleVSMgr, "plDynaRippleVSMgr wrapper")
 
 PY_PROPERTY(plKey, DynaRippleVSMgr, waveSet, getWaveSet, setWaveSet)
 
@@ -29,16 +28,13 @@ static PyGetSetDef pyDynaRippleVSMgr_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE_INIT(DynaRippleVSMgr)
-{
-    pyDynaRippleVSMgr_Type.tp_new = pyDynaRippleVSMgr_new;
-    pyDynaRippleVSMgr_Type.tp_getset = pyDynaRippleVSMgr_GetSet;
-    pyDynaRippleVSMgr_Type.tp_base = &pyDynaRippleMgr_Type;
-    if (PyType_CheckAndReady(&pyDynaRippleVSMgr_Type) < 0)
-        return nullptr;
+static PyType_Slot pyDynaRippleVSMgr_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plDynaRippleVSMgr wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyDynaRippleVSMgr_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyDynaRippleVSMgr_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-    Py_INCREF(&pyDynaRippleVSMgr_Type);
-    return (PyObject*)&pyDynaRippleVSMgr_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(DynaRippleVSMgr, "plDynaRippleVSMgr", DynaRippleMgr, "plDynaRippleMgr") { }
 
 PY_PLASMA_IFC_METHODS(DynaRippleVSMgr, plDynaRippleVSMgr)

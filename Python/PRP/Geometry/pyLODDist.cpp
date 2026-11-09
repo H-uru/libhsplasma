@@ -70,18 +70,14 @@ static PyGetSetDef pyLODDist_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(LODDist, plLODDist, "plLODDist wrapper")
+static PyType_Slot pyLODDist_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plLODDist wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyLODDist_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyLODDist_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyLODDist_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(LODDist)
-{
-    pyLODDist_Type.tp_new = pyLODDist_new;
-    pyLODDist_Type.tp_methods = pyLODDist_Methods;
-    pyLODDist_Type.tp_getset = pyLODDist_GetSet;
-    if (PyType_CheckAndReady(&pyLODDist_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyLODDist_Type);
-    return (PyObject*)&pyLODDist_Type;
-}
+PY_PLASMA_TYPE_NO_BASE(LODDist, "plLODDist") { }
 
 PY_PLASMA_IFC_METHODS(LODDist, plLODDist)

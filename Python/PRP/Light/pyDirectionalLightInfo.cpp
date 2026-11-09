@@ -21,18 +21,12 @@
 
 PY_PLASMA_NEW(DirectionalLightInfo, plDirectionalLightInfo)
 
-PY_PLASMA_TYPE(DirectionalLightInfo, plDirectionalLightInfo,
-               "plDirectionalLightInfo wrapper")
+static PyType_Slot pyDirectionalLightInfo_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plDirectionalLightInfo wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyDirectionalLightInfo_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(DirectionalLightInfo)
-{
-    pyDirectionalLightInfo_Type.tp_new = pyDirectionalLightInfo_new;
-    pyDirectionalLightInfo_Type.tp_base = &pyLightInfo_Type;
-    if (PyType_CheckAndReady(&pyDirectionalLightInfo_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyDirectionalLightInfo_Type);
-    return (PyObject*)&pyDirectionalLightInfo_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(DirectionalLightInfo, "plDirectionalLightInfo", LightInfo, "plLightInfo") { }
 
 PY_PLASMA_IFC_METHODS(DirectionalLightInfo, plDirectionalLightInfo)

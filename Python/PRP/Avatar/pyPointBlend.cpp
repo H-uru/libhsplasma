@@ -21,17 +21,15 @@
 
 PY_PLASMA_NEW(PointBlend, plPointBlend)
 
-PY_PLASMA_TYPE(PointBlend, plPointBlend, "plPointBlend wrapper")
+static PyType_Slot pyPointBlend_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plPointBlend wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyPointBlend_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(PointBlend)
-{
-    pyPointBlend_Type.tp_new = pyPointBlend_new;
-    pyPointBlend_Type.tp_base = &pyPointChannel_Type;
-    if (PyType_CheckAndReady(&pyPointBlend_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyPointBlend_Type);
-    return (PyObject*)&pyPointBlend_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    PointBlend, "plPointBlend",
+    PointChannel, "plPointChannel"
+) { }
 
 PY_PLASMA_IFC_METHODS(PointBlend, plPointBlend)

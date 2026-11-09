@@ -21,18 +21,15 @@
 
 PY_PLASMA_NEW(ActivatorActivatorConditionalObject, plActivatorActivatorConditionalObject)
 
-PY_PLASMA_TYPE(ActivatorActivatorConditionalObject, plActivatorActivatorConditionalObject,
-               "plActivatorActivatorConditionalObject wrapper")
+static PyType_Slot pyActivatorActivatorConditionalObject_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plActivatorActivatorConditionalObject wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyActivatorActivatorConditionalObject_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ActivatorActivatorConditionalObject)
-{
-    pyActivatorActivatorConditionalObject_Type.tp_new = pyActivatorActivatorConditionalObject_new;
-    pyActivatorActivatorConditionalObject_Type.tp_base = &pyActivatorConditionalObject_Type;
-    if (PyType_CheckAndReady(&pyActivatorActivatorConditionalObject_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyActivatorActivatorConditionalObject_Type);
-    return (PyObject*)&pyActivatorActivatorConditionalObject_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    ActivatorActivatorConditionalObject, "plActivatorActivatorConditionalObject",
+    ActivatorConditionalObject, "plActivatorConditionalObject"
+) { }
 
 PY_PLASMA_IFC_METHODS(ActivatorActivatorConditionalObject, plActivatorActivatorConditionalObject)

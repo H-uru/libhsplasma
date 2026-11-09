@@ -82,26 +82,24 @@ static PyGetSetDef pyResponderModifier_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(ResponderModifier, plResponderModifier, "plResponderModifier wrapper")
+static PyType_Slot pyResponderModifier_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plResponderModifier wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyResponderModifier_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyResponderModifier_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyResponderModifier_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ResponderModifier)
-{
-    pyResponderModifier_Type.tp_new = pyResponderModifier_new;
-    pyResponderModifier_Type.tp_methods = pyResponderModifier_Methods;
-    pyResponderModifier_Type.tp_getset = pyResponderModifier_GetSet;
-    pyResponderModifier_Type.tp_base = &pySingleModifier_Type;
-    if (PyType_CheckAndReady(&pyResponderModifier_Type) < 0)
-        return nullptr;
-
+PY_PLASMA_TYPE_WITH_BASE(
+    ResponderModifier, "plResponderModifier",
+    SingleModifier, "plSingleModifier"
+) {
     PY_TYPE_ADD_CONST(ResponderModifier, "kDetectTrigger",
                       plResponderModifier::kDetectTrigger);
     PY_TYPE_ADD_CONST(ResponderModifier, "kDetectUnTrigger",
                       plResponderModifier::kDetectUnTrigger);
     PY_TYPE_ADD_CONST(ResponderModifier, "kSkipFFSound",
                       plResponderModifier::kSkipFFSound);
-
-    Py_INCREF(&pyResponderModifier_Type);
-    return (PyObject*)&pyResponderModifier_Type;
 }
 
 PY_PLASMA_IFC_METHODS(ResponderModifier, plResponderModifier)

@@ -27,17 +27,13 @@ PyGetSetDef pyAgeLinkEffects_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(AgeLinkEffects, plAgeLinkEffects, "plAgeLinkEffects wrapper")
+static PyType_Slot pyAgeLinkEffects_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plAgeLinkEffects wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyAgeLinkEffects_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyAgeLinkEffects_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(AgeLinkEffects)
-{
-    pyAgeLinkEffects_Type.tp_new = pyAgeLinkEffects_new;
-    pyAgeLinkEffects_Type.tp_getset = pyAgeLinkEffects_GetSet;
-    if (PyType_CheckAndReady(&pyAgeLinkEffects_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyAgeLinkEffects_Type);
-    return (PyObject*)&pyAgeLinkEffects_Type;
-}
+PY_PLASMA_TYPE_NO_BASE(AgeLinkEffects, "plAgeLinkEffects") { }
 
 PY_PLASMA_IFC_METHODS(AgeLinkEffects, plAgeLinkEffects)

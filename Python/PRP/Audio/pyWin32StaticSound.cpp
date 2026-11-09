@@ -21,17 +21,15 @@
 
 PY_PLASMA_NEW(Win32StaticSound, plWin32StaticSound)
 
-PY_PLASMA_TYPE(Win32StaticSound, plWin32StaticSound, "plWin32StaticSound wrapper")
+static PyType_Slot pyWin32StaticSound_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plWin32StaticSound wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyWin32StaticSound_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(Win32StaticSound)
-{
-    pyWin32StaticSound_Type.tp_new = pyWin32StaticSound_new;
-    pyWin32StaticSound_Type.tp_base = &pyWin32Sound_Type;
-    if (PyType_CheckAndReady(&pyWin32StaticSound_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyWin32StaticSound_Type);
-    return (PyObject*)&pyWin32StaticSound_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    Win32StaticSound, "plWin32StaticSound",
+    Win32Sound, "plWin32Sound"
+) { }
 
 PY_PLASMA_IFC_METHODS(Win32StaticSound, plWin32StaticSound)

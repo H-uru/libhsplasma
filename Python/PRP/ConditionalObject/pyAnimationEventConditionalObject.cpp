@@ -31,19 +31,16 @@ static PyGetSetDef pyAnimationEventConditionalObject_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(AnimationEventConditionalObject, plAnimationEventConditionalObject,
-               "plAnimationEventConditionalObject wrapper")
+static PyType_Slot pyAnimationEventConditionalObject_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plAnimationEventConditionalObject wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyAnimationEventConditionalObject_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyAnimationEventConditionalObject_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(AnimationEventConditionalObject)
-{
-    pyAnimationEventConditionalObject_Type.tp_new = pyAnimationEventConditionalObject_new;
-    pyAnimationEventConditionalObject_Type.tp_getset = pyAnimationEventConditionalObject_GetSet;
-    pyAnimationEventConditionalObject_Type.tp_base = &pyConditionalObject_Type;
-    if (PyType_CheckAndReady(&pyAnimationEventConditionalObject_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyAnimationEventConditionalObject_Type);
-    return (PyObject*)&pyAnimationEventConditionalObject_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    AnimationEventConditionalObject, "plAnimationEventConditionalObject",
+    ConditionalObject, "plConditionalObject"
+) { }
 
 PY_PLASMA_IFC_METHODS(AnimationEventConditionalObject, plAnimationEventConditionalObject)

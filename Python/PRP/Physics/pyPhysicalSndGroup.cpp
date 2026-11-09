@@ -109,17 +109,19 @@ static PyGetSetDef pyPhysicalSndGroup_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(PhysicalSndGroup, plPhysicalSndGroup, "plPhysicalSndGroup wrapper")
+static PyType_Slot pyPhysicalSndGroup_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plPhysicalSndGroup wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyPhysicalSndGroup_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyPhysicalSndGroup_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyPhysicalSndGroup_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(PhysicalSndGroup)
+PY_PLASMA_TYPE_WITH_BASE(
+    PhysicalSndGroup, "plPhysicalSndGroup",
+    KeyedObject, "hsKeyedObject"
+)
 {
-    pyPhysicalSndGroup_Type.tp_new = pyPhysicalSndGroup_new;
-    pyPhysicalSndGroup_Type.tp_methods = pyPhysicalSndGroup_Methods;
-    pyPhysicalSndGroup_Type.tp_getset = pyPhysicalSndGroup_GetSet;
-    pyPhysicalSndGroup_Type.tp_base = &pyKeyedObject_Type;
-    if (PyType_CheckAndReady(&pyPhysicalSndGroup_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(PhysicalSndGroup, "kNone", plPhysicalSndGroup::kNone);
     PY_TYPE_ADD_CONST(PhysicalSndGroup, "kMetal", plPhysicalSndGroup::kMetal);
     PY_TYPE_ADD_CONST(PhysicalSndGroup, "kGrass", plPhysicalSndGroup::kGrass);
@@ -133,9 +135,6 @@ PY_PLASMA_TYPE_INIT(PhysicalSndGroup)
     PY_TYPE_ADD_CONST(PhysicalSndGroup, "kUser1", plPhysicalSndGroup::kUser1);
     PY_TYPE_ADD_CONST(PhysicalSndGroup, "kUser2", plPhysicalSndGroup::kUser2);
     PY_TYPE_ADD_CONST(PhysicalSndGroup, "kUser3", plPhysicalSndGroup::kUser3);
-
-    Py_INCREF(&pyPhysicalSndGroup_Type);
-    return (PyObject*)&pyPhysicalSndGroup_Type;
 }
 
 PY_PLASMA_IFC_METHODS(PhysicalSndGroup, plPhysicalSndGroup)

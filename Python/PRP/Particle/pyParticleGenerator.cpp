@@ -20,17 +20,15 @@
 #include "PRP/pyCreatable.h"
 
 PY_PLASMA_NEW_MSG(ParticleGenerator, "plParticleGenerator is abstract")
-PY_PLASMA_TYPE(ParticleGenerator, plParticleGenerator, "plParticleGenerator wrapper")
+static PyType_Slot pyParticleGenerator_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plParticleGenerator wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyParticleGenerator_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ParticleGenerator)
-{
-    pyParticleGenerator_Type.tp_new = pyParticleGenerator_new;
-    pyParticleGenerator_Type.tp_base = &pyCreatable_Type;
-    if (PyType_CheckAndReady(&pyParticleGenerator_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyParticleGenerator_Type);
-    return (PyObject*)&pyParticleGenerator_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    ParticleGenerator, "plParticleGenerator",
+    Creatable, "plCreatable"
+) { }
 
 PY_PLASMA_IFC_METHODS(ParticleGenerator, plParticleGenerator)

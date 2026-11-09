@@ -20,17 +20,15 @@
 
 PY_PLASMA_NEW(PickingDetector, plPickingDetector)
 
-PY_PLASMA_TYPE(PickingDetector, plPickingDetector, "plPickingDetector wrapper")
+static PyType_Slot pyPickingDetector_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plPickingDetector wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyPickingDetector_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(PickingDetector)
-{
-    pyPickingDetector_Type.tp_new = pyPickingDetector_new;
-    pyPickingDetector_Type.tp_base = &pyDetectorModifier_Type;
-    if (PyType_CheckAndReady(&pyPickingDetector_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyPickingDetector_Type);
-    return (PyObject*)&pyPickingDetector_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    PickingDetector, "plPickingDetector",
+    DetectorModifier, "plDetectorModifier"
+) { }
 
 PY_PLASMA_IFC_METHODS(PickingDetector, plPickingDetector)

@@ -21,17 +21,15 @@
 
 PY_PLASMA_NEW(QuatTimeScale, plQuatTimeScale)
 
-PY_PLASMA_TYPE(QuatTimeScale, plQuatTimeScale, "plQuatTimeScale wrapper")
+static PyType_Slot pyQuatTimeScale_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plQuatTimeScale wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyQuatTimeScale_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(QuatTimeScale)
-{
-    pyQuatTimeScale_Type.tp_new = pyQuatTimeScale_new;
-    pyQuatTimeScale_Type.tp_base = &pyQuatChannel_Type;
-    if (PyType_CheckAndReady(&pyQuatTimeScale_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyQuatTimeScale_Type);
-    return (PyObject*)&pyQuatTimeScale_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    QuatTimeScale, "plQuatTimeScale",
+    QuatChannel, "plQuatChannel"
+) { }
 
 PY_PLASMA_IFC_METHODS(QuatTimeScale, plQuatTimeScale)

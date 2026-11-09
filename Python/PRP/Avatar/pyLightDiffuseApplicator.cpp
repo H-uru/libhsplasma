@@ -21,18 +21,15 @@
 
 PY_PLASMA_NEW(LightDiffuseApplicator, plLightDiffuseApplicator)
 
-PY_PLASMA_TYPE(LightDiffuseApplicator, plLightDiffuseApplicator,
-               "plLightDiffuseApplicator wrapper")
+static PyType_Slot pyLightDiffuseApplicator_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plLightDiffuseApplicator wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyLightDiffuseApplicator_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(LightDiffuseApplicator)
-{
-    pyLightDiffuseApplicator_Type.tp_new = pyLightDiffuseApplicator_new;
-    pyLightDiffuseApplicator_Type.tp_base = &pyAGApplicator_Type;
-    if (PyType_CheckAndReady(&pyLightDiffuseApplicator_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyLightDiffuseApplicator_Type);
-    return (PyObject*)&pyLightDiffuseApplicator_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    LightDiffuseApplicator, "plLightDiffuseApplicator",
+    AGApplicator, "plAGApplicator"
+) { }
 
 PY_PLASMA_IFC_METHODS(LightDiffuseApplicator, plLightDiffuseApplicator)

@@ -21,17 +21,12 @@
 
 PY_PLASMA_NEW(ResponderMsg, plResponderMsg)
 
-PY_PLASMA_TYPE(ResponderMsg, plResponderMsg, "plResponderMsg wrapper")
+static PyType_Slot pyResponderMsg_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plResponderMsg wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyResponderMsg_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ResponderMsg)
-{
-    pyResponderMsg_Type.tp_new = pyResponderMsg_new;
-    pyResponderMsg_Type.tp_base = &pyMessage_Type;
-    if (PyType_CheckAndReady(&pyResponderMsg_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyResponderMsg_Type);
-    return (PyObject*)&pyResponderMsg_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(ResponderMsg, "plResponderMsg", Message, "plMessage") { }
 
 PY_PLASMA_IFC_METHODS(ResponderMsg, plResponderMsg)

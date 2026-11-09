@@ -21,18 +21,15 @@
 
 PY_PLASMA_NEW(PointControllerCacheChannel, plPointControllerCacheChannel)
 
-PY_PLASMA_TYPE(PointControllerCacheChannel, plPointControllerCacheChannel,
-               "plPointControllerCacheChannel wrapper")
+static PyType_Slot pyPointControllerCacheChannel_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plPointControllerCacheChannel wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyPointControllerCacheChannel_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(PointControllerCacheChannel)
-{
-    pyPointControllerCacheChannel_Type.tp_new = pyPointControllerCacheChannel_new;
-    pyPointControllerCacheChannel_Type.tp_base = &pyPointChannel_Type;
-    if (PyType_CheckAndReady(&pyPointControllerCacheChannel_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyPointControllerCacheChannel_Type);
-    return (PyObject*)&pyPointControllerCacheChannel_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    PointControllerCacheChannel, "plPointControllerCacheChannel",
+    PointChannel, "plPointChannel"
+) { }
 
 PY_PLASMA_IFC_METHODS(PointControllerCacheChannel, plPointControllerCacheChannel)

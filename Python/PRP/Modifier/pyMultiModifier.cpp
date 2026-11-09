@@ -52,18 +52,16 @@ static PyMethodDef pyMultiModifier_Methods[] = {
     PY_METHOD_TERMINATOR
 };
 
-PY_PLASMA_TYPE(MultiModifier, plMultiModifier, "plMultiModifier wrapper")
+static PyType_Slot pyMultiModifier_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plMultiModifier wrapper"),
+    PY_TYPE_SLOT(Py_tp_methods, pyMultiModifier_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyMultiModifier_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(MultiModifier)
-{
-    pyMultiModifier_Type.tp_new = pyMultiModifier_new;
-    pyMultiModifier_Type.tp_methods = pyMultiModifier_Methods;
-    pyMultiModifier_Type.tp_base = &pyModifier_Type;
-    if (PyType_CheckAndReady(&pyMultiModifier_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyMultiModifier_Type);
-    return (PyObject*)&pyMultiModifier_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    MultiModifier, "plMultiModifier",
+    Modifier, "plModifier"
+) { }
 
 PY_PLASMA_IFC_METHODS(MultiModifier, plMultiModifier)

@@ -78,20 +78,16 @@ static PyGetSetDef pySpanInstance_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(SpanInstance, plSpanInstance, "plSpanInstance wrapper")
+static PyType_Slot pySpanInstance_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plSpanInstance wrapper"),
+    PY_TYPE_SLOT(Py_tp_dealloc, pySpanInstance_dealloc),
+    PY_TYPE_SLOT(Py_tp_getset, pySpanInstance_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pySpanInstance___init__),
+    PY_TYPE_SLOT(Py_tp_methods, pySpanInstance_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pySpanInstance_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(SpanInstance)
-{
-    pySpanInstance_Type.tp_dealloc = pySpanInstance_dealloc;
-    pySpanInstance_Type.tp_init = pySpanInstance___init__;
-    pySpanInstance_Type.tp_new = pySpanInstance_new;
-    pySpanInstance_Type.tp_methods = pySpanInstance_Methods;
-    pySpanInstance_Type.tp_getset = pySpanInstance_GetSet;
-    if (PyType_CheckAndReady(&pySpanInstance_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pySpanInstance_Type);
-    return (PyObject*)&pySpanInstance_Type;
-}
+PY_PLASMA_TYPE_NO_BASE(SpanInstance, "plSpanInstance") { }
 
 PY_PLASMA_IFC_METHODS(SpanInstance, plSpanInstance)
