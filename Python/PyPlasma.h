@@ -197,6 +197,15 @@ PyObject* PyPlasmaValue_new(PyTypeObject* type, ArgsT&&... args)
         return 0;                                                       \
     }
 
+/* In Python 3.8 and above, heap types are increff'd by the interpreter
+ * after tp_init is called. So, we must unref the type object on dealloc
+ * to avoid leaking the type. */
+#if PY_VERSION_HEX >= 0x03080000
+#    define PY_PLASMA_DEALLOC_TYPE(x) Py_DECREF(x)
+#else
+#    define PY_PLASMA_DEALLOC_TYPE(x) (void)(x)
+#endif
+
 #define PY_PLASMA_DEALLOC_DECL(pyType)                                  \
     static void py##pyType##_dealloc(PyObject* self)
 
@@ -206,7 +215,9 @@ PyObject* PyPlasmaValue_new(PyTypeObject* type, ArgsT&&... args)
     {                                                                   \
         if (((py##pyType*)self)->fPyOwned)                              \
             delete ((py##pyType*)self)->fThis;                          \
-        Py_TYPE(self)->tp_free(self);                                   \
+        PyTypeObject* type = Py_TYPE(self);                             \
+        type->tp_free(self);                                            \
+        PY_PLASMA_DEALLOC_TYPE(type);                                   \
     }
 
 /* The default tp_dealloc implementation for value-type objects */
@@ -214,7 +225,9 @@ PyObject* PyPlasmaValue_new(PyTypeObject* type, ArgsT&&... args)
     PY_PLASMA_DEALLOC_DECL(pyType)                                      \
     {                                                                   \
         delete ((py##pyType*)self)->fThis;                              \
-        Py_TYPE(self)->tp_free(self);                                   \
+        PyTypeObject* type = Py_TYPE(self);                             \
+        type->tp_free(self);                                            \
+        PY_PLASMA_DEALLOC_TYPE(type);                                   \
     }
 
 /* Helpers for other types of special functions */
