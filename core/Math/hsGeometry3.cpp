@@ -34,7 +34,7 @@ void hsVector3::read(hsStream* S)
     }
 }
 
-void hsVector3::write(hsStream* S)
+void hsVector3::write(hsStream* S) const
 {
     S->writeFloat(X);
     S->writeFloat(Y);
@@ -45,7 +45,7 @@ void hsVector3::write(hsStream* S)
     }
 }
 
-void hsVector3::prcWrite(pfPrcHelper* prc)
+void hsVector3::prcWrite(pfPrcHelper* prc) const
 {
     prc->startTag("hsVector3");
     prc->writeParam("X", X);
@@ -82,13 +82,13 @@ void hsPlane3::read(hsStream* S)
     W = S->readFloat();
 }
 
-void hsPlane3::write(hsStream* S)
+void hsPlane3::write(hsStream* S) const
 {
     N.write(S);
     S->writeFloat(W);
 }
 
-void hsPlane3::prcWrite(pfPrcHelper* prc)
+void hsPlane3::prcWrite(pfPrcHelper* prc) const
 {
     prc->startTag("hsPlane3");
     prc->writeParam("X", N.X);

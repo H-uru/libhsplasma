@@ -342,7 +342,7 @@ void hsBoundsOriented::write(hsStream* S)
     fCenter.write(S);
     S->writeInt(fCenterValid);
     S->writeInt(fPlanes.size());
-    for (hsPlane3& plane : fPlanes)
+    for (const hsPlane3& plane : fPlanes)
         plane.write(S);
 }
 
@@ -355,7 +355,7 @@ void hsBoundsOriented::IPrcWrite(pfPrcHelper* prc)
       fCenter.prcWrite(prc);
     prc->closeTag();
     prc->writeSimpleTag("Planes");
-    for (hsPlane3& plane : fPlanes)
+    for (const hsPlane3& plane : fPlanes)
         plane.prcWrite(prc);
     prc->closeTag();
 }
