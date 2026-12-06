@@ -56,10 +56,10 @@ struct HSPLASMA_EXPORT hsVector3
     void read(hsStream* S);
 
     /** Writes the vector to a stream */
-    void write(hsStream* S);
+    void write(hsStream* S) const;
 
     /** Write the vector to PRC source */
-    void prcWrite(pfPrcHelper* prc);
+    void prcWrite(pfPrcHelper* prc) const;
 
     /** Parse a vector from PRC source */
     void prcParse(const pfPrcTag* tag);
@@ -149,10 +149,10 @@ struct HSPLASMA_EXPORT hsPlane3
     void read(hsStream* S);
 
     /** Write this plane to a stream */
-    void write(hsStream* S);
+    void write(hsStream* S) const;
 
     /** Write this plane as PRC source */
-    void prcWrite(pfPrcHelper* prc);
+    void prcWrite(pfPrcHelper* prc) const;
 
     /** Parse PRC source into this plane */
     void prcParse(const pfPrcTag* tag);
