@@ -111,17 +111,18 @@ static PyGetSetDef pyLogicModBase_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(LogicModBase, plLogicModBase, "plLogicModBase wrapper")
+static PyType_Slot pyLogicModBase_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plLogicModBase wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyLogicModBase_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyLogicModBase_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyLogicModBase_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(LogicModBase)
-{
-    pyLogicModBase_Type.tp_new = pyLogicModBase_new;
-    pyLogicModBase_Type.tp_methods = pyLogicModBase_Methods;
-    pyLogicModBase_Type.tp_getset = pyLogicModBase_GetSet;
-    pyLogicModBase_Type.tp_base = &pySingleModifier_Type;
-    if (PyType_CheckAndReady(&pyLogicModBase_Type) < 0)
-        return nullptr;
-
+PY_PLASMA_TYPE_WITH_BASE(
+    LogicModBase, "plLogicModBase",
+    SingleModifier, "plSingleModifier"
+) {
     PY_TYPE_ADD_CONST(LogicModBase, "kLocalElement", plLogicModBase::kLocalElement);
     PY_TYPE_ADD_CONST(LogicModBase, "kReset", plLogicModBase::kReset);
     PY_TYPE_ADD_CONST(LogicModBase, "kTriggered", plLogicModBase::kTriggered);
@@ -129,9 +130,6 @@ PY_PLASMA_TYPE_INIT(LogicModBase)
     PY_TYPE_ADD_CONST(LogicModBase, "kRequestingTrigger", plLogicModBase::kRequestingTrigger);
     PY_TYPE_ADD_CONST(LogicModBase, "kTypeActivator", plLogicModBase::kTypeActivator);
     PY_TYPE_ADD_CONST(LogicModBase, "kMultiTrigger", plLogicModBase::kMultiTrigger);
-
-    Py_INCREF(&pyLogicModBase_Type);
-    return (PyObject*)&pyLogicModBase_Type;
 }
 
 PY_PLASMA_IFC_METHODS(LogicModBase, plLogicModBase)

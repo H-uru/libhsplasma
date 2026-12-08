@@ -156,19 +156,17 @@ static PyGetSetDef pyGUIDynDisplayCtrl_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(GUIDynDisplayCtrl, pfGUIDynDisplayCtrl, "pfGUIDynDisplayCtrl wrapper")
+static PyType_Slot pyGUIDynDisplayCtrl_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "pfGUIDynDisplayCtrl wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyGUIDynDisplayCtrl_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyGUIDynDisplayCtrl_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyGUIDynDisplayCtrl_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(GUIDynDisplayCtrl)
-{
-    pyGUIDynDisplayCtrl_Type.tp_new = pyGUIDynDisplayCtrl_new;
-    pyGUIDynDisplayCtrl_Type.tp_methods = pyGUIDynDisplayCtrl_Methods;
-    pyGUIDynDisplayCtrl_Type.tp_getset = pyGUIDynDisplayCtrl_GetSet;
-    pyGUIDynDisplayCtrl_Type.tp_base = &pyGUIControlMod_Type;
-    if (PyType_CheckAndReady(&pyGUIDynDisplayCtrl_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyGUIDynDisplayCtrl_Type);
-    return (PyObject*)&pyGUIDynDisplayCtrl_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    GUIDynDisplayCtrl, "pfGUIDynDisplayCtrl",
+    GUIControlMod, "pfGUIControlMod"
+) { }
 
 PY_PLASMA_IFC_METHODS(GUIDynDisplayCtrl, pfGUIDynDisplayCtrl)

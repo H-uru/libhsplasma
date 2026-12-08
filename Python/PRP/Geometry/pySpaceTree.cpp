@@ -88,19 +88,14 @@ static PyMethodDef pySpaceTree_Methods[] = {
     PY_METHOD_TERMINATOR
 };
 
-PY_PLASMA_TYPE(SpaceTree, plSpaceTree, "plSpaceTree wrapper")
+static PyType_Slot pySpaceTree_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plSpaceTree wrapper"),
+    PY_TYPE_SLOT(Py_tp_init, pySpaceTree___init__),
+    PY_TYPE_SLOT(Py_tp_methods, pySpaceTree_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pySpaceTree_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(SpaceTree)
-{
-    pySpaceTree_Type.tp_init = pySpaceTree___init__;
-    pySpaceTree_Type.tp_new = pySpaceTree_new;
-    pySpaceTree_Type.tp_methods = pySpaceTree_Methods;
-    pySpaceTree_Type.tp_base = &pyCreatable_Type;
-    if (PyType_CheckAndReady(&pySpaceTree_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pySpaceTree_Type);
-    return (PyObject*)&pySpaceTree_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(SpaceTree, "plSpaceTree", Creatable, "plCreatable") { }
 
 PY_PLASMA_IFC_METHODS(SpaceTree, plSpaceTree)

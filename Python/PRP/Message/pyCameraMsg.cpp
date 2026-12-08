@@ -49,18 +49,14 @@ static PyGetSetDef pyCameraConfig_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(CameraConfig, plCameraConfig, "plCameraConfig wrapper")
+static PyType_Slot pyCameraConfig_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plCameraConfig wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyCameraConfig_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyCameraConfig_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(CameraConfig)
-{
-    pyCameraConfig_Type.tp_new = pyCameraConfig_new;
-    pyCameraConfig_Type.tp_getset = pyCameraConfig_GetSet;
-    if (PyType_CheckAndReady(&pyCameraConfig_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyCameraConfig_Type);
-    return (PyObject*)&pyCameraConfig_Type;
-}
+PY_PLASMA_TYPE_NO_BASE(CameraConfig, "plCameraConfig") { }
 
 PY_PLASMA_IFC_METHODS(CameraConfig, plCameraConfig)
 
@@ -111,18 +107,16 @@ static PyGetSetDef pyCameraMsg_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(CameraMsg, plCameraMsg, "plCameraMsg wrapper")
+static PyType_Slot pyCameraMsg_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plCameraMsg wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyCameraMsg_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyCameraMsg_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyCameraMsg_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(CameraMsg)
+PY_PLASMA_TYPE_WITH_BASE(CameraMsg, "plCameraMsg", Message, "plMessage")
 {
-    pyCameraMsg_Type.tp_new = pyCameraMsg_new;
-    pyCameraMsg_Type.tp_methods = pyCameraMsg_Methods;
-    pyCameraMsg_Type.tp_getset = pyCameraMsg_GetSet;
-    pyCameraMsg_Type.tp_base = &pyMessage_Type;
-    if (PyType_CheckAndReady(&pyCameraMsg_Type) < 0)
-        return nullptr;
-
-    /* Konstants */
     PY_TYPE_ADD_CONST(CameraMsg, "kSetSubject", plCameraMsg::kSetSubject);
     PY_TYPE_ADD_CONST(CameraMsg, "kCameraMod", plCameraMsg::kCameraMod);
     PY_TYPE_ADD_CONST(CameraMsg, "kSetAsPrimary", plCameraMsg::kSetAsPrimary);
@@ -165,9 +159,6 @@ PY_PLASMA_TYPE_INIT(CameraMsg)
     PY_TYPE_ADD_CONST(CameraMsg, "kNonPhysOff", plCameraMsg::kNonPhysOff);
     PY_TYPE_ADD_CONST(CameraMsg, "kResetPanning", plCameraMsg::kResetPanning);
     PY_TYPE_ADD_CONST(CameraMsg, "kNumCmds", plCameraMsg::kNumCmds);
-
-    Py_INCREF(&pyCameraMsg_Type);
-    return (PyObject*)&pyCameraMsg_Type;
 }
 
 PY_PLASMA_IFC_METHODS(CameraMsg, plCameraMsg)

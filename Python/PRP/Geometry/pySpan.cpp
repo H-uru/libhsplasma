@@ -165,18 +165,18 @@ static PyGetSetDef pySpan_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(Span, plSpan, "plSpan wrapper")
+static PyType_Slot pySpan_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plSpan wrapper"),
+    PY_TYPE_SLOT(Py_tp_dealloc, pySpan_dealloc),
+    PY_TYPE_SLOT(Py_tp_getset, pySpan_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pySpan___init__),
+    PY_TYPE_SLOT(Py_tp_methods, pySpan_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pySpan_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(Span)
+PY_PLASMA_TYPE_NO_BASE(Span, "plSpan")
 {
-    pySpan_Type.tp_dealloc = pySpan_dealloc;
-    pySpan_Type.tp_init = pySpan___init__;
-    pySpan_Type.tp_new = pySpan_new;
-    pySpan_Type.tp_methods = pySpan_Methods;
-    pySpan_Type.tp_getset = pySpan_GetSet;
-    if (PyType_CheckAndReady(&pySpan_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(Span, "kLiteMaterial", plSpan::kLiteMaterial);
     PY_TYPE_ADD_CONST(Span, "kPropNoDraw", plSpan::kPropNoDraw);
     PY_TYPE_ADD_CONST(Span, "kPropNoShadowCast", plSpan::kPropNoShadowCast);
@@ -209,9 +209,6 @@ PY_PLASMA_TYPE_INIT(Span)
     PY_TYPE_ADD_CONST(Span, "kNullSpan", plSpan::kNullSpan);
     PY_TYPE_ADD_CONST(Span, "kParticleSpan", plSpan::kParticleSpan);
     PY_TYPE_ADD_CONST(Span, "kParticleSet", plSpan::kParticleSet);
-
-    Py_INCREF(&pySpan_Type);
-    return (PyObject*)&pySpan_Type;
 }
 
 PY_PLASMA_IFC_METHODS(Span, plSpan)

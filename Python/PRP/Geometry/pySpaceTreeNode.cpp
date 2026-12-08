@@ -82,27 +82,24 @@ static PyGetSetDef pySpaceTreeNode_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(SpaceTreeNode, plSpaceTreeNode, "plSpaceTreeNode wrapper")
+static PyType_Slot pySpaceTreeNode_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plSpaceTreeNode wrapper"),
+    PY_TYPE_SLOT(Py_tp_dealloc, pySpaceTreeNode_dealloc),
+    PY_TYPE_SLOT(Py_tp_getset, pySpaceTreeNode_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pySpaceTreeNode___init__),
+    PY_TYPE_SLOT(Py_tp_methods, pySpaceTreeNode_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pySpaceTreeNode_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(SpaceTreeNode)
+PY_PLASMA_TYPE_NO_BASE(SpaceTreeNode, "plSpaceTreeNode")
 {
-    pySpaceTreeNode_Type.tp_dealloc = pySpaceTreeNode_dealloc;
-    pySpaceTreeNode_Type.tp_init = pySpaceTreeNode___init__;
-    pySpaceTreeNode_Type.tp_new = pySpaceTreeNode_new;
-    pySpaceTreeNode_Type.tp_methods = pySpaceTreeNode_Methods;
-    pySpaceTreeNode_Type.tp_getset = pySpaceTreeNode_GetSet;
-    if (PyType_CheckAndReady(&pySpaceTreeNode_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(SpaceTreeNode, "kNone", plSpaceTreeNode::kNone);
     PY_TYPE_ADD_CONST(SpaceTreeNode, "kIsLeaf", plSpaceTreeNode::kIsLeaf);
     PY_TYPE_ADD_CONST(SpaceTreeNode, "kDirty", plSpaceTreeNode::kDirty);
     PY_TYPE_ADD_CONST(SpaceTreeNode, "kDisabled", plSpaceTreeNode::kDisabled);
     PY_TYPE_ADD_CONST(SpaceTreeNode, "kEmpty", plSpaceTreeNode::kEmpty);
     PY_TYPE_ADD_CONST(SpaceTreeNode, "kEnabledTemp", plSpaceTreeNode::kEnabledTemp);
-
-    Py_INCREF(&pySpaceTreeNode_Type);
-    return (PyObject*)&pySpaceTreeNode_Type;
 }
 
 PY_PLASMA_VALUE_IFC_METHODS(SpaceTreeNode, plSpaceTreeNode)

@@ -28,18 +28,16 @@ static PyGetSetDef pySubworldMsg_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(SubWorldMsg, plSubWorldMsg, "plSubWorldMsg wrapper")
+static PyType_Slot pySubWorldMsg_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plSubWorldMsg wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pySubworldMsg_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pySubWorldMsg_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(SubWorldMsg)
-{
-    pySubWorldMsg_Type.tp_new = pySubWorldMsg_new;
-    pySubWorldMsg_Type.tp_getset = pySubworldMsg_GetSet;
-    pySubWorldMsg_Type.tp_base = &pySimulationMsg_Type;
-    if (PyType_CheckAndReady(&pySubWorldMsg_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pySubWorldMsg_Type);
-    return (PyObject*)&pySubWorldMsg_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    SubWorldMsg, "plSubWorldMsg",
+    SimulationMsg, "plSimulationMsg"
+) { }
 
 PY_PLASMA_IFC_METHODS(SubWorldMsg, plSubWorldMsg)

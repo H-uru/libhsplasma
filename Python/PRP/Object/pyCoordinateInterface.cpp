@@ -82,25 +82,21 @@ PyGetSetDef pyCoordinateInterface_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(CoordinateInterface, plCoordinateInterface,
-               "plCoordinateInterface wrapper")
+static PyType_Slot pyCoordinateInterface_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plCoordinateInterface wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyCoordinateInterface_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyCoordinateInterface_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyCoordinateInterface_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(CoordinateInterface)
+PY_PLASMA_TYPE_WITH_BASE(CoordinateInterface, "plCoordinateInterface",
+                         ObjInterface, "plObjInterface")
 {
-    pyCoordinateInterface_Type.tp_new = pyCoordinateInterface_new;
-    pyCoordinateInterface_Type.tp_methods = pyCoordinateInterface_Methods;
-    pyCoordinateInterface_Type.tp_getset = pyCoordinateInterface_GetSet;
-    pyCoordinateInterface_Type.tp_base = &pyObjInterface_Type;
-    if (PyType_CheckAndReady(&pyCoordinateInterface_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(CoordinateInterface, "kCanEverDelayTransform",
                       plCoordinateInterface::kCanEverDelayTransform);
     PY_TYPE_ADD_CONST(CoordinateInterface, "kDelayedTransformEval",
                       plCoordinateInterface::kDelayedTransformEval);
-
-    Py_INCREF(&pyCoordinateInterface_Type);
-    return (PyObject*)&pyCoordinateInterface_Type;
 }
 
 PY_PLASMA_IFC_METHODS(CoordinateInterface, plCoordinateInterface)

@@ -73,19 +73,14 @@ static PyMethodDef pyWindowsStream_Methods[] = {
     PY_METHOD_TERMINATOR
 };
 
-PY_PLASMA_TYPE(WindowsStream, hsWindowsStream, "hsWindowsStream wrapper")
+static PyType_Slot pyWindowsStream_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "hsWindowsStream wrapper"),
+    PY_TYPE_SLOT(Py_tp_methods, pyWindowsStream_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyWindowsStream_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(WindowsStream)
-{
-    pyWindowsStream_Type.tp_new = pyWindowsStream_new;
-    pyWindowsStream_Type.tp_methods = pyWindowsStream_Methods;
-    pyWindowsStream_Type.tp_base = &pyStream_Type;
-    if (PyType_CheckAndReady(&pyWindowsStream_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyWindowsStream_Type);
-    return (PyObject*)&pyWindowsStream_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(WindowsStream, "hsWindowsStream", Stream, "hsStream") { }
 
 PY_PLASMA_IFC_METHODS(WindowsStream, hsWindowsStream)
 

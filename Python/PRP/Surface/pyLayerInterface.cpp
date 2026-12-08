@@ -64,16 +64,15 @@ static PyGetSetDef pyLayerInterface_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(LayerInterface, plLayerInterface, "plLayerInterface wrapper")
+static PyType_Slot pyLayerInterface_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plLayerInterface wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyLayerInterface_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyLayerInterface_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(LayerInterface)
+PY_PLASMA_TYPE_WITH_BASE(LayerInterface, "plLayerInterface", SynchedObject, "plSynchedObject")
 {
-    pyLayerInterface_Type.tp_new = pyLayerInterface_new;
-    pyLayerInterface_Type.tp_getset = pyLayerInterface_GetSet;
-    pyLayerInterface_Type.tp_base = &pySynchedObject_Type;
-    if (PyType_CheckAndReady(&pyLayerInterface_Type) < 0)
-        return nullptr;
-
     /* plLayerDirtyBits */
     PY_TYPE_ADD_CONST(LayerInterface, "kTransform", plLayerInterface::kTransform);
     PY_TYPE_ADD_CONST(LayerInterface, "kPreshadeColor", plLayerInterface::kPreshadeColor);
@@ -97,9 +96,6 @@ PY_PLASMA_TYPE_INIT(LayerInterface)
     PY_TYPE_ADD_CONST(LayerInterface, "kUVWNormal", plLayerInterface::kUVWNormal);
     PY_TYPE_ADD_CONST(LayerInterface, "kUVWPosition", plLayerInterface::kUVWPosition);
     PY_TYPE_ADD_CONST(LayerInterface, "kUVWReflect", plLayerInterface::kUVWReflect);
-
-    Py_INCREF(&pyLayerInterface_Type);
-    return (PyObject*)&pyLayerInterface_Type;
 }
 
 PY_PLASMA_IFC_METHODS(LayerInterface, plLayerInterface)

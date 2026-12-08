@@ -89,20 +89,16 @@ static PyGetSetDef pySDLMgr_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(SDLMgr, plSDLMgr, "plSDLMgr wrapper")
+static PyType_Slot pySDLMgr_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plSDLMgr wrapper"),
+    PY_TYPE_SLOT(Py_tp_dealloc, pySDLMgr_dealloc),
+    PY_TYPE_SLOT(Py_tp_getset, pySDLMgr_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pySDLMgr___init__),
+    PY_TYPE_SLOT(Py_tp_methods, pySDLMgr_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pySDLMgr_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(SDLMgr)
-{
-    pySDLMgr_Type.tp_dealloc = pySDLMgr_dealloc;
-    pySDLMgr_Type.tp_init = pySDLMgr___init__;
-    pySDLMgr_Type.tp_new = pySDLMgr_new;
-    pySDLMgr_Type.tp_methods = pySDLMgr_Methods;
-    pySDLMgr_Type.tp_getset = pySDLMgr_GetSet;
-    if (PyType_CheckAndReady(&pySDLMgr_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pySDLMgr_Type);
-    return (PyObject*)& pySDLMgr_Type;
-}
+PY_PLASMA_TYPE_NO_BASE(SDLMgr, "plSDLMgr") { }
 
 PY_PLASMA_IFC_METHODS(SDLMgr, plSDLMgr)

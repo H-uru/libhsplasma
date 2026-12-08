@@ -75,17 +75,17 @@ static PyMethodDef pyEventData_Methods[] = {
     PY_METHOD_TERMINATOR
 };
 
-PY_PLASMA_TYPE(EventData, proEventData, "proEventData wrapper")
+static PyType_Slot pyEventData_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "proEventData wrapper"),
+    PY_TYPE_SLOT(Py_tp_dealloc, pyEventData_dealloc),
+    PY_TYPE_SLOT(Py_tp_init, pyEventData___init__),
+    PY_TYPE_SLOT(Py_tp_methods, pyEventData_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyEventData_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(EventData)
+PY_PLASMA_TYPE_NO_BASE(EventData, "proEventData")
 {
-    pyEventData_Type.tp_dealloc = pyEventData_dealloc;
-    pyEventData_Type.tp_init = pyEventData___init__;
-    pyEventData_Type.tp_new = pyEventData_new;
-    pyEventData_Type.tp_methods = pyEventData_Methods;
-    if (PyType_CheckAndReady(&pyEventData_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(EventData, "kCollision", proEventData::kCollision);
     PY_TYPE_ADD_CONST(EventData, "kPicked", proEventData::kPicked);
     PY_TYPE_ADD_CONST(EventData, "kControlKey", proEventData::kControlKey);
@@ -113,9 +113,6 @@ PY_PLASMA_TYPE_INIT(EventData)
     PY_TYPE_ADD_CONST(EventData, "kAdvanceNextStage", proEventData::kAdvanceNextStage);
     PY_TYPE_ADD_CONST(EventData, "kRegressPrevStage", proEventData::kRegressPrevStage);
     PY_TYPE_ADD_CONST(EventData, "kNothing", proEventData::kNothing);
-
-    Py_INCREF(&pyEventData_Type);
-    return (PyObject*)&pyEventData_Type;
 }
 
 PY_PLASMA_IFC_METHODS(EventData, proEventData)

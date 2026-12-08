@@ -19,17 +19,12 @@
 #include <PRP/Surface/plDynaDecalMgr.h>
 
 PY_PLASMA_NEW(DynaFootMgr, plDynaFootMgr)
-PY_PLASMA_TYPE(DynaFootMgr, plDynaFootMgr, "plDynaFootMgr wrapper")
+static PyType_Slot pyDynaFootMgr_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plDynaFootMgr wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyDynaFootMgr_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(DynaFootMgr)
-{
-    pyDynaFootMgr_Type.tp_new = pyDynaFootMgr_new;
-    pyDynaFootMgr_Type.tp_base = &pyDynaDecalMgr_Type;
-    if (PyType_CheckAndReady(&pyDynaFootMgr_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyDynaFootMgr_Type);
-    return (PyObject*)&pyDynaFootMgr_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(DynaFootMgr, "plDynaFootMgr", DynaDecalMgr, "plDynaDecalMgr") { }
 
 PY_PLASMA_IFC_METHODS(DynaFootMgr, plDynaFootMgr)

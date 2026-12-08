@@ -31,19 +31,16 @@ static PyGetSetDef pyRideAnimatedPhysMsg_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(RideAnimatedPhysMsg, plRideAnimatedPhysMsg,
-               "plRideAnimatedPhysMsg wrapper")
+static PyType_Slot pyRideAnimatedPhysMsg_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plRideAnimatedPhysMsg wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyRideAnimatedPhysMsg_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyRideAnimatedPhysMsg_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(RideAnimatedPhysMsg)
-{
-    pyRideAnimatedPhysMsg_Type.tp_new = pyRideAnimatedPhysMsg_new;
-    pyRideAnimatedPhysMsg_Type.tp_getset = pyRideAnimatedPhysMsg_GetSet;
-    pyRideAnimatedPhysMsg_Type.tp_base = &pyMessage_Type;
-    if (PyType_CheckAndReady(&pyRideAnimatedPhysMsg_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyRideAnimatedPhysMsg_Type);
-    return (PyObject*)&pyRideAnimatedPhysMsg_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    RideAnimatedPhysMsg, "plRideAnimatedPhysMsg",
+    Message, "plMessage"
+) { }
 
 PY_PLASMA_IFC_METHODS(RideAnimatedPhysMsg, plRideAnimatedPhysMsg);

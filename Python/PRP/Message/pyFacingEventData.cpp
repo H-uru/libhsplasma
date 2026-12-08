@@ -34,18 +34,16 @@ static PyGetSetDef pyFacingEventData_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(FacingEventData, proFacingEventData, "proFacingEventData wrapper")
+static PyType_Slot pyFacingEventData_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "proFacingEventData wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyFacingEventData_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyFacingEventData_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(FacingEventData)
-{
-    pyFacingEventData_Type.tp_new = pyFacingEventData_new;
-    pyFacingEventData_Type.tp_getset = pyFacingEventData_GetSet;
-    pyFacingEventData_Type.tp_base = &pyEventData_Type;
-    if (PyType_CheckAndReady(&pyFacingEventData_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyFacingEventData_Type);
-    return (PyObject*)&pyFacingEventData_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    FacingEventData, "proFacingEventData",
+    EventData, "proEventData"
+) { }
 
 PY_PLASMA_IFC_METHODS(FacingEventData, proFacingEventData)

@@ -399,25 +399,21 @@ static PyGetSetDef pyMipmap_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(Mipmap, plMipmap, "plMipmap wrapper")
+static PyType_Slot pyMipmap_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plMipmap wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyMipmap_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pyMipmap___init__),
+    PY_TYPE_SLOT(Py_tp_methods, pyMipmap_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyMipmap_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(Mipmap)
+PY_PLASMA_TYPE_WITH_BASE(Mipmap, "plMipmap", Bitmap, "plBitmap")
 {
-    pyMipmap_Type.tp_init = pyMipmap___init__;
-    pyMipmap_Type.tp_new = pyMipmap_new;
-    pyMipmap_Type.tp_methods = pyMipmap_Methods;
-    pyMipmap_Type.tp_getset = pyMipmap_GetSet;
-    pyMipmap_Type.tp_base = &pyBitmap_Type;
-    if (PyType_CheckAndReady(&pyMipmap_Type) < 0)
-        return nullptr;
-
     // CompressImage quality
     PY_TYPE_ADD_CONST(Mipmap, "kBlockQualityNormal", plMipmap::kBlockQualityNormal);
     PY_TYPE_ADD_CONST(Mipmap, "kBlockQualityHigh", plMipmap::kBlockQualityHigh);
     PY_TYPE_ADD_CONST(Mipmap, "kBlockQualityUltra", plMipmap::kBlockQualityUltra);
-
-    Py_INCREF(&pyMipmap_Type);
-    return (PyObject*)&pyMipmap_Type;
 }
 
 PY_PLASMA_IFC_METHODS(Mipmap, plMipmap)

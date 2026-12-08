@@ -21,17 +21,15 @@
 
 PY_PLASMA_NEW(QuatPointCombine, plQuatPointCombine)
 
-PY_PLASMA_TYPE(QuatPointCombine, plQuatPointCombine, "plQuatPointCombine wrapper")
+static PyType_Slot pyQuatPointCombine_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plQuatPointCombine wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyQuatPointCombine_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(QuatPointCombine)
-{
-    pyQuatPointCombine_Type.tp_new = pyQuatPointCombine_new;
-    pyQuatPointCombine_Type.tp_base = &pyMatrixChannel_Type;
-    if (PyType_CheckAndReady(&pyQuatPointCombine_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyQuatPointCombine_Type);
-    return (PyObject*)&pyQuatPointCombine_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    QuatPointCombine, "plQuatPointCombine",
+    MatrixChannel, "plMatrixChannel"
+) { }
 
 PY_PLASMA_IFC_METHODS(QuatPointCombine, plQuatPointCombine)

@@ -21,17 +21,15 @@
 
 PY_PLASMA_NEW(MatrixConstant, plMatrixConstant)
 
-PY_PLASMA_TYPE(MatrixConstant, plMatrixConstant, "plMatrixConstant wrapper")
+static PyType_Slot pyMatrixConstant_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plMatrixConstant wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyMatrixConstant_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(MatrixConstant)
-{
-    pyMatrixConstant_Type.tp_new = pyMatrixConstant_new;
-    pyMatrixConstant_Type.tp_base = &pyMatrixChannel_Type;
-    if (PyType_CheckAndReady(&pyMatrixConstant_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyMatrixConstant_Type);
-    return (PyObject*)&pyMatrixConstant_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    MatrixConstant, "plMatrixConstant",
+    MatrixChannel, "plMatrixChannel"
+) { }
 
 PY_PLASMA_IFC_METHODS(MatrixConstant, plMatrixConstant)

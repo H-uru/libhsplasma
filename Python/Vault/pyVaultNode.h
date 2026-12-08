@@ -21,7 +21,7 @@
 #include <Vault/plVaultNode.h>
 #include <Vault/plVaultNodeTypes.h>
 
-extern PyTypeObject pyVault_Type;
+extern PyTypeObject* pyVault_Type;
 PyObject* Init_pyVault_Type();
 
 PY_WRAP_PLASMA_VALUE(VaultNode, plVaultNode);

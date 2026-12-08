@@ -22,18 +22,16 @@
 PY_PLASMA_EMPTY_INIT(ScalarController)
 PY_PLASMA_NEW(ScalarController, plScalarController)
 
-PY_PLASMA_TYPE(ScalarController, plScalarController, "plScalarController wrapper")
+static PyType_Slot pyScalarController_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plScalarController wrapper"),
+    PY_TYPE_SLOT(Py_tp_init, pyScalarController___init__),
+    PY_TYPE_SLOT(Py_tp_new, pyScalarController_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ScalarController)
-{
-    pyScalarController_Type.tp_init = pyScalarController___init__;
-    pyScalarController_Type.tp_new = pyScalarController_new;
-    pyScalarController_Type.tp_base = &pyLeafController_Type;
-    if (PyType_CheckAndReady(&pyScalarController_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyScalarController_Type);
-    return (PyObject*)&pyScalarController_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    ScalarController, "plScalarController",
+    LeafController, "plLeafController"
+) { }
 
 PY_PLASMA_IFC_METHODS(ScalarController, plScalarController)

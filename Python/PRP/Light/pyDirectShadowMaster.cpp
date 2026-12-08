@@ -21,18 +21,12 @@
 
 PY_PLASMA_NEW(DirectShadowMaster, plDirectShadowMaster)
 
-PY_PLASMA_TYPE(DirectShadowMaster, plDirectShadowMaster,
-               "plDirectShadowMaster wrapper")
+static PyType_Slot pyDirectShadowMaster_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plDirectShadowMaster wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyDirectShadowMaster_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(DirectShadowMaster)
-{
-    pyDirectShadowMaster_Type.tp_new = pyDirectShadowMaster_new;
-    pyDirectShadowMaster_Type.tp_base = &pyShadowMaster_Type;
-    if (PyType_CheckAndReady(&pyDirectShadowMaster_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyDirectShadowMaster_Type);
-    return (PyObject*)&pyDirectShadowMaster_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(DirectShadowMaster, "plDirectShadowMaster", ShadowMaster, "plShadowMaster") { }
 
 PY_PLASMA_IFC_METHODS(DirectShadowMaster, plDirectShadowMaster)

@@ -39,16 +39,18 @@ static PyGetSetDef pyParticleEmitter_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(ParticleEmitter, plParticleEmitter, "plParticleEmitter wrapper")
+static PyType_Slot pyParticleEmitter_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plParticleEmitter wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyParticleEmitter_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyParticleEmitter_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ParticleEmitter)
+PY_PLASMA_TYPE_WITH_BASE(
+    ParticleEmitter, "plParticleEmitter",
+    Creatable, "plCreatable"
+)
 {
-    pyParticleEmitter_Type.tp_new = pyParticleEmitter_new;
-    pyParticleEmitter_Type.tp_getset = pyParticleEmitter_GetSet;
-    pyParticleEmitter_Type.tp_base = &pyCreatable_Type;
-    if (PyType_CheckAndReady(&pyParticleEmitter_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(ParticleEmitter, "kMatIsEmissive",
                       plParticleEmitter::kMatIsEmissive);
     PY_TYPE_ADD_CONST(ParticleEmitter, "kNormalUp",
@@ -85,9 +87,6 @@ PY_PLASMA_TYPE_INIT(ParticleEmitter)
                       plParticleEmitter::kOrientationVelocityMask);
     PY_TYPE_ADD_CONST(ParticleEmitter, "kOrientationMask",
                       plParticleEmitter::kOrientationMask);
-
-    Py_INCREF(&pyParticleEmitter_Type);
-    return (PyObject*)&pyParticleEmitter_Type;
 }
 
 PY_PLASMA_IFC_METHODS(ParticleEmitter, plParticleEmitter)

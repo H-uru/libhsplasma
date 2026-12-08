@@ -27,18 +27,16 @@ static PyGetSetDef pySimSuppressMsg_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(SimSuppressMsg, plSimSuppressMsg, "plSimSuppressMsg wrapper")
+static PyType_Slot pySimSuppressMsg_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plSimSuppressMsg wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pySimSuppressMsg_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pySimSuppressMsg_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(SimSuppressMsg)
-{
-    pySimSuppressMsg_Type.tp_new = pySimSuppressMsg_new;
-    pySimSuppressMsg_Type.tp_getset = pySimSuppressMsg_GetSet;
-    pySimSuppressMsg_Type.tp_base = &pySimulationMsg_Type;
-    if (PyType_CheckAndReady(&pySimSuppressMsg_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pySimSuppressMsg_Type);
-    return (PyObject*)&pySimSuppressMsg_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    SimSuppressMsg, "plSimSuppressMsg",
+    SimulationMsg, "plSimulationMsg"
+) { }
 
 PY_PLASMA_IFC_METHODS(SimSuppressMsg, plSimSuppressMsg)

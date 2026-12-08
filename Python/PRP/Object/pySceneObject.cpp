@@ -126,19 +126,14 @@ PyGetSetDef pySceneObject_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(SceneObject, plSceneObject, "plSceneObject wrapper")
+static PyType_Slot pySceneObject_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plSceneObject wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pySceneObject_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pySceneObject_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pySceneObject_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(SceneObject)
-{
-    pySceneObject_Type.tp_new = pySceneObject_new;
-    pySceneObject_Type.tp_methods = pySceneObject_Methods;
-    pySceneObject_Type.tp_getset = pySceneObject_GetSet;
-    pySceneObject_Type.tp_base = &pySynchedObject_Type;
-    if (PyType_CheckAndReady(&pySceneObject_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pySceneObject_Type);
-    return (PyObject*)&pySceneObject_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(SceneObject, "plSceneObject", SynchedObject, "plSynchedObject") { }
 
 PY_PLASMA_IFC_METHODS(SceneObject, plSceneObject)

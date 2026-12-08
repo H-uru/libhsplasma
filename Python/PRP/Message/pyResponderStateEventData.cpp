@@ -27,19 +27,16 @@ static PyGetSetDef pyResponderStateEventData_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(ResponderStateEventData, proResponderStateEventData,
-               "proResponderStateEventData wrapper")
+static PyType_Slot pyResponderStateEventData_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "proResponderStateEventData wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyResponderStateEventData_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyResponderStateEventData_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ResponderStateEventData)
-{
-    pyResponderStateEventData_Type.tp_new = pyResponderStateEventData_new;
-    pyResponderStateEventData_Type.tp_getset = pyResponderStateEventData_GetSet;
-    pyResponderStateEventData_Type.tp_base = &pyEventData_Type;
-    if (PyType_CheckAndReady(&pyResponderStateEventData_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyResponderStateEventData_Type);
-    return (PyObject*)&pyResponderStateEventData_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    ResponderStateEventData, "proResponderStateEventData",
+    EventData, "proEventData"
+) { }
 
 PY_PLASMA_IFC_METHODS(ResponderStateEventData, proResponderStateEventData)

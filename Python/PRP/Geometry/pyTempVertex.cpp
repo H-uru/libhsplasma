@@ -118,18 +118,14 @@ PyGetSetDef pyTempVertex_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(TempVertex, plGeometrySpan.TempVertex, "plGeometrySpan::TempVertex wrapper")
+static PyType_Slot pyTempVertex_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plGeometrySpan::TempVertex wrapper"),
+    PY_TYPE_SLOT(Py_tp_dealloc, pyTempVertex_dealloc),
+    PY_TYPE_SLOT(Py_tp_getset, pyTempVertex_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyTempVertex_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(TempVertex)
-{
-    pyTempVertex_Type.tp_dealloc = pyTempVertex_dealloc;
-    pyTempVertex_Type.tp_new = pyTempVertex_new;
-    pyTempVertex_Type.tp_getset = pyTempVertex_GetSet;
-    if (PyType_CheckAndReady(&pyTempVertex_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyTempVertex_Type);
-    return (PyObject*)&pyTempVertex_Type;
-}
+PY_PLASMA_TYPE_NO_BASE(TempVertex, "plGeometrySpan.TempVertex") { }
 
 PY_PLASMA_VALUE_IFC_METHODS(TempVertex, plGeometrySpan::TempVertex)

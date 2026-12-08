@@ -19,17 +19,12 @@
 #include <PRP/Surface/plDynaRippleMgr.h>
 
 PY_PLASMA_NEW(DynaPuddleMgr, plDynaPuddleMgr)
-PY_PLASMA_TYPE(DynaPuddleMgr, plDynaPuddleMgr, "plDynaPuddleMgr wrapper")
+static PyType_Slot pyDynaPuddleMgr_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plDynaPuddleMgr wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyDynaPuddleMgr_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(DynaPuddleMgr)
-{
-    pyDynaPuddleMgr_Type.tp_new = pyDynaPuddleMgr_new;
-    pyDynaPuddleMgr_Type.tp_base = &pyDynaRippleMgr_Type;
-    if (PyType_CheckAndReady(&pyDynaPuddleMgr_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyDynaPuddleMgr_Type);
-    return (PyObject*)&pyDynaPuddleMgr_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(DynaPuddleMgr, "plDynaPuddleMgr", DynaRippleMgr, "plDynaRippleMgr") { }
 
 PY_PLASMA_IFC_METHODS(DynaPuddleMgr, plDynaPuddleMgr)

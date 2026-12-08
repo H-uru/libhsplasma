@@ -35,16 +35,15 @@ static PyGetSetDef pyShader_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(Shader, plShader, "plShader wrapper")
+static PyType_Slot pyShader_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plShader wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyShader_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyShader_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(Shader)
+PY_PLASMA_TYPE_WITH_BASE(Shader, "plShader", KeyedObject, "hsKeyedObject")
 {
-    pyShader_Type.tp_new = pyShader_new;
-    pyShader_Type.tp_getset = pyShader_GetSet;
-    pyShader_Type.tp_base = &pyKeyedObject_Type;
-    if (PyType_CheckAndReady(&pyShader_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(Shader, "kUnregistered", plShader::kUnregistered);
     PY_TYPE_ADD_CONST(Shader, "vs_WaveFixedFin6", plShader::vs_WaveFixedFin6);
     PY_TYPE_ADD_CONST(Shader, "ps_WaveFixed", plShader::ps_WaveFixed);
@@ -86,9 +85,6 @@ PY_PLASMA_TYPE_INIT(Shader)
     PY_TYPE_ADD_CONST(Shader, "vs_GrassShader", plShader::vs_GrassShader);
     PY_TYPE_ADD_CONST(Shader, "ps_GrassShader", plShader::ps_GrassShader);
     PY_TYPE_ADD_CONST(Shader, "kNumShaders", plShader::kNumShaders);
-
-    Py_INCREF(&pyShader_Type);
-    return (PyObject*)&pyShader_Type;
 }
 
 PY_PLASMA_IFC_METHODS(Shader, plShader)

@@ -18,17 +18,15 @@
 
 PY_PLASMA_VALUE_NEW(VaultPlayerInfoListNode, plVaultPlayerInfoListNode)
 
-PY_PLASMA_TYPE(VaultPlayerInfoListNode, plVaultPlayerInfoListNode, "plVaultPlayerInfoListNode wrapper")
+static PyType_Slot pyVaultPlayerInfoListNode_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plVaultPlayerInfoListNode wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyVaultPlayerInfoListNode_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(VaultPlayerInfoListNode)
-{
-    pyVaultPlayerInfoListNode_Type.tp_new = pyVaultPlayerInfoListNode_new;
-    pyVaultPlayerInfoListNode_Type.tp_base = &pyVaultFolderNode_Type;
-    if (PyType_CheckAndReady(&pyVaultPlayerInfoListNode_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyVaultPlayerInfoListNode_Type);
-    return (PyObject*)&pyVaultPlayerInfoListNode_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    VaultPlayerInfoListNode, "plVaultPlayerInfoListNode",
+    VaultFolderNode, "plVaultFolderNode"
+) { }
 
 PY_PLASMA_VALUE_IFC_METHODS(VaultPlayerInfoListNode, plVaultPlayerInfoListNode)

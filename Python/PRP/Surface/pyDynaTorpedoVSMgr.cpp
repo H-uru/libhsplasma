@@ -20,7 +20,6 @@
 #include "PRP/KeyedObject/pyKey.h"
 
 PY_PLASMA_NEW(DynaTorpedoVSMgr, plDynaTorpedoVSMgr)
-PY_PLASMA_TYPE(DynaTorpedoVSMgr, plDynaTorpedoVSMgr, "plDynaTorpedoVSMgr wrapper")
 
 PY_PROPERTY(plKey, DynaTorpedoVSMgr, waveSet, getWaveSet, setWaveSet)
 
@@ -29,16 +28,13 @@ static PyGetSetDef pyDynaTorpedoVSMgr_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE_INIT(DynaTorpedoVSMgr)
-{
-    pyDynaTorpedoVSMgr_Type.tp_new = pyDynaTorpedoVSMgr_new;
-    pyDynaTorpedoVSMgr_Type.tp_getset = pyDynaTorpedoVSMgr_GetSet;
-    pyDynaTorpedoVSMgr_Type.tp_base = &pyDynaTorpedoMgr_Type;
-    if (PyType_CheckAndReady(&pyDynaTorpedoVSMgr_Type) < 0)
-        return nullptr;
+static PyType_Slot pyDynaTorpedoVSMgr_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plDynaTorpedoVSMgr wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyDynaTorpedoVSMgr_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyDynaTorpedoVSMgr_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-    Py_INCREF(&pyDynaTorpedoVSMgr_Type);
-    return (PyObject*)&pyDynaTorpedoVSMgr_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(DynaTorpedoVSMgr, "plDynaTorpedoVSMgr", DynaTorpedoMgr, "plDynaTorpedoMgr") { }
 
 PY_PLASMA_IFC_METHODS(DynaTorpedoVSMgr, plDynaTorpedoVSMgr)

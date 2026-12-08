@@ -78,20 +78,16 @@ static PyGetSetDef pyRandomSoundModGroup_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(RandomSoundModGroup, plRandomSoundModGroup, "plRandomSoundModGroup wrapper")
+static PyType_Slot pyRandomSoundModGroup_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plRandomSoundModGroup wrapper"),
+    PY_TYPE_SLOT(Py_tp_dealloc, pyRandomSoundModGroup_dealloc),
+    PY_TYPE_SLOT(Py_tp_getset, pyRandomSoundModGroup_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyRandomSoundModGroup_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyRandomSoundModGroup_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(RandomSoundModGroup)
-{
-    pyRandomSoundModGroup_Type.tp_dealloc = pyRandomSoundModGroup_dealloc;
-    pyRandomSoundModGroup_Type.tp_new = pyRandomSoundModGroup_new;
-    pyRandomSoundModGroup_Type.tp_methods = pyRandomSoundModGroup_Methods;
-    pyRandomSoundModGroup_Type.tp_getset = pyRandomSoundModGroup_GetSet;
-    if (PyType_CheckAndReady(&pyRandomSoundModGroup_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyRandomSoundModGroup_Type);
-    return (PyObject*)&pyRandomSoundModGroup_Type;
-}
+PY_PLASMA_TYPE_NO_BASE(RandomSoundModGroup, "plRandomSoundModGroup") { }
 
 PY_PLASMA_VALUE_IFC_METHODS(RandomSoundModGroup, plRandomSoundModGroup)
 
@@ -155,19 +151,17 @@ static PyGetSetDef pyRandomSoundMod_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(RandomSoundMod, plRandomSoundMod, "plRandomSoundMod wrapper")
+static PyType_Slot pyRandomSoundMod_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plRandomSoundMod wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyRandomSoundMod_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyRandomSoundMod_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyRandomSoundMod_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(RandomSoundMod)
-{
-    pyRandomSoundMod_Type.tp_new = pyRandomSoundMod_new;
-    pyRandomSoundMod_Type.tp_base = &pyRandomCommandMod_Type;
-    pyRandomSoundMod_Type.tp_methods = pyRandomSoundMod_Methods;
-    pyRandomSoundMod_Type.tp_getset = pyRandomSoundMod_GetSet;
-    if (PyType_CheckAndReady(&pyRandomSoundMod_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyRandomSoundMod_Type);
-    return (PyObject*)&pyRandomSoundMod_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    RandomSoundMod, "plRandomSoundMod",
+    RandomCommandMod, "plRandomCommandMod"
+) { }
 
 PY_PLASMA_IFC_METHODS(RandomSoundMod, plRandomSoundMod)

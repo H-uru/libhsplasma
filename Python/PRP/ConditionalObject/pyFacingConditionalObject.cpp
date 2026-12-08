@@ -30,19 +30,16 @@ static PyGetSetDef pyFacingConditionalObject_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(FacingConditionalObject, plFacingConditionalObject,
-               "plFacingConditionalObject wrapper")
+static PyType_Slot pyFacingConditionalObject_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plFacingConditionalObject wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyFacingConditionalObject_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyFacingConditionalObject_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(FacingConditionalObject)
-{
-    pyFacingConditionalObject_Type.tp_new = pyFacingConditionalObject_new;
-    pyFacingConditionalObject_Type.tp_getset = pyFacingConditionalObject_GetSet;
-    pyFacingConditionalObject_Type.tp_base = &pyConditionalObject_Type;
-    if (PyType_CheckAndReady(&pyFacingConditionalObject_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyFacingConditionalObject_Type);
-    return (PyObject*)&pyFacingConditionalObject_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    FacingConditionalObject, "plFacingConditionalObject",
+    ConditionalObject, "plConditionalObject"
+) { }
 
 PY_PLASMA_IFC_METHODS(FacingConditionalObject, plFacingConditionalObject)

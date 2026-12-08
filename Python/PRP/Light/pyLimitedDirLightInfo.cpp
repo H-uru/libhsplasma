@@ -32,19 +32,14 @@ static PyGetSetDef pyLimitedDirLightInfo_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(LimitedDirLightInfo, plLimitedDirLightInfo,
-               "plLimitedDirLightInfo wrapper")
+static PyType_Slot pyLimitedDirLightInfo_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plLimitedDirLightInfo wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyLimitedDirLightInfo_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyLimitedDirLightInfo_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(LimitedDirLightInfo)
-{
-    pyLimitedDirLightInfo_Type.tp_new = pyLimitedDirLightInfo_new;
-    pyLimitedDirLightInfo_Type.tp_getset = pyLimitedDirLightInfo_GetSet;
-    pyLimitedDirLightInfo_Type.tp_base = &pyDirectionalLightInfo_Type;
-    if (PyType_CheckAndReady(&pyLimitedDirLightInfo_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyLimitedDirLightInfo_Type);
-    return (PyObject*)&pyLimitedDirLightInfo_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(LimitedDirLightInfo, "plLimitedDirLightInfo",
+                         DirectionalLightInfo, "plDirectionalLightInfo") { }
 
 PY_PLASMA_IFC_METHODS(LimitedDirLightInfo, plLimitedDirLightInfo)

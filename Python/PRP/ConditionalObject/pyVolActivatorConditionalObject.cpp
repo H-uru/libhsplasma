@@ -21,18 +21,15 @@
 
 PY_PLASMA_NEW(VolActivatorConditionalObject, plVolActivatorConditionalObject)
 
-PY_PLASMA_TYPE(VolActivatorConditionalObject, plVolActivatorConditionalObject,
-               "plVolActivatorConditionalObject wrapper")
+static PyType_Slot pyVolActivatorConditionalObject_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plVolActivatorConditionalObject wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyVolActivatorConditionalObject_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(VolActivatorConditionalObject)
-{
-    pyVolActivatorConditionalObject_Type.tp_new = pyVolActivatorConditionalObject_new;
-    pyVolActivatorConditionalObject_Type.tp_base = &pyActivatorConditionalObject_Type;
-    if (PyType_CheckAndReady(&pyVolActivatorConditionalObject_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyVolActivatorConditionalObject_Type);
-    return (PyObject*)&pyVolActivatorConditionalObject_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    VolActivatorConditionalObject, "plVolActivatorConditionalObject",
+    ActivatorConditionalObject, "plActivatorConditionalObject"
+) { }
 
 PY_PLASMA_IFC_METHODS(VolActivatorConditionalObject, plVolActivatorConditionalObject)

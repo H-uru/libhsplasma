@@ -19,18 +19,15 @@
 
 PY_PLASMA_NEW(RidingAnimatedPhysicalDetector, plRidingAnimatedPhysicalDetector)
 
-PY_PLASMA_TYPE(RidingAnimatedPhysicalDetector, plRidingAnimatedPhysicalDetector,
-               "plRidingAnimatedPhysicalDetector wrapper")
+static PyType_Slot pyRidingAnimatedPhysicalDetector_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plRidingAnimatedPhysicalDetector wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyRidingAnimatedPhysicalDetector_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(RidingAnimatedPhysicalDetector)
-{
-    pyRidingAnimatedPhysicalDetector_Type.tp_new = pyRidingAnimatedPhysicalDetector_new;
-    pyRidingAnimatedPhysicalDetector_Type.tp_base = &pySimpleRegionSensor_Type;
-    if (PyType_CheckAndReady(&pyRidingAnimatedPhysicalDetector_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyRidingAnimatedPhysicalDetector_Type);
-    return (PyObject*)&pyRidingAnimatedPhysicalDetector_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    RidingAnimatedPhysicalDetector, "plRidingAnimatedPhysicalDetector",
+    SimpleRegionSensor, "plSimpleRegionSensor"
+) { }
 
 PY_PLASMA_IFC_METHODS(RidingAnimatedPhysicalDetector, plRidingAnimatedPhysicalDetector);

@@ -85,25 +85,21 @@ static PyGetSetDef pyAGAnim_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(AGAnim, plAGAnim, "plAGAnim wrapper")
+static PyType_Slot pyAGAnim_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plAGAnim wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyAGAnim_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyAGAnim_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyAGAnim_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(AGAnim)
+PY_PLASMA_TYPE_WITH_BASE(AGAnim, "plAGAnim", SynchedObject, "plSynchedObject")
 {
-    pyAGAnim_Type.tp_new = pyAGAnim_new;
-    pyAGAnim_Type.tp_methods = pyAGAnim_Methods;
-    pyAGAnim_Type.tp_getset = pyAGAnim_GetSet;
-    pyAGAnim_Type.tp_base = &pySynchedObject_Type;
-    if (PyType_CheckAndReady(&pyAGAnim_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(AGAnim, "kBodyUnknown", plAGAnim::kBodyUnknown);
     PY_TYPE_ADD_CONST(AGAnim, "kBodyUpper", plAGAnim::kBodyUpper);
     PY_TYPE_ADD_CONST(AGAnim, "kBodyFull", plAGAnim::kBodyFull);
     PY_TYPE_ADD_CONST(AGAnim, "kBodyLower", plAGAnim::kBodyLower);
     PY_TYPE_ADD_CONST(AGAnim, "kBodyMax", plAGAnim::kBodyMax);
-
-    Py_INCREF(&pyAGAnim_Type);
-    return (PyObject*)&pyAGAnim_Type;
 }
 
 PY_PLASMA_IFC_METHODS(AGAnim, plAGAnim)

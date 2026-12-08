@@ -55,26 +55,24 @@ static PyGetSetDef pyCompressedQuatKey64_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(CompressedQuatKey64, hsCompressedQuatKey64,
-               "hsCompressedQuatKey64 wrapper")
+static PyType_Slot pyCompressedQuatKey64_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "hsCompressedQuatKey64 wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyCompressedQuatKey64_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pyCompressedQuatKey64___init__),
+    PY_TYPE_SLOT(Py_tp_methods, pyCompressedQuatKey64_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyCompressedQuatKey64_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(CompressedQuatKey64)
+PY_PLASMA_TYPE_WITH_BASE(
+    CompressedQuatKey64, "hsCompressedQuatKey64",
+    KeyFrame, "hsKeyFrame"
+)
 {
-    pyCompressedQuatKey64_Type.tp_init = pyCompressedQuatKey64___init__;
-    pyCompressedQuatKey64_Type.tp_new = pyCompressedQuatKey64_new;
-    pyCompressedQuatKey64_Type.tp_methods = pyCompressedQuatKey64_Methods;
-    pyCompressedQuatKey64_Type.tp_getset = pyCompressedQuatKey64_GetSet;
-    pyCompressedQuatKey64_Type.tp_base = &pyKeyFrame_Type;
-    if (PyType_CheckAndReady(&pyCompressedQuatKey64_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(CompressedQuatKey64, "kCompQuatNukeX", hsCompressedQuatKey64::kCompQuatNukeX);
     PY_TYPE_ADD_CONST(CompressedQuatKey64, "kCompQuatNukeY", hsCompressedQuatKey64::kCompQuatNukeY);
     PY_TYPE_ADD_CONST(CompressedQuatKey64, "kCompQuatNukeZ", hsCompressedQuatKey64::kCompQuatNukeZ);
     PY_TYPE_ADD_CONST(CompressedQuatKey64, "kCompQuatNukeW", hsCompressedQuatKey64::kCompQuatNukeW);
-
-    Py_INCREF(&pyCompressedQuatKey64_Type);
-    return (PyObject*)&pyCompressedQuatKey64_Type;
 }
 
 PY_PLASMA_IFC_METHODS(CompressedQuatKey64, hsCompressedQuatKey64)

@@ -32,18 +32,13 @@ static PyGetSetDef pySpotLightInfo_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(SpotLightInfo, plSpotLightInfo, "plSpotLightInfo wrapper")
+static PyType_Slot pySpotLightInfo_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plSpotLightInfo wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pySpotLightInfo_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pySpotLightInfo_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(SpotLightInfo)
-{
-    pySpotLightInfo_Type.tp_new = pySpotLightInfo_new;
-    pySpotLightInfo_Type.tp_getset = pySpotLightInfo_GetSet;
-    pySpotLightInfo_Type.tp_base = &pyOmniLightInfo_Type;
-    if (PyType_CheckAndReady(&pySpotLightInfo_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pySpotLightInfo_Type);
-    return (PyObject*)&pySpotLightInfo_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(SpotLightInfo, "plSpotLightInfo", OmniLightInfo, "plOmniLightInfo") { }
 
 PY_PLASMA_IFC_METHODS(SpotLightInfo, plSpotLightInfo)

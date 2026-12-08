@@ -156,27 +156,21 @@ static PyGetSetDef pyStateDescriptor_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(StateDescriptor, plStateDescriptor, "plStateDescriptor wrapper")
-PY_PLASMA_TYPE_AS_MAPPING(StateDescriptor)
+static PyType_Slot pyStateDescriptor_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plStateDescriptor wrapper"),
+    PY_TYPE_SLOT(Py_tp_dealloc, pyStateDescriptor_dealloc),
+    PY_TYPE_SLOT(Py_tp_getset, pyStateDescriptor_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pyStateDescriptor___init__),
+    PY_TYPE_SLOT(Py_tp_methods, pyStateDescriptor_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyStateDescriptor_new),
+    PY_TYPE_SLOT(Py_tp_repr, pyStateDescriptor_repr),
+    PY_TYPE_SLOT(Py_tp_str, pyStateDescriptor_str),
+    PY_TYPE_SLOT(Py_mp_ass_subscript, pyStateDescriptor_mp_ass_subscript),
+    PY_TYPE_SLOT(Py_mp_length, pyStateDescriptor_length),
+    PY_TYPE_SLOT(Py_mp_subscript, pyStateDescriptor_mp_subscript),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(StateDescriptor)
-{
-    pyStateDescriptor_As_Mapping.mp_length = pyStateDescriptor_length;
-    pyStateDescriptor_As_Mapping.mp_subscript = pyStateDescriptor_mp_subscript;
-    pyStateDescriptor_As_Mapping.mp_ass_subscript = pyStateDescriptor_mp_ass_subscript;
-    pyStateDescriptor_Type.tp_dealloc = pyStateDescriptor_dealloc;
-    pyStateDescriptor_Type.tp_init = pyStateDescriptor___init__;
-    pyStateDescriptor_Type.tp_new = pyStateDescriptor_new;
-    pyStateDescriptor_Type.tp_repr = pyStateDescriptor_repr;
-    pyStateDescriptor_Type.tp_as_mapping = &pyStateDescriptor_As_Mapping;
-    pyStateDescriptor_Type.tp_str = pyStateDescriptor_str;
-    pyStateDescriptor_Type.tp_methods = pyStateDescriptor_Methods;
-    pyStateDescriptor_Type.tp_getset = pyStateDescriptor_GetSet;
-    if (PyType_CheckAndReady(&pyStateDescriptor_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyStateDescriptor_Type);
-    return (PyObject*)& pyStateDescriptor_Type;
-}
+PY_PLASMA_TYPE_NO_BASE(StateDescriptor, "plStateDescriptor") { }
 
 PY_PLASMA_IFC_METHODS(StateDescriptor, plStateDescriptor)

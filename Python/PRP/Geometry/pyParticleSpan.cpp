@@ -20,17 +20,12 @@
 
 PY_PLASMA_NEW(ParticleSpan, plParticleSpan)
 
-PY_PLASMA_TYPE(ParticleSpan, plParticleSpan, "plParticleSpan wrapper")
+static PyType_Slot pyParticleSpan_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plParticleSpan wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyParticleSpan_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ParticleSpan)
-{
-    pyParticleSpan_Type.tp_new = pyParticleSpan_new;
-    pyParticleSpan_Type.tp_base = &pyIcicle_Type;
-    if (PyType_CheckAndReady(&pyParticleSpan_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyParticleSpan_Type);
-    return (PyObject*)&pyParticleSpan_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(ParticleSpan, "plParticleSpan", Icicle, "plIcicle") { }
 
 PY_PLASMA_IFC_METHODS(ParticleSpan, plParticleSpan)

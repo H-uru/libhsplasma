@@ -21,18 +21,15 @@
 
 PY_PLASMA_NEW(LocalPlayerInBoxConditionalObject, plLocalPlayerInBoxConditionalObject)
 
-PY_PLASMA_TYPE(LocalPlayerInBoxConditionalObject, plLocalPlayerInBoxConditionalObject,
-               "plLocalPlayerInBoxConditionalObject wrapper")
+static PyType_Slot pyLocalPlayerInBoxConditionalObject_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plLocalPlayerInBoxConditionalObject wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyLocalPlayerInBoxConditionalObject_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(LocalPlayerInBoxConditionalObject)
-{
-    pyLocalPlayerInBoxConditionalObject_Type.tp_new = pyLocalPlayerInBoxConditionalObject_new;
-    pyLocalPlayerInBoxConditionalObject_Type.tp_base = &pyConditionalObject_Type;
-    if (PyType_CheckAndReady(&pyLocalPlayerInBoxConditionalObject_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyLocalPlayerInBoxConditionalObject_Type);
-    return (PyObject*)&pyLocalPlayerInBoxConditionalObject_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    LocalPlayerInBoxConditionalObject, "plLocalPlayerInBoxConditionalObject",
+    ConditionalObject, "plConditionalObject"
+) { }
 
 PY_PLASMA_IFC_METHODS(LocalPlayerInBoxConditionalObject, plLocalPlayerInBoxConditionalObject)

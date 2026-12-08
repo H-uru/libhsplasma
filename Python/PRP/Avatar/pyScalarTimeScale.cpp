@@ -21,17 +21,15 @@
 
 PY_PLASMA_NEW(ScalarTimeScale, plScalarTimeScale)
 
-PY_PLASMA_TYPE(ScalarTimeScale, plScalarTimeScale, "plScalarTimeScale wrapper")
+static PyType_Slot pyScalarTimeScale_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plScalarTimeScale wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyScalarTimeScale_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ScalarTimeScale)
-{
-    pyScalarTimeScale_Type.tp_new = pyScalarTimeScale_new;
-    pyScalarTimeScale_Type.tp_base = &pyScalarChannel_Type;
-    if (PyType_CheckAndReady(&pyScalarTimeScale_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyScalarTimeScale_Type);
-    return (PyObject*)&pyScalarTimeScale_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    ScalarTimeScale, "plScalarTimeScale",
+    ScalarChannel, "plScalarChannel"
+) { }
 
 PY_PLASMA_IFC_METHODS(ScalarTimeScale, plScalarTimeScale)

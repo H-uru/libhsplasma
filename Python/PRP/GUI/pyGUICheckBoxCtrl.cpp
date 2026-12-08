@@ -76,25 +76,22 @@ static PyGetSetDef pyGUICheckBoxCtrl_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(GUICheckBoxCtrl, pfGUICheckBoxCtrl, "pfGUICheckBoxCtrl wrapper")
+static PyType_Slot pyGUICheckBoxCtrl_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "pfGUICheckBoxCtrl wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyGUICheckBoxCtrl_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyGUICheckBoxCtrl_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyGUICheckBoxCtrl_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(GUICheckBoxCtrl)
-{
-    pyGUICheckBoxCtrl_Type.tp_new = pyGUICheckBoxCtrl_new;
-    pyGUICheckBoxCtrl_Type.tp_methods = pyGUICheckBoxCtrl_Methods;
-    pyGUICheckBoxCtrl_Type.tp_getset = pyGUICheckBoxCtrl_GetSet;
-    pyGUICheckBoxCtrl_Type.tp_base = &pyGUIControlMod_Type;
-    if (PyType_CheckAndReady(&pyGUICheckBoxCtrl_Type) < 0)
-        return nullptr;
-
-    /* Konstants */
+PY_PLASMA_TYPE_WITH_BASE(
+    GUICheckBoxCtrl, "pfGUICheckBoxCtrl",
+    GUIControlMod, "pfGUIControlMod"
+) {
     PY_TYPE_ADD_CONST(GUICheckBoxCtrl, "kMouseDown", pfGUICheckBoxCtrl::kMouseDown);
     PY_TYPE_ADD_CONST(GUICheckBoxCtrl, "kMouseUp", pfGUICheckBoxCtrl::kMouseUp);
     PY_TYPE_ADD_CONST(GUICheckBoxCtrl, "kMouseOver", pfGUICheckBoxCtrl::kMouseOver);
     PY_TYPE_ADD_CONST(GUICheckBoxCtrl, "kMouseOff", pfGUICheckBoxCtrl::kMouseOff);
-
-    Py_INCREF(&pyGUICheckBoxCtrl_Type);
-    return (PyObject*)&pyGUICheckBoxCtrl_Type;
 }
 
 PY_PLASMA_IFC_METHODS(GUICheckBoxCtrl, pfGUICheckBoxCtrl)

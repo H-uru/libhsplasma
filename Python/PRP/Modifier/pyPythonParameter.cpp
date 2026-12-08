@@ -170,18 +170,18 @@ static PyGetSetDef pyPythonParameter_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(PythonParameter, plPythonParameter, "plPythonParameter wrapper")
+static PyType_Slot pyPythonParameter_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plPythonParameter wrapper"),
+    PY_TYPE_SLOT(Py_tp_dealloc, pyPythonParameter_dealloc),
+    PY_TYPE_SLOT(Py_tp_getset, pyPythonParameter_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pyPythonParameter___init__),
+    PY_TYPE_SLOT(Py_tp_methods, pyPythonParameter_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyPythonParameter_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(PythonParameter)
+PY_PLASMA_TYPE_NO_BASE(PythonParameter, "plPythonParameter")
 {
-    pyPythonParameter_Type.tp_dealloc = pyPythonParameter_dealloc;
-    pyPythonParameter_Type.tp_init = pyPythonParameter___init__;
-    pyPythonParameter_Type.tp_new = pyPythonParameter_new;
-    pyPythonParameter_Type.tp_methods = pyPythonParameter_Methods;
-    pyPythonParameter_Type.tp_getset = pyPythonParameter_GetSet;
-    if (PyType_CheckAndReady(&pyPythonParameter_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(PythonParameter, "kInt", plPythonParameter::kInt);
     PY_TYPE_ADD_CONST(PythonParameter, "kFloat", plPythonParameter::kFloat);
     PY_TYPE_ADD_CONST(PythonParameter, "kBoolean", plPythonParameter::kBoolean);
@@ -209,9 +209,6 @@ PY_PLASMA_TYPE_INIT(PythonParameter)
     PY_TYPE_ADD_CONST(PythonParameter, "kBlowerComponent", plPythonParameter::kBlowerComponent);
     PY_TYPE_ADD_CONST(PythonParameter, "kLayer", plPythonParameter::kLayer);
     PY_TYPE_ADD_CONST(PythonParameter, "kNone", plPythonParameter::kNone);
-
-    Py_INCREF(&pyPythonParameter_Type);
-    return (PyObject*)&pyPythonParameter_Type;
 }
 
 PY_PLASMA_VALUE_IFC_METHODS(PythonParameter, plPythonParameter)

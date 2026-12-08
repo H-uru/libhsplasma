@@ -66,19 +66,17 @@ static PyGetSetDef pySingleModifier_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(SingleModifier, plSingleModifier, "plSingleModifier wrapper")
+static PyType_Slot pySingleModifier_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plSingleModifier wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pySingleModifier_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pySingleModifier_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pySingleModifier_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(SingleModifier)
-{
-    pySingleModifier_Type.tp_new = pySingleModifier_new;
-    pySingleModifier_Type.tp_methods = pySingleModifier_Methods;
-    pySingleModifier_Type.tp_getset = pySingleModifier_GetSet;
-    pySingleModifier_Type.tp_base = &pyModifier_Type;
-    if (PyType_CheckAndReady(&pySingleModifier_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pySingleModifier_Type);
-    return (PyObject*)&pySingleModifier_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    SingleModifier, "plSingleModifier",
+    Modifier, "plModifier"
+) { }
 
 PY_PLASMA_IFC_METHODS(SingleModifier, plSingleModifier)

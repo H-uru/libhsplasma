@@ -21,20 +21,16 @@
 PY_PLASMA_NEW(VolumeSensorConditionalObjectNoArbitration,
               plVolumeSensorConditionalObjectNoArbitration)
 
-PY_PLASMA_TYPE(VolumeSensorConditionalObjectNoArbitration,
-               plVolumeSensorConditionalObjectNoArbitration,
-               "plVolumeSensorConditionalObjectNoArbitration wrapper")
+static PyType_Slot pyVolumeSensorConditionalObjectNoArbitration_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plVolumeSensorConditionalObjectNoArbitration wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyVolumeSensorConditionalObjectNoArbitration_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(VolumeSensorConditionalObjectNoArbitration)
-{
-    pyVolumeSensorConditionalObjectNoArbitration_Type.tp_new = pyVolumeSensorConditionalObjectNoArbitration_new;
-    pyVolumeSensorConditionalObjectNoArbitration_Type.tp_base = &pyVolumeSensorConditionalObject_Type;
-    if (PyType_CheckAndReady(&pyVolumeSensorConditionalObjectNoArbitration_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyVolumeSensorConditionalObjectNoArbitration_Type);
-    return (PyObject*)&pyVolumeSensorConditionalObjectNoArbitration_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    VolumeSensorConditionalObjectNoArbitration, "plVolumeSensorConditionalObjectNoArbitration",
+    VolumeSensorConditionalObject, "plVolumeSensorConditionalObject"
+) { }
 
 PY_PLASMA_IFC_METHODS(VolumeSensorConditionalObjectNoArbitration,
                       plVolumeSensorConditionalObjectNoArbitration)

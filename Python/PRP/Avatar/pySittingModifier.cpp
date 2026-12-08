@@ -71,26 +71,25 @@ static PyGetSetDef pySittingModifier_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(SittingModifier, plSittingModifier, "plSittingModifier wrapper")
+static PyType_Slot pySittingModifier_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plSittingModifier wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pySittingModifier_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pySittingModifier_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pySittingModifier_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(SittingModifier)
+PY_PLASMA_TYPE_WITH_BASE(
+    SittingModifier, "plSittingModifier",
+    SingleModifier, "plSingleModifier"
+)
 {
-    pySittingModifier_Type.tp_new = pySittingModifier_new;
-    pySittingModifier_Type.tp_methods = pySittingModifier_Methods;
-    pySittingModifier_Type.tp_getset = pySittingModifier_GetSet;
-    pySittingModifier_Type.tp_base = &pySingleModifier_Type;
-    if (PyType_CheckAndReady(&pySittingModifier_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(SittingModifier, "kApproachFront", plSittingModifier::kApproachFront);
     PY_TYPE_ADD_CONST(SittingModifier, "kApproachLeft", plSittingModifier::kApproachLeft);
     PY_TYPE_ADD_CONST(SittingModifier, "kApproachRight", plSittingModifier::kApproachRight);
     PY_TYPE_ADD_CONST(SittingModifier, "kApproachRear", plSittingModifier::kApproachRear);
     PY_TYPE_ADD_CONST(SittingModifier, "kApproachMask", plSittingModifier::kApproachMask);
     PY_TYPE_ADD_CONST(SittingModifier, "kDisableForward", plSittingModifier::kDisableForward);
-
-    Py_INCREF(&pySittingModifier_Type);
-    return (PyObject*)&pySittingModifier_Type;
 }
 
 PY_PLASMA_IFC_METHODS(SittingModifier, plSittingModifier)

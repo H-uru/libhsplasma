@@ -32,17 +32,15 @@ static PyGetSetDef pyGUISkin_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(GUISkin, pfGUISkin, "pfGUISkin wrapper")
+static PyType_Slot pyGUISkin_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "pfGUISkin wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyGUISkin_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyGUISkin_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(GUISkin)
+PY_PLASMA_TYPE_WITH_BASE(GUISkin, "pfGUISkin", KeyedObject, "hsKeyedObject")
 {
-    pyGUISkin_Type.tp_new = pyGUISkin_new;
-    pyGUISkin_Type.tp_getset = pyGUISkin_GetSet;
-    pyGUISkin_Type.tp_base = &pyKeyedObject_Type;
-    if (PyType_CheckAndReady(&pyGUISkin_Type) < 0)
-        return nullptr;
-
-    /* Konstants */
     PY_TYPE_ADD_CONST(GUISkin, "kUpLeftCorner", pfGUISkin::kUpLeftCorner);
     PY_TYPE_ADD_CONST(GUISkin, "kTopSpan", pfGUISkin::kTopSpan);
     PY_TYPE_ADD_CONST(GUISkin, "kUpRightCorner", pfGUISkin::kUpRightCorner);
@@ -57,9 +55,6 @@ PY_PLASMA_TYPE_INIT(GUISkin)
     PY_TYPE_ADD_CONST(GUISkin, "kSelectedSubMenuArrow", pfGUISkin::kSelectedSubMenuArrow);
     PY_TYPE_ADD_CONST(GUISkin, "kTreeButtonClosed", pfGUISkin::kTreeButtonClosed);
     PY_TYPE_ADD_CONST(GUISkin, "kTreeButtonOpen", pfGUISkin::kTreeButtonOpen);
-
-    Py_INCREF(&pyGUISkin_Type);
-    return (PyObject*)&pyGUISkin_Type;
 }
 
 PY_PLASMA_IFC_METHODS(GUISkin, pfGUISkin)

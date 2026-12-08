@@ -29,39 +29,33 @@ static PyGetSetDef pyParticleCollisionEffect_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(ParticleCollisionEffect, plParticleCollisionEffect,
-               "plParticleCollisionEffect wrapper")
+static PyType_Slot pyParticleCollisionEffect_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plParticleCollisionEffect wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyParticleCollisionEffect_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyParticleCollisionEffect_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ParticleCollisionEffect)
-{
-    pyParticleCollisionEffect_Type.tp_new = pyParticleCollisionEffect_new;
-    pyParticleCollisionEffect_Type.tp_getset = pyParticleCollisionEffect_GetSet;
-    pyParticleCollisionEffect_Type.tp_base = &pyParticleEffect_Type;
-    if (PyType_CheckAndReady(&pyParticleCollisionEffect_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyParticleCollisionEffect_Type);
-    return (PyObject*)&pyParticleCollisionEffect_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    ParticleCollisionEffect, "plParticleCollisionEffect",
+    ParticleEffect, "plParticleEffect"
+) { }
 
 PY_PLASMA_IFC_METHODS(ParticleCollisionEffect, plParticleCollisionEffect)
 
 
 /* pyParticleCollisionEffectBeat */
 PY_PLASMA_NEW(ParticleCollisionEffectBeat, plParticleCollisionEffectBeat)
-PY_PLASMA_TYPE(ParticleCollisionEffectBeat, plParticleCollisionEffectBeat,
-               "plParticleCollisionEffectBeat wrapper")
+static PyType_Slot pyParticleCollisionEffectBeat_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plParticleCollisionEffectBeat wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyParticleCollisionEffectBeat_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ParticleCollisionEffectBeat)
-{
-    pyParticleCollisionEffectBeat_Type.tp_new = pyParticleCollisionEffectBeat_new;
-    pyParticleCollisionEffectBeat_Type.tp_base = &pyParticleCollisionEffect_Type;
-    if (PyType_CheckAndReady(&pyParticleCollisionEffectBeat_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyParticleCollisionEffectBeat_Type);
-    return (PyObject*)&pyParticleCollisionEffectBeat_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    ParticleCollisionEffectBeat, "plParticleCollisionEffectBeat",
+    ParticleCollisionEffect, "plParticleCollisionEffect"
+) { }
 
 PY_PLASMA_IFC_METHODS(ParticleCollisionEffectBeat, plParticleCollisionEffectBeat)
 
@@ -78,38 +72,32 @@ static PyGetSetDef pyParticleCollisionEffectBounce_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(ParticleCollisionEffectBounce, plParticleCollisionEffectBounce,
-               "plParticleCollisionEffectBounce wrapper")
+static PyType_Slot pyParticleCollisionEffectBounce_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plParticleCollisionEffectBounce wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyParticleCollisionEffectBounce_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyParticleCollisionEffectBounce_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ParticleCollisionEffectBounce)
-{
-    pyParticleCollisionEffectBounce_Type.tp_new = pyParticleCollisionEffectBounce_new;
-    pyParticleCollisionEffectBounce_Type.tp_getset = pyParticleCollisionEffectBounce_GetSet;
-    pyParticleCollisionEffectBounce_Type.tp_base = &pyParticleCollisionEffect_Type;
-    if (PyType_CheckAndReady(&pyParticleCollisionEffectBounce_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyParticleCollisionEffectBounce_Type);
-    return (PyObject*)&pyParticleCollisionEffectBounce_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    ParticleCollisionEffectBounce, "plParticleCollisionEffectBounce",
+    ParticleCollisionEffect, "plParticleCollisionEffect"
+) { }
 
 PY_PLASMA_IFC_METHODS(ParticleCollisionEffectBounce, plParticleCollisionEffectBounce)
 
 
 /* pyParticleCollisionEffectDie */
 PY_PLASMA_NEW(ParticleCollisionEffectDie, plParticleCollisionEffectDie)
-PY_PLASMA_TYPE(ParticleCollisionEffectDie, plParticleCollisionEffectDie,
-               "plParticleCollisionEffectDie wrapper")
+static PyType_Slot pyParticleCollisionEffectDie_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plParticleCollisionEffectDie wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyParticleCollisionEffectDie_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ParticleCollisionEffectDie)
-{
-    pyParticleCollisionEffectDie_Type.tp_new = pyParticleCollisionEffectDie_new;
-    pyParticleCollisionEffectDie_Type.tp_base = &pyParticleCollisionEffect_Type;
-    if (PyType_CheckAndReady(&pyParticleCollisionEffectDie_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyParticleCollisionEffectDie_Type);
-    return (PyObject*)&pyParticleCollisionEffectDie_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    ParticleCollisionEffectDie, "plParticleCollisionEffectDie",
+    ParticleCollisionEffect, "plParticleCollisionEffect"
+) { }
 
 PY_PLASMA_IFC_METHODS(ParticleCollisionEffectDie, plParticleCollisionEffectDie)

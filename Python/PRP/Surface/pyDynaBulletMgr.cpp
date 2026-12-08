@@ -19,17 +19,12 @@
 #include <PRP/Surface/plDynaDecalMgr.h>
 
 PY_PLASMA_NEW(DynaBulletMgr, plDynaBulletMgr)
-PY_PLASMA_TYPE(DynaBulletMgr, plDynaBulletMgr, "plDynaBulletMgr wrapper")
+static PyType_Slot pyDynaBulletMgr_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plDynaBulletMgr wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyDynaBulletMgr_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(DynaBulletMgr)
-{
-    pyDynaBulletMgr_Type.tp_new = pyDynaBulletMgr_new;
-    pyDynaBulletMgr_Type.tp_base = &pyDynaDecalMgr_Type;
-    if (PyType_CheckAndReady(&pyDynaBulletMgr_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyDynaBulletMgr_Type);
-    return (PyObject*)&pyDynaBulletMgr_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(DynaBulletMgr, "plDynaBulletMgr", DynaDecalMgr, "plDynaDecalMgr") { }
 
 PY_PLASMA_IFC_METHODS(DynaBulletMgr, plDynaBulletMgr)

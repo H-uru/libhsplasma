@@ -74,19 +74,14 @@ static PyGetSetDef pyWinAudible_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(WinAudible, plWinAudible, "plWinAudible wrapper")
+static PyType_Slot pyWinAudible_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plWinAudible wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyWinAudible_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyWinAudible_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyWinAudible_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(WinAudible)
-{
-    pyWinAudible_Type.tp_new = pyWinAudible_new;
-    pyWinAudible_Type.tp_methods = pyWinAudible_Methods;
-    pyWinAudible_Type.tp_getset = pyWinAudible_GetSet;
-    pyWinAudible_Type.tp_base = &pyAudible_Type;
-    if (PyType_CheckAndReady(&pyWinAudible_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyWinAudible_Type);
-    return (PyObject*)&pyWinAudible_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(WinAudible, "plWinAudible", Audible, "plAudible") { }
 
 PY_PLASMA_IFC_METHODS(WinAudible, plWinAudible)

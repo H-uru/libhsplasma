@@ -71,17 +71,15 @@ static PyGetSetDef pyAnimPath_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(AnimPath, plAnimPath, "plAnimPath wrapper")
+static PyType_Slot pyAnimPath_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plAnimPath wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyAnimPath_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyAnimPath_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(AnimPath)
+PY_PLASMA_TYPE_WITH_BASE(AnimPath, "plAnimPath", Creatable, "plCreatable")
 {
-    pyAnimPath_Type.tp_new = pyAnimPath_new;
-    pyAnimPath_Type.tp_getset = pyAnimPath_GetSet;
-    pyAnimPath_Type.tp_base = &pyCreatable_Type;
-    if (PyType_CheckAndReady(&pyAnimPath_Type) < 0)
-        return nullptr;
-
-    /* Konstants */
     PY_TYPE_ADD_CONST(AnimPath, "kNone", plAnimPath::kNone);
     PY_TYPE_ADD_CONST(AnimPath, "kFavorFwdSearch", plAnimPath::kFavorFwdSearch);
     PY_TYPE_ADD_CONST(AnimPath, "kFavorBwdSearch", plAnimPath::kFavorBwdSearch);
@@ -89,9 +87,6 @@ PY_PLASMA_TYPE_INIT(AnimPath)
     PY_TYPE_ADD_CONST(AnimPath, "kFarthest", plAnimPath::kFarthest);
     PY_TYPE_ADD_CONST(AnimPath, "kWrap", plAnimPath::kWrap);
     PY_TYPE_ADD_CONST(AnimPath, "kIncrement", plAnimPath::kIncrement);
-
-    Py_INCREF(&pyAnimPath_Type);
-    return (PyObject*)&pyAnimPath_Type;
 }
 
 PY_PLASMA_IFC_METHODS(AnimPath, plAnimPath)

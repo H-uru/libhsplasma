@@ -21,17 +21,15 @@
 
 PY_PLASMA_NEW(ScalarSDLChannel, plScalarSDLChannel)
 
-PY_PLASMA_TYPE(ScalarSDLChannel, plScalarSDLChannel, "plScalarSDLChannel wrapper")
+static PyType_Slot pyScalarSDLChannel_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plScalarSDLChannel wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyScalarSDLChannel_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ScalarSDLChannel)
-{
-    pyScalarSDLChannel_Type.tp_new = pyScalarSDLChannel_new;
-    pyScalarSDLChannel_Type.tp_base = &pyScalarChannel_Type;
-    if (PyType_CheckAndReady(&pyScalarSDLChannel_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyScalarSDLChannel_Type);
-    return (PyObject*)&pyScalarSDLChannel_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    ScalarSDLChannel, "plScalarSDLChannel",
+    ScalarChannel, "plScalarChannel"
+) { }
 
 PY_PLASMA_IFC_METHODS(ScalarSDLChannel, plScalarSDLChannel)

@@ -29,18 +29,16 @@ static PyGetSetDef pyConvexVolume_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(ConvexVolume, plConvexVolume, "plConvexVolume wrapper")
+static PyType_Slot pyConvexVolume_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plConvexVolume wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyConvexVolume_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyConvexVolume_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ConvexVolume)
-{
-    pyConvexVolume_Type.tp_new = pyConvexVolume_new;
-    pyConvexVolume_Type.tp_getset = pyConvexVolume_GetSet;
-    pyConvexVolume_Type.tp_base = &pyCreatable_Type;
-    if (PyType_CheckAndReady(&pyConvexVolume_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyConvexVolume_Type);
-    return (PyObject*)&pyConvexVolume_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    ConvexVolume, "plConvexVolume",
+    Creatable, "plCreatable"
+) { }
 
 PY_PLASMA_IFC_METHODS(ConvexVolume, plConvexVolume)

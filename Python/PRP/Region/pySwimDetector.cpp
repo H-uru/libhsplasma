@@ -19,17 +19,15 @@
 
 PY_PLASMA_NEW(SwimDetector, plSwimDetector)
 
-PY_PLASMA_TYPE(SwimDetector, plSwimDetector, "plSwimDetector wrapper")
+static PyType_Slot pySwimDetector_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plSwimDetector wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pySwimDetector_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(SwimDetector)
-{
-    pySwimDetector_Type.tp_new = pySwimDetector_new;
-    pySwimDetector_Type.tp_base = &pySimpleRegionSensor_Type;
-    if (PyType_CheckAndReady(&pySwimDetector_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pySwimDetector_Type);
-    return (PyObject*)&pySwimDetector_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    SwimDetector, "plSwimDetector",
+    SimpleRegionSensor, "plSimpleRegionSensor"
+) { }
 
 PY_PLASMA_IFC_METHODS(SwimDetector, plSwimDetector);

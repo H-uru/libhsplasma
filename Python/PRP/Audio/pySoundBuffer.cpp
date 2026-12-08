@@ -65,24 +65,23 @@ static PyGetSetDef pySoundBuffer_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(SoundBuffer, plSoundBuffer, "plSoundBuffer wrapper")
+static PyType_Slot pySoundBuffer_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plSoundBuffer wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pySoundBuffer_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pySoundBuffer_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(SoundBuffer)
+PY_PLASMA_TYPE_WITH_BASE(
+    SoundBuffer, "plSoundBuffer",
+    KeyedObject, "hsKeyedObject"
+)
 {
-    pySoundBuffer_Type.tp_new = pySoundBuffer_new;
-    pySoundBuffer_Type.tp_getset = pySoundBuffer_GetSet;
-    pySoundBuffer_Type.tp_base = &pyKeyedObject_Type;
-    if (PyType_CheckAndReady(&pySoundBuffer_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(SoundBuffer, "kIsExternal", plSoundBuffer::kIsExternal);
     PY_TYPE_ADD_CONST(SoundBuffer, "kAlwaysExternal", plSoundBuffer::kAlwaysExternal);
     PY_TYPE_ADD_CONST(SoundBuffer, "kOnlyLeftChannel", plSoundBuffer::kOnlyLeftChannel);
     PY_TYPE_ADD_CONST(SoundBuffer, "kOnlyRightChannel", plSoundBuffer::kOnlyRightChannel);
     PY_TYPE_ADD_CONST(SoundBuffer, "kStreamCompressed", plSoundBuffer::kStreamCompressed);
-
-    Py_INCREF(&pySoundBuffer_Type);
-    return (PyObject*)&pySoundBuffer_Type;
 }
 
 PY_PLASMA_IFC_METHODS(SoundBuffer, plSoundBuffer)

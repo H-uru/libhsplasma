@@ -21,17 +21,15 @@
 
 PY_PLASMA_NEW(MatrixTimeScale, plMatrixTimeScale)
 
-PY_PLASMA_TYPE(MatrixTimeScale, plMatrixTimeScale, "plMatrixTimeScale wrapper")
+static PyType_Slot pyMatrixTimeScale_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plMatrixTimeScale wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyMatrixTimeScale_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(MatrixTimeScale)
-{
-    pyMatrixTimeScale_Type.tp_new = pyMatrixTimeScale_new;
-    pyMatrixTimeScale_Type.tp_base = &pyMatrixChannel_Type;
-    if (PyType_CheckAndReady(&pyMatrixTimeScale_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyMatrixTimeScale_Type);
-    return (PyObject*)&pyMatrixTimeScale_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    MatrixTimeScale, "plMatrixTimeScale",
+    MatrixChannel, "plMatrixChannel"
+) { }
 
 PY_PLASMA_IFC_METHODS(MatrixTimeScale, plMatrixTimeScale)

@@ -162,22 +162,18 @@ static PyGetSetDef pyWaveSet7_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(WaveSet7, plWaveSet7, "plWaveSet7 wrapper")
+static PyType_Slot pyWaveSet7_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plWaveSet7 wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyWaveSet7_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyWaveSet7_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyWaveSet7_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(WaveSet7)
+PY_PLASMA_TYPE_WITH_BASE(WaveSet7, "plWaveSet7", WaveSetBase, "plWaveSetBase")
 {
-    pyWaveSet7_Type.tp_new = pyWaveSet7_new;
-    pyWaveSet7_Type.tp_methods = pyWaveSet7_Methods;
-    pyWaveSet7_Type.tp_getset = pyWaveSet7_GetSet;
-    pyWaveSet7_Type.tp_base = &pyWaveSetBase_Type;
-    if (PyType_CheckAndReady(&pyWaveSet7_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(WaveSet7, "kHasRefObject", plWaveSet7::kHasRefObject);
     PY_TYPE_ADD_CONST(WaveSet7, "kHasBuoys", plWaveSet7::kHasBuoys);
-
-    Py_INCREF(&pyWaveSet7_Type);
-    return (PyObject*)&pyWaveSet7_Type;
 }
 
 PY_PLASMA_IFC_METHODS(WaveSet7, plWaveSet7)

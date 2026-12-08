@@ -21,17 +21,15 @@
 
 PY_PLASMA_NEW(PointTimeScale, plPointTimeScale)
 
-PY_PLASMA_TYPE(PointTimeScale, plPointTimeScale, "plPointTimeScale wrapper")
+static PyType_Slot pyPointTimeScale_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plPointTimeScale wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyPointTimeScale_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(PointTimeScale)
-{
-    pyPointTimeScale_Type.tp_new = pyPointTimeScale_new;
-    pyPointTimeScale_Type.tp_base = &pyPointChannel_Type;
-    if (PyType_CheckAndReady(&pyPointTimeScale_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyPointTimeScale_Type);
-    return (PyObject*)&pyPointTimeScale_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    PointTimeScale, "plPointTimeScale",
+    PointChannel, "plPointChannel"
+) { }
 
 PY_PLASMA_IFC_METHODS(PointTimeScale, plPointTimeScale)

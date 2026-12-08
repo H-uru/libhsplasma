@@ -19,7 +19,7 @@
 
 #include "PyPlasma.h"
 
-extern PyTypeObject pyRenderLevel_Type;
+extern PyTypeObject* pyRenderLevel_Type;
 PyObject* Init_pyRenderLevel_Type();
 
 #endif

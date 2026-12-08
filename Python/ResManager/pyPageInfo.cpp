@@ -118,18 +118,18 @@ static PyGetSetDef pyPageInfo_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(PageInfo, plPageInfo, "plPageInfo wrapper")
+static PyType_Slot pyPageInfo_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plPageInfo wrapper"),
+    PY_TYPE_SLOT(Py_tp_dealloc, pyPageInfo_dealloc),
+    PY_TYPE_SLOT(Py_tp_getset, pyPageInfo_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pyPageInfo___init__),
+    PY_TYPE_SLOT(Py_tp_methods, pyPageInfo_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyPageInfo_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(PageInfo)
+PY_PLASMA_TYPE_NO_BASE(PageInfo, "plPageInfo")
 {
-    pyPageInfo_Type.tp_dealloc = pyPageInfo_dealloc;
-    pyPageInfo_Type.tp_init = pyPageInfo___init__;
-    pyPageInfo_Type.tp_new = pyPageInfo_new;
-    pyPageInfo_Type.tp_methods = pyPageInfo_Methods;
-    pyPageInfo_Type.tp_getset = pyPageInfo_GetSet;
-    if (PyType_CheckAndReady(&pyPageInfo_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(PageInfo, "kPartialPatchFile", plPageInfo::kPartialPatchFile);
     PY_TYPE_ADD_CONST(PageInfo, "kOldDataChecksum", plPageInfo::kOldDataChecksum);
     PY_TYPE_ADD_CONST(PageInfo, "kOldIdxChecksum", plPageInfo::kOldIdxChecksum);
@@ -137,9 +137,6 @@ PY_PLASMA_TYPE_INIT(PageInfo)
     PY_TYPE_ADD_CONST(PageInfo, "kPatchHeaderOnly", plPageInfo::kPatchHeaderOnly);
     PY_TYPE_ADD_CONST(PageInfo, "kChecksumMask", plPageInfo::kChecksumMask);
     PY_TYPE_ADD_CONST(PageInfo, "kPatchFlags", plPageInfo::kPatchFlags);
-
-    Py_INCREF(&pyPageInfo_Type);
-    return (PyObject*)&pyPageInfo_Type;
 }
 
 PY_PLASMA_IFC_METHODS(PageInfo, plPageInfo)

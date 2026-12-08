@@ -149,24 +149,23 @@ static PyMethodDef pyEncryptedStream_Methods[] = {
     PY_METHOD_TERMINATOR
 };
 
-PY_PLASMA_TYPE(EncryptedStream, plEncryptedStream, "plEncryptedStream wrapper")
+static PyType_Slot pyEncryptedStream_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plEncryptedStream wrapper"),
+    PY_TYPE_SLOT(Py_tp_methods, pyEncryptedStream_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyEncryptedStream_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(EncryptedStream)
+PY_PLASMA_TYPE_WITH_BASE(
+    EncryptedStream, "plEncryptedStream",
+    FileStream, "hsFileStream"
+)
 {
-    pyEncryptedStream_Type.tp_new = pyEncryptedStream_new;
-    pyEncryptedStream_Type.tp_methods = pyEncryptedStream_Methods;
-    pyEncryptedStream_Type.tp_base = &pyFileStream_Type;
-    if (PyType_CheckAndReady(&pyEncryptedStream_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(EncryptedStream, "kEncNone", plEncryptedStream::kEncNone);
     PY_TYPE_ADD_CONST(EncryptedStream, "kEncXtea", plEncryptedStream::kEncXtea);
     PY_TYPE_ADD_CONST(EncryptedStream, "kEncAES", plEncryptedStream::kEncAES);
     PY_TYPE_ADD_CONST(EncryptedStream, "kEncDroid", plEncryptedStream::kEncDroid);
     PY_TYPE_ADD_CONST(EncryptedStream, "kEncAuto", plEncryptedStream::kEncAuto);
-
-    Py_INCREF(&pyEncryptedStream_Type);
-    return (PyObject*)&pyEncryptedStream_Type;
 }
 
 PY_PLASMA_IFC_METHODS(EncryptedStream, plEncryptedStream)

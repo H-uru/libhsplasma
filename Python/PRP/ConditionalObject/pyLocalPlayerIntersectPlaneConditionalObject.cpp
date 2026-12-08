@@ -22,20 +22,16 @@
 PY_PLASMA_NEW(LocalPlayerIntersectPlaneConditionalObject,
               plLocalPlayerIntersectPlaneConditionalObject)
 
-PY_PLASMA_TYPE(LocalPlayerIntersectPlaneConditionalObject,
-               plLocalPlayerIntersectPlaneConditionalObject,
-               "plLocalPlayerIntersectPlaneConditionalObject wrapper")
+static PyType_Slot pyLocalPlayerIntersectPlaneConditionalObject_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plLocalPlayerIntersectPlaneConditionalObject wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyLocalPlayerIntersectPlaneConditionalObject_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(LocalPlayerIntersectPlaneConditionalObject)
-{
-    pyLocalPlayerIntersectPlaneConditionalObject_Type.tp_new = pyLocalPlayerIntersectPlaneConditionalObject_new;
-    pyLocalPlayerIntersectPlaneConditionalObject_Type.tp_base = &pyConditionalObject_Type;
-    if (PyType_CheckAndReady(&pyLocalPlayerIntersectPlaneConditionalObject_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyLocalPlayerIntersectPlaneConditionalObject_Type);
-    return (PyObject*)&pyLocalPlayerIntersectPlaneConditionalObject_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    LocalPlayerIntersectPlaneConditionalObject, "plLocalPlayerIntersectPlaneConditionalObject",
+    ConditionalObject, "plConditionalObject"
+) { }
 
 PY_PLASMA_IFC_METHODS(LocalPlayerIntersectPlaneConditionalObject,
                       plLocalPlayerIntersectPlaneConditionalObject)

@@ -57,18 +57,13 @@ static PyGetSetDef pyCubicEnvironmap_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(CubicEnvironmap, plCubicEnvironmap, "plCubicEnvironmap wrapper")
+static PyType_Slot pyCubicEnvironmap_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plCubicEnvironmap wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyCubicEnvironmap_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyCubicEnvironmap_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(CubicEnvironmap)
-{
-    pyCubicEnvironmap_Type.tp_new = pyCubicEnvironmap_new;
-    pyCubicEnvironmap_Type.tp_getset = pyCubicEnvironmap_GetSet;
-    pyCubicEnvironmap_Type.tp_base = &pyBitmap_Type;
-    if (PyType_CheckAndReady(&pyCubicEnvironmap_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyCubicEnvironmap_Type);
-    return (PyObject*)&pyCubicEnvironmap_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(CubicEnvironmap, "plCubicEnvironmap", Bitmap, "plBitmap") { }
 
 PY_PLASMA_IFC_METHODS(CubicEnvironmap, plCubicEnvironmap)

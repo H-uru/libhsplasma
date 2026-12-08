@@ -40,23 +40,20 @@ PY_PLASMA_NEW_DECL(PrcHelper)
     return (PyObject*)self;
 }
 
-PY_PLASMA_TYPE(PrcHelper, pfPrcHelper, "pfPrcHelper wrapper")
+static PyType_Slot pyPrcHelper_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "pfPrcHelper wrapper"),
+    PY_TYPE_SLOT(Py_tp_dealloc, pyPrcHelper_dealloc),
+    PY_TYPE_SLOT(Py_tp_init, pyPrcHelper___init__),
+    PY_TYPE_SLOT(Py_tp_new, pyPrcHelper_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(PrcHelper)
+PY_PLASMA_TYPE_NO_BASE(PrcHelper, "pfPrcHelper")
 {
-    pyPrcHelper_Type.tp_dealloc = pyPrcHelper_dealloc;
-    pyPrcHelper_Type.tp_init = pyPrcHelper___init__;
-    pyPrcHelper_Type.tp_new = pyPrcHelper_new;
-    if (PyType_CheckAndReady(&pyPrcHelper_Type) < 0)
-        return nullptr;
-
     /* PrcExcludes */
     PY_TYPE_ADD_CONST(PrcHelper, "kNone", pfPrcHelper::kNone);
     PY_TYPE_ADD_CONST(PrcHelper, "kExcludeTextureData", pfPrcHelper::kExcludeTextureData);
     PY_TYPE_ADD_CONST(PrcHelper, "kExcludeVertexData", pfPrcHelper::kExcludeVertexData);
-
-    Py_INCREF(&pyPrcHelper_Type);
-    return (PyObject*)&pyPrcHelper_Type;
 }
 
 PY_PLASMA_IFC_METHODS(PrcHelper, pfPrcHelper)

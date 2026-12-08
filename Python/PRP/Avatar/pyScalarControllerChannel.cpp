@@ -30,19 +30,16 @@ static PyGetSetDef pyScalarControllerChannel_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(ScalarControllerChannel, plScalarControllerChannel,
-               "plScalarControllerChannel wrapper")
+static PyType_Slot pyScalarControllerChannel_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plScalarControllerChannel wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyScalarControllerChannel_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyScalarControllerChannel_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ScalarControllerChannel)
-{
-    pyScalarControllerChannel_Type.tp_new = pyScalarControllerChannel_new;
-    pyScalarControllerChannel_Type.tp_getset = pyScalarControllerChannel_GetSet;
-    pyScalarControllerChannel_Type.tp_base = &pyScalarChannel_Type;
-    if (PyType_CheckAndReady(&pyScalarControllerChannel_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyScalarControllerChannel_Type);
-    return (PyObject*)&pyScalarControllerChannel_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    ScalarControllerChannel, "plScalarControllerChannel",
+    ScalarChannel, "plScalarChannel"
+) { }
 
 PY_PLASMA_IFC_METHODS(ScalarControllerChannel, plScalarControllerChannel)

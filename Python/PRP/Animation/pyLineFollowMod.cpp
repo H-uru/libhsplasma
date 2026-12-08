@@ -88,18 +88,19 @@ static PyGetSetDef pyLineFollowMod_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(LineFollowMod, plLineFollowMod, "plLineFollowMod wrapper")
+static PyType_Slot pyLineFollowMod_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plLineFollowMod wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyLineFollowMod_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyLineFollowMod_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyLineFollowMod_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(LineFollowMod)
+PY_PLASMA_TYPE_WITH_BASE(
+    LineFollowMod, "plLineFollowMod",
+    MultiModifier, "plMultiModifier"
+)
 {
-    pyLineFollowMod_Type.tp_new = pyLineFollowMod_new;
-    pyLineFollowMod_Type.tp_methods = pyLineFollowMod_Methods;
-    pyLineFollowMod_Type.tp_getset = pyLineFollowMod_GetSet;
-    pyLineFollowMod_Type.tp_base = &pyMultiModifier_Type;
-    if (PyType_CheckAndReady(&pyLineFollowMod_Type) < 0)
-        return nullptr;
-
-    /* Konstants */
     PY_TYPE_ADD_CONST(LineFollowMod, "kFollowObject", plLineFollowMod::kFollowObject);
     PY_TYPE_ADD_CONST(LineFollowMod, "kFollowListener", plLineFollowMod::kFollowListener);
     PY_TYPE_ADD_CONST(LineFollowMod, "kFollowCamera", plLineFollowMod::kFollowCamera);
@@ -114,9 +115,6 @@ PY_PLASMA_TYPE_INIT(LineFollowMod)
     PY_TYPE_ADD_CONST(LineFollowMod, "kForceToLine", plLineFollowMod::kForceToLine);
     PY_TYPE_ADD_CONST(LineFollowMod, "kSpeedClamp", plLineFollowMod::kSpeedClamp);
     PY_TYPE_ADD_CONST(LineFollowMod, "kSearchPopPos", plLineFollowMod::kSearchPopPos);
-
-    Py_INCREF(&pyLineFollowMod_Type);
-    return (PyObject*)&pyLineFollowMod_Type;
 }
 
 PY_PLASMA_IFC_METHODS(LineFollowMod, plLineFollowMod)
@@ -125,17 +123,15 @@ PY_PLASMA_IFC_METHODS(LineFollowMod, plLineFollowMod)
 
 PY_PLASMA_NEW(RailCameraMod, plRailCameraMod)
 
-PY_PLASMA_TYPE(RailCameraMod, plRailCameraMod, "plRailCameraMod wrapper")
+static PyType_Slot pyRailCameraMod_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plRailCameraMod wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyRailCameraMod_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(RailCameraMod)
-{
-    pyRailCameraMod_Type.tp_new = pyRailCameraMod_new;
-    pyRailCameraMod_Type.tp_base = &pyLineFollowMod_Type;
-    if (PyType_CheckAndReady(&pyRailCameraMod_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyRailCameraMod_Type);
-    return (PyObject*)&pyRailCameraMod_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    RailCameraMod, "plRailCameraMod",
+    LineFollowMod, "plLineFollowMod"
+) { }
 
 PY_PLASMA_IFC_METHODS(RailCameraMod, plRailCameraMod)

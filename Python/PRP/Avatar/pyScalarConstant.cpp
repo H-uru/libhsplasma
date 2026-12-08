@@ -21,17 +21,15 @@
 
 PY_PLASMA_NEW(ScalarConstant, plScalarConstant)
 
-PY_PLASMA_TYPE(ScalarConstant, plScalarConstant, "plScalarConstant wrapper")
+static PyType_Slot pyScalarConstant_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plScalarConstant wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyScalarConstant_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ScalarConstant)
-{
-    pyScalarConstant_Type.tp_new = pyScalarConstant_new;
-    pyScalarConstant_Type.tp_base = &pyScalarChannel_Type;
-    if (PyType_CheckAndReady(&pyScalarConstant_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyScalarConstant_Type);
-    return (PyObject*)&pyScalarConstant_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    ScalarConstant, "plScalarConstant",
+    ScalarChannel, "plScalarChannel"
+) { }
 
 PY_PLASMA_IFC_METHODS(ScalarConstant, plScalarConstant)

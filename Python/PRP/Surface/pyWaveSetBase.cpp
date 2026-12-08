@@ -20,17 +20,12 @@
 
 PY_PLASMA_NEW_MSG(WaveSetBase, "plWaveSetBase is abstract")
 
-PY_PLASMA_TYPE(WaveSetBase, plWaveSetBase, "plWaveSetBase wrapper")
+static PyType_Slot pyWaveSetBase_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plWaveSetBase wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyWaveSetBase_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(WaveSetBase)
-{
-    pyWaveSetBase_Type.tp_new = pyWaveSetBase_new;
-    pyWaveSetBase_Type.tp_base = &pyMultiModifier_Type;
-    if (PyType_CheckAndReady(&pyWaveSetBase_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyWaveSetBase_Type);
-    return (PyObject*)&pyWaveSetBase_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(WaveSetBase, "plWaveSetBase", MultiModifier, "plMultiModifier") { }
 
 PY_PLASMA_IFC_METHODS(WaveSetBase, plWaveSetBase)

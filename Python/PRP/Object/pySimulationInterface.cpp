@@ -29,17 +29,16 @@ PyGetSetDef pySimulationInterface_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(SimulationInterface, plSimulationInterface,
-               "plSimulationInterface wrapper")
+static PyType_Slot pySimulationInterface_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plSimulationInterface wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pySimulationInterface_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pySimulationInterface_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(SimulationInterface)
+PY_PLASMA_TYPE_WITH_BASE(SimulationInterface, "plSimulationInterface",
+                         ObjInterface, "plObjInterface")
 {
-    pySimulationInterface_Type.tp_new = pySimulationInterface_new;
-    pySimulationInterface_Type.tp_getset = pySimulationInterface_GetSet;
-    pySimulationInterface_Type.tp_base = &pyObjInterface_Type;
-    if (PyType_CheckAndReady(&pySimulationInterface_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(SimulationInterface, "kWeightless",
                       plSimulationInterface::kWeightless);
     PY_TYPE_ADD_CONST(SimulationInterface, "kPinned",
@@ -66,9 +65,6 @@ PY_PLASMA_TYPE_INIT(SimulationInterface)
                       plSimulationInterface::kNoOwnershipChange);
     PY_TYPE_ADD_CONST(SimulationInterface, "kAvAnimPushable",
                       plSimulationInterface::kAvAnimPushable);
-
-    Py_INCREF(&pySimulationInterface_Type);
-    return (PyObject*)&pySimulationInterface_Type;
 }
 
 PY_PLASMA_IFC_METHODS(SimulationInterface, plSimulationInterface)

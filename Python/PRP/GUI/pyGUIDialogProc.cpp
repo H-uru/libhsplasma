@@ -20,17 +20,15 @@
 
 PY_PLASMA_NEW(GUIDialogProc, pfGUIDialogProc)
 
-PY_PLASMA_TYPE(GUIDialogProc, pfGUIDialogProc, "pfGUIDialogProc wrapper")
+static PyType_Slot pyGUIDialogProc_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "pfGUIDialogProc wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyGUIDialogProc_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(GUIDialogProc)
-{
-    pyGUIDialogProc_Type.tp_new = pyGUIDialogProc_new;
-    pyGUIDialogProc_Type.tp_base = &pyGUICtrlProcObject_Type;
-    if (PyType_CheckAndReady(&pyGUIDialogProc_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyGUIDialogProc_Type);
-    return (PyObject*)&pyGUIDialogProc_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    GUIDialogProc, "pfGUIDialogProc",
+    GUICtrlProcObject, "pfGUICtrlProcObject"
+) { }
 
 PY_PLASMA_IFC_METHODS(GUIDialogProc, pfGUIDialogProc)

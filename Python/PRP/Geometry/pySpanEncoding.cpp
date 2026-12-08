@@ -72,18 +72,18 @@ static PyGetSetDef pySpanEncoding_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(SpanEncoding, plSpanEncoding, "plSpanEncoding wrapper")
+static PyType_Slot pySpanEncoding_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plSpanEncoding wrapper"),
+    PY_TYPE_SLOT(Py_tp_dealloc, pySpanEncoding_dealloc),
+    PY_TYPE_SLOT(Py_tp_getset, pySpanEncoding_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pySpanEncoding___init__),
+    PY_TYPE_SLOT(Py_tp_methods, pySpanEncoding_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pySpanEncoding_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(SpanEncoding)
+PY_PLASMA_TYPE_NO_BASE(SpanEncoding, "plSpanEncoding")
 {
-    pySpanEncoding_Type.tp_dealloc = pySpanEncoding_dealloc;
-    pySpanEncoding_Type.tp_init = pySpanEncoding___init__;
-    pySpanEncoding_Type.tp_new = pySpanEncoding_new;
-    pySpanEncoding_Type.tp_methods = pySpanEncoding_Methods;
-    pySpanEncoding_Type.tp_getset = pySpanEncoding_GetSet;
-    if (PyType_CheckAndReady(&pySpanEncoding_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(SpanEncoding, "kPosNone", plSpanEncoding::kPosNone);
     PY_TYPE_ADD_CONST(SpanEncoding, "kPos888", plSpanEncoding::kPos888);
     PY_TYPE_ADD_CONST(SpanEncoding, "kPos161616", plSpanEncoding::kPos161616);
@@ -98,9 +98,6 @@ PY_PLASMA_TYPE_INIT(SpanEncoding)
     PY_TYPE_ADD_CONST(SpanEncoding, "kColRGB888", plSpanEncoding::kColRGB888);
     PY_TYPE_ADD_CONST(SpanEncoding, "kColARGB8888", plSpanEncoding::kColARGB8888);
     PY_TYPE_ADD_CONST(SpanEncoding, "kColMask", plSpanEncoding::kColMask);
-
-    Py_INCREF(&pySpanEncoding_Type);
-    return (PyObject*)&pySpanEncoding_Type;
 }
 
 PY_PLASMA_IFC_METHODS(SpanEncoding, plSpanEncoding)

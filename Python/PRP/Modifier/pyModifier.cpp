@@ -79,19 +79,17 @@ static PyGetSetDef pyModifier_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(Modifier, plModifier, "plModifier wrapper")
+static PyType_Slot pyModifier_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plModifier wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyModifier_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyModifier_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyModifier_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(Modifier)
-{
-    pyModifier_Type.tp_new = pyModifier_new;
-    pyModifier_Type.tp_methods = pyModifier_Methods;
-    pyModifier_Type.tp_getset = pyModifier_GetSet;
-    pyModifier_Type.tp_base = &pySynchedObject_Type;
-    if (PyType_CheckAndReady(&pyModifier_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyModifier_Type);
-    return (PyObject*)&pyModifier_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    Modifier, "plModifier",
+    SynchedObject, "plSynchedObject"
+) { }
 
 PY_PLASMA_IFC_METHODS(Modifier, plModifier)

@@ -34,18 +34,13 @@ static PyGetSetDef pyOmniLightInfo_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(OmniLightInfo, plOmniLightInfo, "plOmniLightInfo wrapper")
+static PyType_Slot pyOmniLightInfo_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plOmniLightInfo wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyOmniLightInfo_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyOmniLightInfo_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(OmniLightInfo)
-{
-    pyOmniLightInfo_Type.tp_new = pyOmniLightInfo_new;
-    pyOmniLightInfo_Type.tp_getset = pyOmniLightInfo_GetSet;
-    pyOmniLightInfo_Type.tp_base = &pyLightInfo_Type;
-    if (PyType_CheckAndReady(&pyOmniLightInfo_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyOmniLightInfo_Type);
-    return (PyObject*)&pyOmniLightInfo_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(OmniLightInfo, "plOmniLightInfo", LightInfo, "plLightInfo") { }
 
 PY_PLASMA_IFC_METHODS(OmniLightInfo, plOmniLightInfo)

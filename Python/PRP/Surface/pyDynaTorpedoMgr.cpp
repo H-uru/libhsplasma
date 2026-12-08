@@ -19,17 +19,12 @@
 #include <PRP/Surface/plDynaRippleMgr.h>
 
 PY_PLASMA_NEW(DynaTorpedoMgr, plDynaTorpedoMgr)
-PY_PLASMA_TYPE(DynaTorpedoMgr, plDynaTorpedoMgr, "plDynaTorpedoMgr wrapper")
+static PyType_Slot pyDynaTorpedoMgr_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plDynaTorpedoMgr wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyDynaTorpedoMgr_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(DynaTorpedoMgr)
-{
-    pyDynaTorpedoMgr_Type.tp_new = pyDynaTorpedoMgr_new;
-    pyDynaTorpedoMgr_Type.tp_base = &pyDynaRippleMgr_Type;
-    if (PyType_CheckAndReady(&pyDynaTorpedoMgr_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyDynaTorpedoMgr_Type);
-    return (PyObject*)&pyDynaTorpedoMgr_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(DynaTorpedoMgr, "plDynaTorpedoMgr", DynaRippleMgr, "plDynaRippleMgr") { }
 
 PY_PLASMA_IFC_METHODS(DynaTorpedoMgr, plDynaTorpedoMgr)

@@ -21,17 +21,15 @@
 
 PY_PLASMA_NEW(ScalarBlend, plScalarBlend)
 
-PY_PLASMA_TYPE(ScalarBlend, plScalarBlend, "plScalarBlend wrapper")
+static PyType_Slot pyScalarBlend_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plScalarBlend wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyScalarBlend_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ScalarBlend)
-{
-    pyScalarBlend_Type.tp_new = pyScalarBlend_new;
-    pyScalarBlend_Type.tp_base = &pyScalarChannel_Type;
-    if (PyType_CheckAndReady(&pyScalarBlend_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyScalarBlend_Type);
-    return (PyObject*)&pyScalarBlend_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    ScalarBlend, "plScalarBlend",
+    ScalarChannel, "plScalarChannel"
+) { }
 
 PY_PLASMA_IFC_METHODS(ScalarBlend, plScalarBlend)

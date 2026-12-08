@@ -60,19 +60,16 @@ static PyGetSetDef pySimpleParticleGenerator_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(SimpleParticleGenerator, plSimpleParticleGenerator,
-               "plSimpleParticleGenerator wrapper")
+static PyType_Slot pySimpleParticleGenerator_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plSimpleParticleGenerator wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pySimpleParticleGenerator_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pySimpleParticleGenerator_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(SimpleParticleGenerator)
-{
-    pySimpleParticleGenerator_Type.tp_new = pySimpleParticleGenerator_new;
-    pySimpleParticleGenerator_Type.tp_getset = pySimpleParticleGenerator_GetSet;
-    pySimpleParticleGenerator_Type.tp_base = &pyParticleGenerator_Type;
-    if (PyType_CheckAndReady(&pySimpleParticleGenerator_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pySimpleParticleGenerator_Type);
-    return (PyObject*)&pySimpleParticleGenerator_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    SimpleParticleGenerator, "plSimpleParticleGenerator",
+    ParticleGenerator, "plParticleGenerator"
+) { }
 
 PY_PLASMA_IFC_METHODS(SimpleParticleGenerator, plSimpleParticleGenerator)

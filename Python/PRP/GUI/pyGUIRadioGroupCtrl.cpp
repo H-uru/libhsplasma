@@ -74,22 +74,19 @@ static PyGetSetDef pyGUIRadioGroupCtrl_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(GUIRadioGroupCtrl, pfGUIRadioGroupCtrl, "pfGUIRadioGroupCtrl wrapper")
+static PyType_Slot pyGUIRadioGroupCtrl_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "pfGUIRadioGroupCtrl wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyGUIRadioGroupCtrl_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyGUIRadioGroupCtrl_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyGUIRadioGroupCtrl_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(GUIRadioGroupCtrl)
-{
-    pyGUIRadioGroupCtrl_Type.tp_new = pyGUIRadioGroupCtrl_new;
-    pyGUIRadioGroupCtrl_Type.tp_methods = pyGUIRadioGroupCtrl_Methods;
-    pyGUIRadioGroupCtrl_Type.tp_getset = pyGUIRadioGroupCtrl_GetSet;
-    pyGUIRadioGroupCtrl_Type.tp_base = &pyGUIControlMod_Type;
-    if (PyType_CheckAndReady(&pyGUIRadioGroupCtrl_Type) < 0)
-        return nullptr;
-
-    /* Konstants */
+PY_PLASMA_TYPE_WITH_BASE(
+    GUIRadioGroupCtrl, "pfGUIRadioGroupCtrl",
+    GUIControlMod, "pfGUIControlMod"
+) {
     PY_TYPE_ADD_CONST(GUIRadioGroupCtrl, "kAllowNoSelection", pfGUIRadioGroupCtrl::kAllowNoSelection);
-
-    Py_INCREF(&pyGUIRadioGroupCtrl_Type);
-    return (PyObject*)&pyGUIRadioGroupCtrl_Type;
 }
 
 PY_PLASMA_IFC_METHODS(GUIRadioGroupCtrl, pfGUIRadioGroupCtrl)

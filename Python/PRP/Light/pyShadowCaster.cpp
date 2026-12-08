@@ -36,23 +36,19 @@ static PyGetSetDef pyShadowCaster_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(ShadowCaster, plShadowCaster, "plShadowCaster wrapper")
+static PyType_Slot pyShadowCaster_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plShadowCaster wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyShadowCaster_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyShadowCaster_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ShadowCaster)
+PY_PLASMA_TYPE_WITH_BASE(ShadowCaster, "plShadowCaster", MultiModifier, "plMultiModifier")
 {
-    pyShadowCaster_Type.tp_new = pyShadowCaster_new;
-    pyShadowCaster_Type.tp_getset = pyShadowCaster_GetSet;
-    pyShadowCaster_Type.tp_base = &pyMultiModifier_Type;
-    if (PyType_CheckAndReady(&pyShadowCaster_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(ShadowCaster, "kNone", plShadowCaster::kNone);
     PY_TYPE_ADD_CONST(ShadowCaster, "kSelfShadow", plShadowCaster::kSelfShadow);
     PY_TYPE_ADD_CONST(ShadowCaster, "kPerspective", plShadowCaster::kPerspective);
     PY_TYPE_ADD_CONST(ShadowCaster, "kLimitRes", plShadowCaster::kLimitRes);
-
-    Py_INCREF(&pyShadowCaster_Type);
-    return (PyObject*)&pyShadowCaster_Type;
 }
 
 PY_PLASMA_IFC_METHODS(ShadowCaster, plShadowCaster)

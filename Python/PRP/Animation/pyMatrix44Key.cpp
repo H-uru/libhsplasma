@@ -29,19 +29,14 @@ static PyGetSetDef pyMatrix44Key_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(Matrix44Key, hsMatrix44Key, "hsMatrix44Key wrapper")
+static PyType_Slot pyMatrix44Key_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "hsMatrix44Key wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyMatrix44Key_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pyMatrix44Key___init__),
+    PY_TYPE_SLOT(Py_tp_new, pyMatrix44Key_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(Matrix44Key)
-{
-    pyMatrix44Key_Type.tp_init = pyMatrix44Key___init__;
-    pyMatrix44Key_Type.tp_new = pyMatrix44Key_new;
-    pyMatrix44Key_Type.tp_getset = pyMatrix44Key_GetSet;
-    pyMatrix44Key_Type.tp_base = &pyKeyFrame_Type;
-    if (PyType_CheckAndReady(&pyMatrix44Key_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyMatrix44Key_Type);
-    return (PyObject*)&pyMatrix44Key_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(Matrix44Key, "hsMatrix44Key", KeyFrame, "hsKeyFrame") { }
 
 PY_PLASMA_IFC_METHODS(Matrix44Key, hsMatrix44Key)

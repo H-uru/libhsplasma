@@ -73,18 +73,18 @@ static PyMethodDef pyFactory_Methods[] = {
 };
 
 typedef PyObject pyFactory;
-PY_PLASMA_TYPE(Factory, plFactory, "Creatable Factory")
+static PyType_Slot pyFactory_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "Creatable Factory"),
+    PY_TYPE_SLOT(Py_tp_methods, pyFactory_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyFactory_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
 #define ADD_CREATABLE(class) \
     PY_TYPE_ADD_CONST(Factory, #class, class)
 
-PY_PLASMA_TYPE_INIT(Factory)
+PY_PLASMA_TYPE_NO_BASE(Factory, "plFactory")
 {
-    pyFactory_Type.tp_new = pyFactory_new;
-    pyFactory_Type.tp_methods = pyFactory_Methods;
-    if (PyType_CheckAndReady(&pyFactory_Type) < 0)
-        return nullptr;
-
     ADD_CREATABLE(kSceneNode);
     ADD_CREATABLE(kSceneObject);
     ADD_CREATABLE(kKeyedObject);
@@ -1137,7 +1137,4 @@ PY_PLASMA_TYPE_INIT(Factory)
     ADD_CREATABLE(kAngularVelocityMsg);
     ADD_CREATABLE(kRideAnimatedPhysMsg);
     ADD_CREATABLE(kAvBrainRideAnimatedPhysical);
-
-    Py_INCREF(&pyFactory_Type);
-    return (PyObject*)&pyFactory_Type;
 }

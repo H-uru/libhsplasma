@@ -33,19 +33,15 @@ static PyGetSetDef pyGBufferCell_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(GBufferCell, plGBufferCell, "plGBufferCell wrapper")
+static PyType_Slot pyGBufferCell_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plGBufferCell wrapper"),
+    PY_TYPE_SLOT(Py_tp_dealloc, pyGBufferCell_dealloc),
+    PY_TYPE_SLOT(Py_tp_getset, pyGBufferCell_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pyGBufferCell___init__),
+    PY_TYPE_SLOT(Py_tp_new, pyGBufferCell_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(GBufferCell)
-{
-    pyGBufferCell_Type.tp_dealloc = pyGBufferCell_dealloc;
-    pyGBufferCell_Type.tp_init = pyGBufferCell___init__;
-    pyGBufferCell_Type.tp_new = pyGBufferCell_new;
-    pyGBufferCell_Type.tp_getset = pyGBufferCell_GetSet;
-    if (PyType_CheckAndReady(&pyGBufferCell_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyGBufferCell_Type);
-    return (PyObject*)&pyGBufferCell_Type;
-}
+PY_PLASMA_TYPE_NO_BASE(GBufferCell, "plGBufferCell") { }
 
 PY_PLASMA_VALUE_IFC_METHODS(GBufferCell, plGBufferCell)

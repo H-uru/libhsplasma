@@ -21,17 +21,12 @@
 
 PY_PLASMA_NEW(PointShadowMaster, plPointShadowMaster)
 
-PY_PLASMA_TYPE(PointShadowMaster, plPointShadowMaster, "plPointShadowMaster wrapper")
+static PyType_Slot pyPointShadowMaster_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plPointShadowMaster wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyPointShadowMaster_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(PointShadowMaster)
-{
-    pyPointShadowMaster_Type.tp_new = pyPointShadowMaster_new;
-    pyPointShadowMaster_Type.tp_base = &pyShadowMaster_Type;
-    if (PyType_CheckAndReady(&pyPointShadowMaster_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyPointShadowMaster_Type);
-    return (PyObject*)&pyPointShadowMaster_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(PointShadowMaster, "plPointShadowMaster", ShadowMaster, "plShadowMaster") { }
 
 PY_PLASMA_IFC_METHODS(PointShadowMaster, plPointShadowMaster)

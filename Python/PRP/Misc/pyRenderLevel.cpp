@@ -20,15 +20,15 @@
 
 PY_PLASMA_NEW_MSG(RenderLevel, "Cannot construct plRenderLevel objects")
 
+static PyType_Slot pyRenderLevel_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plRenderLevel constants"),
+    PY_TYPE_SLOT(Py_tp_new, pyRenderLevel_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
+
 typedef PyObject pyRenderLevel;
-PY_PLASMA_TYPE(RenderLevel, plRenderLevel, "plRenderLevel constants")
-
-PY_PLASMA_TYPE_INIT(RenderLevel)
+PY_PLASMA_TYPE_NO_BASE(RenderLevel, "plRenderLevel")
 {
-    pyRenderLevel_Type.tp_new = pyRenderLevel_new;
-    if (PyType_CheckAndReady(&pyRenderLevel_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(RenderLevel, "kOpaqueMajorLevel", plRenderLevel::kOpaqueMajorLevel);
     PY_TYPE_ADD_CONST(RenderLevel, "kFBMajorLevel", plRenderLevel::kFBMajorLevel);
     PY_TYPE_ADD_CONST(RenderLevel, "kDefRendMajorLevel", plRenderLevel::kDefRendMajorLevel);
@@ -39,7 +39,4 @@ PY_PLASMA_TYPE_INIT(RenderLevel)
     PY_TYPE_ADD_CONST(RenderLevel, "kOpaqueMinorLevel", plRenderLevel::kOpaqueMinorLevel);
     PY_TYPE_ADD_CONST(RenderLevel, "kMinorLevelMask", plRenderLevel::kMinorLevelMask);
     PY_TYPE_ADD_CONST(RenderLevel, "kAvatarRendMinorLevel", plRenderLevel::kAvatarRendMinorLevel);
-
-    Py_INCREF(&pyRenderLevel_Type);
-    return (PyObject*)&pyRenderLevel_Type;
 }

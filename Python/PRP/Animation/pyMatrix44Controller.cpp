@@ -22,19 +22,16 @@
 PY_PLASMA_EMPTY_INIT(Matrix44Controller)
 PY_PLASMA_NEW(Matrix44Controller, plMatrix44Controller)
 
-PY_PLASMA_TYPE(Matrix44Controller, plMatrix44Controller,
-               "plMatrix44Controller wrapper")
+static PyType_Slot pyMatrix44Controller_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plMatrix44Controller wrapper"),
+    PY_TYPE_SLOT(Py_tp_init, pyMatrix44Controller___init__),
+    PY_TYPE_SLOT(Py_tp_new, pyMatrix44Controller_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(Matrix44Controller)
-{
-    pyMatrix44Controller_Type.tp_init = pyMatrix44Controller___init__;
-    pyMatrix44Controller_Type.tp_new = pyMatrix44Controller_new;
-    pyMatrix44Controller_Type.tp_base = &pyLeafController_Type;
-    if (PyType_CheckAndReady(&pyMatrix44Controller_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyMatrix44Controller_Type);
-    return (PyObject*)&pyMatrix44Controller_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    Matrix44Controller, "plMatrix44Controller",
+    LeafController, "plLeafController"
+) { }
 
 PY_PLASMA_IFC_METHODS(Matrix44Controller, plMatrix44Controller)

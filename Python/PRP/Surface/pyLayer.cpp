@@ -21,17 +21,12 @@
 
 PY_PLASMA_NEW(Layer, plLayer)
 
-PY_PLASMA_TYPE(Layer, plLayer, "plLayer wrapper")
+static PyType_Slot pyLayer_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plLayer wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyLayer_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(Layer)
-{
-    pyLayer_Type.tp_new = pyLayer_new;
-    pyLayer_Type.tp_base = &pyLayerInterface_Type;
-    if (PyType_CheckAndReady(&pyLayer_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyLayer_Type);
-    return (PyObject*)&pyLayer_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(Layer, "plLayer", LayerInterface, "plLayerInterface") { }
 
 PY_PLASMA_IFC_METHODS(Layer, plLayer)

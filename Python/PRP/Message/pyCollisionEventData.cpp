@@ -32,19 +32,16 @@ static PyGetSetDef pyCollisionEventData_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(CollisionEventData, proCollisionEventData,
-               "proCollisionEventData wrapper")
+static PyType_Slot pyCollisionEventData_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "proCollisionEventData wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyCollisionEventData_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyCollisionEventData_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(CollisionEventData)
-{
-    pyCollisionEventData_Type.tp_new = pyCollisionEventData_new;
-    pyCollisionEventData_Type.tp_getset = pyCollisionEventData_GetSet;
-    pyCollisionEventData_Type.tp_base = &pyEventData_Type;
-    if (PyType_CheckAndReady(&pyCollisionEventData_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyCollisionEventData_Type);
-    return (PyObject*)&pyCollisionEventData_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    CollisionEventData, "proCollisionEventData",
+    EventData, "proEventData"
+) { }
 
 PY_PLASMA_IFC_METHODS(CollisionEventData, proCollisionEventData)

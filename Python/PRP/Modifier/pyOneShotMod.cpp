@@ -39,18 +39,16 @@ static PyGetSetDef pyOneShotMod_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(OneShotMod, plOneShotMod, "plOneShotMod wrapper")
+static PyType_Slot pyOneShotMod_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plOneShotMod wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyOneShotMod_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyOneShotMod_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(OneShotMod)
-{
-    pyOneShotMod_Type.tp_new = pyOneShotMod_new;
-    pyOneShotMod_Type.tp_getset = pyOneShotMod_GetSet;
-    pyOneShotMod_Type.tp_base = &pyMultiModifier_Type;
-    if (PyType_CheckAndReady(&pyOneShotMod_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyOneShotMod_Type);
-    return (PyObject*)&pyOneShotMod_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    OneShotMod, "plOneShotMod",
+    MultiModifier, "plMultiModifier"
+) { }
 
 PY_PLASMA_IFC_METHODS(OneShotMod, plOneShotMod)

@@ -19,14 +19,14 @@
 PY_PLASMA_NEW_MSG(Vault, "plVault is static")
 
 typedef PyObject pyVault;
-PY_PLASMA_TYPE(Vault, "plVault", "plVault wrapper")
+static PyType_Slot pyVault_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plVault wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyVault_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(Vault)
+PY_PLASMA_TYPE_NO_BASE(Vault, "plVault")
 {
-    pyVault_Type.tp_new = pyVault_new;
-    if (PyType_CheckAndReady(&pyVault_Type) < 0)
-        return nullptr;
-
     /* NodeTypes */
     PY_TYPE_ADD_CONST(Vault, "kNodeInvalid", plVault::kNodeInvalid);
     PY_TYPE_ADD_CONST(Vault, "kNodeVNodeMgrLow", plVault::kNodeVNodeMgrLow);
@@ -111,7 +111,4 @@ PY_PLASMA_TYPE_INIT(Vault)
     PY_TYPE_ADD_CONST(Vault, "kOtherRead", plVault::kOtherRead);
     PY_TYPE_ADD_CONST(Vault, "kOtherWrite", plVault::kOtherWrite);
     PY_TYPE_ADD_CONST(Vault, "kDefaultPermissions", plVault::kDefaultPermissions);
-
-    Py_INCREF(&pyVault_Type);
-    return (PyObject*)&pyVault_Type;
 }

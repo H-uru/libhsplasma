@@ -41,18 +41,16 @@ static PyGetSetDef pyPostEffectMod_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(PostEffectMod, plPostEffectMod, "plPostEffectMod wrapper")
+static PyType_Slot pyPostEffectMod_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plPostEffectMod wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyPostEffectMod_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyPostEffectMod_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(PostEffectMod)
-{
-    pyPostEffectMod_Type.tp_new = pyPostEffectMod_new;
-    pyPostEffectMod_Type.tp_getset = pyPostEffectMod_GetSet;
-    pyPostEffectMod_Type.tp_base = &pySingleModifier_Type;
-    if (PyType_CheckAndReady(&pyPostEffectMod_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyPostEffectMod_Type);
-    return (PyObject*)&pyPostEffectMod_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    PostEffectMod, "plPostEffectMod",
+    SingleModifier, "plSingleModifier"
+) { }
 
 PY_PLASMA_IFC_METHODS(PostEffectMod, plPostEffectMod)

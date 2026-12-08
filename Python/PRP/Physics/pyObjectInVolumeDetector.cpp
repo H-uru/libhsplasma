@@ -21,18 +21,15 @@
 
 PY_PLASMA_NEW(ObjectInVolumeDetector, plObjectInVolumeDetector)
 
-PY_PLASMA_TYPE(ObjectInVolumeDetector, plObjectInVolumeDetector,
-               "plObjectInVolumeDetector wrapper")
+static PyType_Slot pyObjectInVolumeDetector_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plObjectInVolumeDetector wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyObjectInVolumeDetector_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ObjectInVolumeDetector)
-{
-    pyObjectInVolumeDetector_Type.tp_new = pyObjectInVolumeDetector_new;
-    pyObjectInVolumeDetector_Type.tp_base = &pyCollisionDetector_Type;
-    if (PyType_CheckAndReady(&pyObjectInVolumeDetector_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyObjectInVolumeDetector_Type);
-    return (PyObject*)&pyObjectInVolumeDetector_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    ObjectInVolumeDetector, "plObjectInVolumeDetector",
+    CollisionDetector, "plCollisionDetector"
+) { }
 
 PY_PLASMA_IFC_METHODS(ObjectInVolumeDetector, plObjectInVolumeDetector)

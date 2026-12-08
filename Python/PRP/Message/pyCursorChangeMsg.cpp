@@ -30,16 +30,17 @@ static PyGetSetDef pyCursorChangeMsg_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(CursorChangeMsg, plCursorChangeMsg, "plCursorChangeMsg wrapper")
+static PyType_Slot pyCursorChangeMsg_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plCursorChangeMsg wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyCursorChangeMsg_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyCursorChangeMsg_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(CursorChangeMsg)
-{
-    pyCursorChangeMsg_Type.tp_new = pyCursorChangeMsg_new;
-    pyCursorChangeMsg_Type.tp_getset = pyCursorChangeMsg_GetSet;
-    pyCursorChangeMsg_Type.tp_base = &pyMessage_Type;
-    if (PyType_CheckAndReady(&pyCursorChangeMsg_Type) < 0)
-        return nullptr;
-
+PY_PLASMA_TYPE_WITH_BASE(
+    CursorChangeMsg, "plCursorChangeMsg",
+    Message, "plMessage"
+) {
     PY_TYPE_ADD_CONST(CursorChangeMsg, "kNoChange", plCursorChangeMsg::kNoChange);
     PY_TYPE_ADD_CONST(CursorChangeMsg, "kCursorUp", plCursorChangeMsg::kCursorUp);
     PY_TYPE_ADD_CONST(CursorChangeMsg, "kCursorLeft", plCursorChangeMsg::kCursorLeft);
@@ -53,9 +54,6 @@ PY_PLASMA_TYPE_INIT(CursorChangeMsg)
     PY_TYPE_ADD_CONST(CursorChangeMsg, "kCursorGrab", plCursorChangeMsg::kCursorGrab);
     PY_TYPE_ADD_CONST(CursorChangeMsg, "kCursorArrow", plCursorChangeMsg::kCursorArrow);
     PY_TYPE_ADD_CONST(CursorChangeMsg, "kNullCursor", plCursorChangeMsg::kNullCursor);
-
-    Py_INCREF(&pyCursorChangeMsg_Type);
-    return (PyObject*)&pyCursorChangeMsg_Type;
 }
 
 PY_PLASMA_IFC_METHODS(CursorChangeMsg, plCursorChangeMsg)

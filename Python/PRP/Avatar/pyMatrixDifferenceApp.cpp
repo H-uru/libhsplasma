@@ -21,18 +21,15 @@
 
 PY_PLASMA_NEW(MatrixDifferenceApp, plMatrixDifferenceApp)
 
-PY_PLASMA_TYPE(MatrixDifferenceApp, plMatrixDifferenceApp,
-               "plMatrixDifferenceApp wrapper")
+static PyType_Slot pyMatrixDifferenceApp_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plMatrixDifferenceApp wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyMatrixDifferenceApp_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(MatrixDifferenceApp)
-{
-    pyMatrixDifferenceApp_Type.tp_new = pyMatrixDifferenceApp_new;
-    pyMatrixDifferenceApp_Type.tp_base = &pyMatrixChannelApplicator_Type;
-    if (PyType_CheckAndReady(&pyMatrixDifferenceApp_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyMatrixDifferenceApp_Type);
-    return (PyObject*)&pyMatrixDifferenceApp_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    MatrixDifferenceApp, "plMatrixDifferenceApp",
+    MatrixChannelApplicator, "plMatrixChannelApplicator"
+) { }
 
 PY_PLASMA_IFC_METHODS(MatrixDifferenceApp, plMatrixDifferenceApp)

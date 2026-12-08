@@ -34,18 +34,13 @@ static PyGetSetDef pyMobileOccluder_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(MobileOccluder, plMobileOccluder, "plMobileOccluder wrapper")
+static PyType_Slot pyMobileOccluder_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plMobileOccluder wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyMobileOccluder_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyMobileOccluder_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(MobileOccluder)
-{
-    pyMobileOccluder_Type.tp_new = pyMobileOccluder_new;
-    pyMobileOccluder_Type.tp_getset = pyMobileOccluder_GetSet;
-    pyMobileOccluder_Type.tp_base = &pyOccluder_Type;
-    if (PyType_CheckAndReady(&pyMobileOccluder_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyMobileOccluder_Type);
-    return (PyObject*)&pyMobileOccluder_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(MobileOccluder, "plMobileOccluder", Occluder, "plOccluder") { }
 
 PY_PLASMA_IFC_METHODS(MobileOccluder, plMobileOccluder)

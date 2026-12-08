@@ -195,21 +195,17 @@ static PyGetSetDef pyColor32_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(Color32, hsColor32, "hsColor32 wrapper")
+static PyType_Slot pyColor32_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "hsColor32 wrapper"),
+    PY_TYPE_SLOT(Py_tp_dealloc, pyColor32_dealloc),
+    PY_TYPE_SLOT(Py_tp_getset, pyColor32_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pyColor32___init__),
+    PY_TYPE_SLOT(Py_tp_methods, pyColor32_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyColor32_new),
+    PY_TYPE_SLOT(Py_tp_repr, pyColor32_repr),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(Color32)
-{
-    pyColor32_Type.tp_dealloc = pyColor32_dealloc;
-    pyColor32_Type.tp_init = pyColor32___init__;
-    pyColor32_Type.tp_new = pyColor32_new;
-    pyColor32_Type.tp_repr = pyColor32_repr;
-    pyColor32_Type.tp_methods = pyColor32_Methods;
-    pyColor32_Type.tp_getset = pyColor32_GetSet;
-    if (PyType_CheckAndReady(&pyColor32_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyColor32_Type);
-    return (PyObject*)&pyColor32_Type;
-}
+PY_PLASMA_TYPE_NO_BASE(Color32, "hsColor32") { }
 
 PY_PLASMA_VALUE_IFC_METHODS(Color32, hsColor32)

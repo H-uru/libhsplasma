@@ -21,18 +21,15 @@
 
 PY_PLASMA_NEW(MatrixControllerCacheChannel, plMatrixControllerCacheChannel)
 
-PY_PLASMA_TYPE(MatrixControllerCacheChannel, plMatrixControllerCacheChannel,
-               "plMatrixControllerCacheChannel wrapper")
+static PyType_Slot pyMatrixControllerCacheChannel_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plMatrixControllerCacheChannel wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyMatrixControllerCacheChannel_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(MatrixControllerCacheChannel)
-{
-    pyMatrixControllerCacheChannel_Type.tp_new = pyMatrixControllerCacheChannel_new;
-    pyMatrixControllerCacheChannel_Type.tp_base = &pyMatrixChannel_Type;
-    if (PyType_CheckAndReady(&pyMatrixControllerCacheChannel_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyMatrixControllerCacheChannel_Type);
-    return (PyObject*)&pyMatrixControllerCacheChannel_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    MatrixControllerCacheChannel, "plMatrixControllerCacheChannel",
+    MatrixChannel, "plMatrixChannel"
+) { }
 
 PY_PLASMA_IFC_METHODS(MatrixControllerCacheChannel, plMatrixControllerCacheChannel)

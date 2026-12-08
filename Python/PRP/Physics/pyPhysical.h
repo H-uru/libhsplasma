@@ -23,7 +23,7 @@
 PY_WRAP_PLASMA(Physical, class plPhysical);
 PY_WRAP_PLASMA(GenericPhysical, class plGenericPhysical);
 
-extern PyTypeObject pySimDefs_Type;
+extern PyTypeObject* pySimDefs_Type;
 PyObject* Init_pySimDefs_Type();
 
 /* Python property helpers */

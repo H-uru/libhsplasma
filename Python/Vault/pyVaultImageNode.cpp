@@ -18,8 +18,6 @@
 
 PY_PLASMA_VALUE_NEW(VaultImageNode, plVaultImageNode)
 
-PY_PLASMA_TYPE(VaultImageNode, plVaultImageNode, "plVaultImageNode wrapper")
-
 PY_PROPERTY(int, VaultImageNode, imageType, getImageType, setImageType)
 PY_PROPERTY(ST::string, VaultImageNode, imageTitle, getImageTitle, setImageTitle)
 
@@ -55,16 +53,16 @@ static PyGetSetDef pyVaultImageNode_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE_INIT(VaultImageNode)
-{
-    pyVaultImageNode_Type.tp_new = pyVaultImageNode_new;
-    pyVaultImageNode_Type.tp_base = &pyVaultNode_Type;
-    pyVaultImageNode_Type.tp_getset = pyVaultImageNode_GetSet;
-    if (PyType_CheckAndReady(&pyVaultImageNode_Type) < 0)
-        return nullptr;
+static PyType_Slot pyVaultImageNode_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plVaultImageNode wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyVaultImageNode_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyVaultImageNode_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-    Py_INCREF(&pyVaultImageNode_Type);
-    return (PyObject*)&pyVaultImageNode_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    VaultImageNode, "plVaultImageNode",
+    VaultNode, "plVaultNode"
+) { }
 
 PY_PLASMA_VALUE_IFC_METHODS(VaultImageNode, plVaultImageNode)

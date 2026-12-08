@@ -21,18 +21,15 @@
 
 PY_PLASMA_NEW(ObjectIntersectPlaneConditionalObject, plObjectIntersectPlaneConditionalObject)
 
-PY_PLASMA_TYPE(ObjectIntersectPlaneConditionalObject, plObjectIntersectPlaneConditionalObject,
-               "plObjectIntersectPlaneConditionalObject wrapper")
+static PyType_Slot pyObjectIntersectPlaneConditionalObject_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plObjectIntersectPlaneConditionalObject wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyObjectIntersectPlaneConditionalObject_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ObjectIntersectPlaneConditionalObject)
-{
-    pyObjectIntersectPlaneConditionalObject_Type.tp_new = pyObjectIntersectPlaneConditionalObject_new;
-    pyObjectIntersectPlaneConditionalObject_Type.tp_base = &pyConditionalObject_Type;
-    if (PyType_CheckAndReady(&pyObjectIntersectPlaneConditionalObject_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyObjectIntersectPlaneConditionalObject_Type);
-    return (PyObject*)&pyObjectIntersectPlaneConditionalObject_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    ObjectIntersectPlaneConditionalObject, "plObjectIntersectPlaneConditionalObject",
+    ConditionalObject, "plConditionalObject"
+) { }
 
 PY_PLASMA_IFC_METHODS(ObjectIntersectPlaneConditionalObject, plObjectIntersectPlaneConditionalObject)

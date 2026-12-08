@@ -20,17 +20,15 @@
 
 PY_PLASMA_NEW(GUICloseDlgProc, pfGUICloseDlgProc)
 
-PY_PLASMA_TYPE(GUICloseDlgProc, pfGUICloseDlgProc, "pfGUICloseDlgProc wrapper")
+static PyType_Slot pyGUICloseDlgProc_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "pfGUICloseDlgProc wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyGUICloseDlgProc_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(GUICloseDlgProc)
-{
-    pyGUICloseDlgProc_Type.tp_new = pyGUICloseDlgProc_new;
-    pyGUICloseDlgProc_Type.tp_base = &pyGUICtrlProcWriteableObject_Type;
-    if (PyType_CheckAndReady(&pyGUICloseDlgProc_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyGUICloseDlgProc_Type);
-    return (PyObject*)&pyGUICloseDlgProc_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    GUICloseDlgProc, "pfGUICloseDlgProc",
+    GUICtrlProcWriteableObject, "pfGUICtrlProcWriteableObject"
+) { }
 
 PY_PLASMA_IFC_METHODS(GUICloseDlgProc, pfGUICloseDlgProc)

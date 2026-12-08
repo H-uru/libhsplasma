@@ -21,14 +21,14 @@
 PY_PLASMA_NEW_MSG(SimDefs, "Cannot construct plSimDefs objects")
 
 typedef PyObject pySimDefs;
-PY_PLASMA_TYPE(SimDefs, plSimDefs, "plSimDefs constants")
+static PyType_Slot pySimDefs_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plSimDefs constants"),
+    PY_TYPE_SLOT(Py_tp_new, pySimDefs_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(SimDefs)
+PY_PLASMA_TYPE_NO_BASE(SimDefs, "plSimDefs")
 {
-    pySimDefs_Type.tp_new = pySimDefs_new;
-    if (PyType_CheckAndReady(&pySimDefs_Type) < 0)
-        return nullptr;
-
     /* Bounds */
     PY_TYPE_ADD_CONST(SimDefs, "kBoxBounds", plSimDefs::kBoxBounds);
     PY_TYPE_ADD_CONST(SimDefs, "kSphereBounds", plSimDefs::kSphereBounds);
@@ -54,7 +54,4 @@ PY_PLASMA_TYPE_INIT(SimDefs)
     PY_TYPE_ADD_CONST(SimDefs, "kLOSDBShootableItems", plSimDefs::kLOSDBShootableItems);
     PY_TYPE_ADD_CONST(SimDefs, "kLOSDBAvatarWalkable", plSimDefs::kLOSDBAvatarWalkable);
     PY_TYPE_ADD_CONST(SimDefs, "kLOSDBSwimRegion", plSimDefs::kLOSDBSwimRegion);
-
-    Py_INCREF(&pySimDefs_Type);
-    return (PyObject*)&pySimDefs_Type;
 }

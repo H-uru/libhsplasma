@@ -39,19 +39,15 @@ static PyGetSetDef pyUnifiedTime_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(UnifiedTime, hsUnifiedTime, "plUnifiedTime wrapper")
+static PyType_Slot pyUnifiedTime_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plUnifiedTime wrapper"),
+    PY_TYPE_SLOT(Py_tp_dealloc, pyUnifiedTime_dealloc),
+    PY_TYPE_SLOT(Py_tp_getset, pyUnifiedTime_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pyUnifiedTime___init__),
+    PY_TYPE_SLOT(Py_tp_new, pyUnifiedTime_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(UnifiedTime)
-{
-    pyUnifiedTime_Type.tp_dealloc = pyUnifiedTime_dealloc;
-    pyUnifiedTime_Type.tp_init = pyUnifiedTime___init__;
-    pyUnifiedTime_Type.tp_new = pyUnifiedTime_new;
-    pyUnifiedTime_Type.tp_getset = pyUnifiedTime_GetSet;
-    if (PyType_CheckAndReady(&pyUnifiedTime_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyUnifiedTime_Type);
-    return (PyObject*)&pyUnifiedTime_Type;
-}
+PY_PLASMA_TYPE_NO_BASE(UnifiedTime, "hsUnifiedTime") { }
 
 PY_PLASMA_VALUE_IFC_METHODS(UnifiedTime, plUnifiedTime)

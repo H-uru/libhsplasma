@@ -66,65 +66,65 @@ PY_GETSET_SETTER_DECL(VaultNode, nodeType)
         unsigned int newType = pyPlasma_get<unsigned int>(value);
         switch (newType) {
         case plVault::kNodePlayer:
-            Py_SET_TYPE(self, &pyVaultPlayerNode_Type);
+            Py_SET_TYPE(self, pyVaultPlayerNode_Type);
             break;
         case plVault::kNodeAge:
-            Py_SET_TYPE(self, &pyVaultAgeNode_Type);
+            Py_SET_TYPE(self, pyVaultAgeNode_Type);
             break;
         case plVault::kNodeGameServer:
-            Py_SET_TYPE(self, &pyVaultGameServerNode_Type);
+            Py_SET_TYPE(self, pyVaultGameServerNode_Type);
             break;
         case plVault::kNodeAdmin:
-            Py_SET_TYPE(self, &pyVaultAdminNode_Type);
+            Py_SET_TYPE(self, pyVaultAdminNode_Type);
             break;
         case plVault::kNodeVaultServer:
-            Py_SET_TYPE(self, &pyVaultServerNode_Type);
+            Py_SET_TYPE(self, pyVaultServerNode_Type);
             break;
         case plVault::kNodeFolder:
-            Py_SET_TYPE(self, &pyVaultFolderNode_Type);
+            Py_SET_TYPE(self, pyVaultFolderNode_Type);
             break;
         case plVault::kNodePlayerInfo:
-            Py_SET_TYPE(self, &pyVaultPlayerInfoNode_Type);
+            Py_SET_TYPE(self, pyVaultPlayerInfoNode_Type);
             break;
         case plVault::kNodeSystem:
-            Py_SET_TYPE(self, &pyVaultSystemNode_Type);
+            Py_SET_TYPE(self, pyVaultSystemNode_Type);
             break;
         case plVault::kNodeImage:
-            Py_SET_TYPE(self, &pyVaultImageNode_Type);
+            Py_SET_TYPE(self, pyVaultImageNode_Type);
             break;
         case plVault::kNodeTextNote:
-            Py_SET_TYPE(self, &pyVaultTextNoteNode_Type);
+            Py_SET_TYPE(self, pyVaultTextNoteNode_Type);
             break;
         case plVault::kNodeSDL:
-            Py_SET_TYPE(self, &pyVaultSDLNode_Type);
+            Py_SET_TYPE(self, pyVaultSDLNode_Type);
             break;
         case plVault::kNodeAgeLink:
-            Py_SET_TYPE(self, &pyVaultAgeLinkNode_Type);
+            Py_SET_TYPE(self, pyVaultAgeLinkNode_Type);
             break;
         case plVault::kNodeChronicle:
-            Py_SET_TYPE(self, &pyVaultChronicleNode_Type);
+            Py_SET_TYPE(self, pyVaultChronicleNode_Type);
             break;
         case plVault::kNodePlayerInfoList:
-            Py_SET_TYPE(self, &pyVaultPlayerInfoListNode_Type);
+            Py_SET_TYPE(self, pyVaultPlayerInfoListNode_Type);
             break;
         case plVault::kNodeMarker:
-            Py_SET_TYPE(self, &pyVaultMarkerNode_Type);
+            Py_SET_TYPE(self, pyVaultMarkerNode_Type);
             break;
         case plVault::kNodeAgeInfo:
-            Py_SET_TYPE(self, &pyVaultAgeInfoNode_Type);
+            Py_SET_TYPE(self, pyVaultAgeInfoNode_Type);
             break;
         case plVault::kNodeAgeInfoList:
-            Py_SET_TYPE(self, &pyVaultAgeInfoListNode_Type);
+            Py_SET_TYPE(self, pyVaultAgeInfoListNode_Type);
             break;
         case plVault::kNodeMarkerList:
-            Py_SET_TYPE(self, &pyVaultMarkerListNode_Type);
+            Py_SET_TYPE(self, pyVaultMarkerListNode_Type);
             break;
         case plVault::kNodeInvalid:
         case plVault::kNodeVNodeMgrLow:
         case plVault::kNodeCCR:
         case plVault::kNodeVNodeMgrHigh:
         case plVault::kNodeUNUSED:
-            Py_SET_TYPE(self, &pyVaultNode_Type);
+            Py_SET_TYPE(self, pyVaultNode_Type);
             break;
         default:
             PyErr_SetString(PyExc_ValueError, "Invalid node type");
@@ -253,20 +253,16 @@ static PyGetSetDef pyVaultNode_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(VaultNode, plVaultNode, "plVaultNode wrapper")
+static PyType_Slot pyVaultNode_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plVaultNode wrapper"),
+    PY_TYPE_SLOT(Py_tp_dealloc, pyVaultNode_dealloc),
+    PY_TYPE_SLOT(Py_tp_getset, pyVaultNode_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pyVaultNode___init__),
+    PY_TYPE_SLOT(Py_tp_methods, pyVaultNode_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyVaultNode_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(VaultNode)
-{
-    pyVaultNode_Type.tp_dealloc = pyVaultNode_dealloc;
-    pyVaultNode_Type.tp_init = pyVaultNode___init__;
-    pyVaultNode_Type.tp_new = pyVaultNode_new;
-    pyVaultNode_Type.tp_methods = pyVaultNode_Methods;
-    pyVaultNode_Type.tp_getset = pyVaultNode_GetSet;
-    if (PyType_CheckAndReady(&pyVaultNode_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyVaultNode_Type);
-    return (PyObject*)&pyVaultNode_Type;
-}
+PY_PLASMA_TYPE_NO_BASE(VaultNode, "plVaultNode") { }
 
 PY_PLASMA_VALUE_IFC_METHODS(VaultNode, plVaultNode)

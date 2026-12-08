@@ -31,18 +31,13 @@ static PyGetSetDef pySwimMsg_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(SwimMsg, plSwimMsg, "plSwimMsg wrapper")
+static PyType_Slot pySwimMsg_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plSwimMsg wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pySwimMsg_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pySwimMsg_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(SwimMsg)
-{
-    pySwimMsg_Type.tp_new = pySwimMsg_new;
-    pySwimMsg_Type.tp_getset = pySwimMsg_GetSet;
-    pySwimMsg_Type.tp_base = &pyMessage_Type;
-    if (PyType_CheckAndReady(&pySwimMsg_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pySwimMsg_Type);
-    return (PyObject*)&pySwimMsg_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(SwimMsg, "plSwimMsg", Message, "plMessage") { }
 
 PY_PLASMA_IFC_METHODS(SwimMsg, plSwimMsg)

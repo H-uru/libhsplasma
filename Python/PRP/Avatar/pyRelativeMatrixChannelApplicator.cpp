@@ -21,18 +21,15 @@
 
 PY_PLASMA_NEW(RelativeMatrixChannelApplicator, plRelativeMatrixChannelApplicator)
 
-PY_PLASMA_TYPE(RelativeMatrixChannelApplicator, plRelativeMatrixChannelApplicator,
-               "plRelativeMatrixChannelApplicator wrapper")
+static PyType_Slot pyRelativeMatrixChannelApplicator_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plRelativeMatrixChannelApplicator wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyRelativeMatrixChannelApplicator_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(RelativeMatrixChannelApplicator)
-{
-    pyRelativeMatrixChannelApplicator_Type.tp_new = pyRelativeMatrixChannelApplicator_new;
-    pyRelativeMatrixChannelApplicator_Type.tp_base = &pyAGApplicator_Type;
-    if (PyType_CheckAndReady(&pyRelativeMatrixChannelApplicator_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyRelativeMatrixChannelApplicator_Type);
-    return (PyObject*)&pyRelativeMatrixChannelApplicator_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    RelativeMatrixChannelApplicator, "plRelativeMatrixChannelApplicator",
+    AGApplicator, "plAGApplicator"
+) { }
 
 PY_PLASMA_IFC_METHODS(RelativeMatrixChannelApplicator, plRelativeMatrixChannelApplicator)

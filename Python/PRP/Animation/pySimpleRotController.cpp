@@ -31,20 +31,17 @@ static PyGetSetDef pySimpleRotController_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(SimpleRotController, plSimpleRotController,
-               "plSimpleRotController wrapper")
+static PyType_Slot pySimpleRotController_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plSimpleRotController wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pySimpleRotController_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pySimpleRotController___init__),
+    PY_TYPE_SLOT(Py_tp_new, pySimpleRotController_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(SimpleRotController)
-{
-    pySimpleRotController_Type.tp_init = pySimpleRotController___init__;
-    pySimpleRotController_Type.tp_new = pySimpleRotController_new;
-    pySimpleRotController_Type.tp_getset = pySimpleRotController_GetSet;
-    pySimpleRotController_Type.tp_base = &pyRotController_Type;
-    if (PyType_CheckAndReady(&pySimpleRotController_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pySimpleRotController_Type);
-    return (PyObject*)&pySimpleRotController_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    SimpleRotController, "plSimpleRotController",
+    RotController, "plRotController"
+) { }
 
 PY_PLASMA_IFC_METHODS(SimpleRotController, plSimpleRotController)

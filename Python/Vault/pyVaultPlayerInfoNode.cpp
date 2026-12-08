@@ -34,18 +34,16 @@ static PyGetSetDef pyVaultPlayerInfoNode_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(VaultPlayerInfoNode, plVaultPlayerInfoNode, "plVaultPlayerInfoNode wrapper")
+static PyType_Slot pyVaultPlayerInfoNode_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plVaultPlayerInfoNode wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyVaultPlayerInfoNode_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyVaultPlayerInfoNode_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(VaultPlayerInfoNode)
-{
-    pyVaultPlayerInfoNode_Type.tp_new = pyVaultPlayerInfoNode_new;
-    pyVaultPlayerInfoNode_Type.tp_getset = pyVaultPlayerInfoNode_GetSet;
-    pyVaultPlayerInfoNode_Type.tp_base = &pyVaultNode_Type;
-    if (PyType_CheckAndReady(&pyVaultPlayerInfoNode_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyVaultPlayerInfoNode_Type);
-    return (PyObject*)&pyVaultPlayerInfoNode_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    VaultPlayerInfoNode, "plVaultPlayerInfoNode",
+    VaultNode, "plVaultNode"
+) { }
 
 PY_PLASMA_VALUE_IFC_METHODS(VaultPlayerInfoNode, plVaultPlayerInfoNode)

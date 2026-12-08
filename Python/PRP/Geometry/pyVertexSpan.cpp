@@ -37,18 +37,13 @@ static PyGetSetDef pyVertexSpan_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(VertexSpan, plVertexSpan, "plVertexSpan wrapper")
+static PyType_Slot pyVertexSpan_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plVertexSpan wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyVertexSpan_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyVertexSpan_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(VertexSpan)
-{
-    pyVertexSpan_Type.tp_new = pyVertexSpan_new;
-    pyVertexSpan_Type.tp_getset = pyVertexSpan_GetSet;
-    pyVertexSpan_Type.tp_base = &pySpan_Type;
-    if (PyType_CheckAndReady(&pyVertexSpan_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyVertexSpan_Type);
-    return (PyObject*)&pyVertexSpan_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(VertexSpan, "plVertexSpan", Span, "plSpan") { }
 
 PY_PLASMA_IFC_METHODS(VertexSpan, plVertexSpan)

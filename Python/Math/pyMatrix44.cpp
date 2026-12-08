@@ -386,31 +386,24 @@ PY_PLASMA_NB_BINARYFUNC_DECL(Matrix44, multiply)
     return pyPlasma_convert(pyPlasma_get<hsMatrix44>(left) * pyPlasma_get<hsMatrix44>(right));
 }
 
-PY_PLASMA_TYPE(Matrix44, hsMatrix44, "hsMatrix44 wrapper")
-PY_PLASMA_TYPE_AS_NUMBER(Matrix44)
-PY_PLASMA_TYPE_AS_MAPPING(Matrix44)
+static PyType_Slot pyMatrix44_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "hsMatrix44 wrapper"),
+    PY_TYPE_SLOT(Py_tp_dealloc, pyMatrix44_dealloc),
+    PY_TYPE_SLOT(Py_tp_getset, pyMatrix44_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pyMatrix44___init__),
+    PY_TYPE_SLOT(Py_tp_methods, pyMatrix44_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyMatrix44_new),
+    PY_TYPE_SLOT(Py_mp_ass_subscript, pyMatrix44_mp_ass_subscript),
+    PY_TYPE_SLOT(Py_mp_subscript, pyMatrix44_mp_subscript),
+    PY_TYPE_SLOT(Py_nb_multiply, pyMatrix44_nb_multiply),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(Matrix44)
+PY_PLASMA_TYPE_NO_BASE(Matrix44, "hsMatrix44")
 {
-    pyMatrix44_As_Number.nb_multiply = pyMatrix44_nb_multiply;
-    pyMatrix44_As_Mapping.mp_subscript = pyMatrix44_mp_subscript;
-    pyMatrix44_As_Mapping.mp_ass_subscript = pyMatrix44_mp_ass_subscript;
-    pyMatrix44_Type.tp_dealloc = pyMatrix44_dealloc;
-    pyMatrix44_Type.tp_init = pyMatrix44___init__;
-    pyMatrix44_Type.tp_new = pyMatrix44_new;
-    pyMatrix44_Type.tp_as_number = &pyMatrix44_As_Number;
-    pyMatrix44_Type.tp_as_mapping = &pyMatrix44_As_Mapping;
-    pyMatrix44_Type.tp_methods = pyMatrix44_Methods;
-    pyMatrix44_Type.tp_getset = pyMatrix44_GetSet;
-    if (PyType_CheckAndReady(&pyMatrix44_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(Matrix44, "kRight", hsMatrix44::kRight);
     PY_TYPE_ADD_CONST(Matrix44, "kUp", hsMatrix44::kUp);
     PY_TYPE_ADD_CONST(Matrix44, "kView", hsMatrix44::kView);
-
-    Py_INCREF(&pyMatrix44_Type);
-    return (PyObject*)&pyMatrix44_Type;
 }
 
 PY_PLASMA_VALUE_IFC_METHODS(Matrix44, hsMatrix44)

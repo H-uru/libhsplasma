@@ -87,20 +87,16 @@ PyGetSetDef pyAffineParts_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(AffineParts, hsAffineParts, "Plasma 3DS Max AffineParts wrapper");
+static PyType_Slot pyAffineParts_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "Plasma 3DS Max AffineParts wrapper"),
+    PY_TYPE_SLOT(Py_tp_dealloc, pyAffineParts_dealloc),
+    PY_TYPE_SLOT(Py_tp_getset, pyAffineParts_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pyAffineParts___init__),
+    PY_TYPE_SLOT(Py_tp_methods, pyAffineParts_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyAffineParts_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(AffineParts)
-{
-    pyAffineParts_Type.tp_dealloc = pyAffineParts_dealloc;
-    pyAffineParts_Type.tp_init = pyAffineParts___init__;
-    pyAffineParts_Type.tp_new = pyAffineParts_new;
-    pyAffineParts_Type.tp_methods = pyAffineParts_Methods;
-    pyAffineParts_Type.tp_getset = pyAffineParts_GetSet;
-    if (PyType_CheckAndReady(&pyAffineParts_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyAffineParts_Type);
-    return (PyObject*)&pyAffineParts_Type;
-}
+PY_PLASMA_TYPE_NO_BASE(AffineParts, "hsAffineParts") { }
 
 PY_PLASMA_VALUE_IFC_METHODS(AffineParts, hsAffineParts)

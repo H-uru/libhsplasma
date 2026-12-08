@@ -29,25 +29,24 @@ static PyGetSetDef pyCollisionDetector_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(CollisionDetector, plCollisionDetector, "plCollisionDetector wrapper")
+static PyType_Slot pyCollisionDetector_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plCollisionDetector wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyCollisionDetector_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyCollisionDetector_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(CollisionDetector)
+PY_PLASMA_TYPE_WITH_BASE(
+    CollisionDetector, "plCollisionDetector",
+    DetectorModifier, "plDetectorModifier"
+)
 {
-    pyCollisionDetector_Type.tp_new = pyCollisionDetector_new;
-    pyCollisionDetector_Type.tp_getset = pyCollisionDetector_GetSet;
-    pyCollisionDetector_Type.tp_base = &pyDetectorModifier_Type;
-    if (PyType_CheckAndReady(&pyCollisionDetector_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(CollisionDetector, "kTypeEnter", plCollisionDetector::kTypeEnter);
     PY_TYPE_ADD_CONST(CollisionDetector, "kTypeExit", plCollisionDetector::kTypeExit);
     PY_TYPE_ADD_CONST(CollisionDetector, "kTypeAny", plCollisionDetector::kTypeAny);
     PY_TYPE_ADD_CONST(CollisionDetector, "kTypeUnEnter", plCollisionDetector::kTypeUnEnter);
     PY_TYPE_ADD_CONST(CollisionDetector, "kTypeUnExit", plCollisionDetector::kTypeUnExit);
     PY_TYPE_ADD_CONST(CollisionDetector, "kTypeBump", plCollisionDetector::kTypeBump);
-
-    Py_INCREF(&pyCollisionDetector_Type);
-    return (PyObject*)&pyCollisionDetector_Type;
 }
 
 PY_PLASMA_IFC_METHODS(CollisionDetector, plCollisionDetector)

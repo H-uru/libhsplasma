@@ -28,18 +28,16 @@ static PyGetSetDef pyGUIMultiLineEditCtrl_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(GUIMultiLineEditCtrl, pfGUIMultiLineEditCtrl, "pfGUIMultiLineEditCtrl wrapper")
+static PyType_Slot pyGUIMultiLineEditCtrl_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "pfGUIMultiLineEditCtrl wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyGUIMultiLineEditCtrl_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyGUIMultiLineEditCtrl_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(GUIMultiLineEditCtrl)
-{
-    pyGUIMultiLineEditCtrl_Type.tp_new = pyGUIMultiLineEditCtrl_new;
-    pyGUIMultiLineEditCtrl_Type.tp_getset = pyGUIMultiLineEditCtrl_GetSet;
-    pyGUIMultiLineEditCtrl_Type.tp_base = &pyGUIControlMod_Type;
-    if (PyType_CheckAndReady(&pyGUIMultiLineEditCtrl_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyGUIMultiLineEditCtrl_Type);
-    return (PyObject*)&pyGUIMultiLineEditCtrl_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    GUIMultiLineEditCtrl, "pfGUIMultiLineEditCtrl",
+    GUIControlMod, "pfGUIControlMod"
+) { }
 
 PY_PLASMA_IFC_METHODS(GUIMultiLineEditCtrl, pfGUIMultiLineEditCtrl)

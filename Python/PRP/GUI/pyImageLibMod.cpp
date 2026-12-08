@@ -72,19 +72,17 @@ static PyGetSetDef pyImageLibMod_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(ImageLibMod, pfImageLibMod, "plImageLibMod wrapper")
+static PyType_Slot pyImageLibMod_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plImageLibMod wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyImageLibMod_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyImageLibMod_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyImageLibMod_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ImageLibMod)
-{
-    pyImageLibMod_Type.tp_new = pyImageLibMod_new;
-    pyImageLibMod_Type.tp_methods = pyImageLibMod_Methods;
-    pyImageLibMod_Type.tp_getset = pyImageLibMod_GetSet;
-    pyImageLibMod_Type.tp_base = &pySingleModifier_Type;
-    if (PyType_CheckAndReady(&pyImageLibMod_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyImageLibMod_Type);
-    return (PyObject*)&pyImageLibMod_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    ImageLibMod, "pfImageLibMod",
+    SingleModifier, "plSingleModifier"
+) { }
 
 PY_PLASMA_IFC_METHODS(ImageLibMod, plImageLibMod)

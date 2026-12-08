@@ -21,18 +21,15 @@
 
 PY_PLASMA_NEW(MatrixChannelApplicator, plMatrixChannelApplicator)
 
-PY_PLASMA_TYPE(MatrixChannelApplicator, plMatrixChannelApplicator,
-               "plMatrixChannelApplicator wrapper")
+static PyType_Slot pyMatrixChannelApplicator_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plMatrixChannelApplicator wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyMatrixChannelApplicator_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(MatrixChannelApplicator)
-{
-    pyMatrixChannelApplicator_Type.tp_new = pyMatrixChannelApplicator_new;
-    pyMatrixChannelApplicator_Type.tp_base = &pyAGApplicator_Type;
-    if (PyType_CheckAndReady(&pyMatrixChannelApplicator_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyMatrixChannelApplicator_Type);
-    return (PyObject*)&pyMatrixChannelApplicator_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    MatrixChannelApplicator, "plMatrixChannelApplicator",
+    AGApplicator, "plAGApplicator"
+) { }
 
 PY_PLASMA_IFC_METHODS(MatrixChannelApplicator, plMatrixChannelApplicator)

@@ -37,21 +37,18 @@ static PyGetSetDef pyFadeParams_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(FadeParams, plFadeParams, "plFadeParams wrapper")
+static PyType_Slot pyFadeParams_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plFadeParams wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyFadeParams_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyFadeParams_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(FadeParams)
+PY_PLASMA_TYPE_NO_BASE(FadeParams, "plFadeParams")
 {
-    pyFadeParams_Type.tp_new = pyFadeParams_new;
-    pyFadeParams_Type.tp_getset = pyFadeParams_GetSet;
-    if (PyType_CheckAndReady(&pyFadeParams_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(FadeParams, "kLinear", plSound::plFadeParams::kLinear);
     PY_TYPE_ADD_CONST(FadeParams, "kLogarithmic", plSound::plFadeParams::kLogarithmic);
     PY_TYPE_ADD_CONST(FadeParams, "kExponential", plSound::plFadeParams::kExponential);
-
-    Py_INCREF(&pyFadeParams_Type);
-    return (PyObject*)&pyFadeParams_Type;
 }
 
 PY_PLASMA_IFC_METHODS(FadeParams, plSound::plFadeParams)

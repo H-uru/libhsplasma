@@ -21,17 +21,12 @@
 
 PY_PLASMA_NEW(LayerBink, plLayerBink)
 
-PY_PLASMA_TYPE(LayerBink, plLayerBink, "plLayerBink wrapper")
+static PyType_Slot pyLayerBink_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plLayerBink wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyLayerBink_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(LayerBink)
-{
-    pyLayerBink_Type.tp_new = pyLayerBink_new;
-    pyLayerBink_Type.tp_base = &pyLayerMovie_Type;
-    if (PyType_CheckAndReady(&pyLayerBink_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyLayerBink_Type);
-    return (PyObject*)&pyLayerBink_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(LayerBink, "plLayerBink", LayerMovie, "plLayerMovie") { }
 
 PY_PLASMA_IFC_METHODS(LayerBink, plLayerBink)

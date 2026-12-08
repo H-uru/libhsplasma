@@ -22,17 +22,12 @@
 
 PY_PLASMA_NEW(Audible, plAudible)
 
-PY_PLASMA_TYPE(Audible, plAudible, "plAudible wrapper")
+static PyType_Slot pyAudible_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plAudible wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyAudible_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(Audible)
-{
-    pyAudible_Type.tp_new = pyAudible_new;
-    pyAudible_Type.tp_base = &pyKeyedObject_Type;
-    if (PyType_CheckAndReady(&pyAudible_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyAudible_Type);
-    return (PyObject*)&pyAudible_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(Audible, "plAudible", KeyedObject, "hsKeyedObject") { }
 
 PY_PLASMA_IFC_METHODS(Audible, plAudible)

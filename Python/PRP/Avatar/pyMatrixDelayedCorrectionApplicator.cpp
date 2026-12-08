@@ -21,18 +21,15 @@
 
 PY_PLASMA_NEW(MatrixDelayedCorrectionApplicator, plMatrixDelayedCorrectionApplicator)
 
-PY_PLASMA_TYPE(MatrixDelayedCorrectionApplicator, plMatrixDelayedCorrectionApplicator,
-               "plMatrixDelayedCorrectionApplicator wrapper")
+static PyType_Slot pyMatrixDelayedCorrectionApplicator_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plMatrixDelayedCorrectionApplicator wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyMatrixDelayedCorrectionApplicator_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(MatrixDelayedCorrectionApplicator)
-{
-    pyMatrixDelayedCorrectionApplicator_Type.tp_new = pyMatrixDelayedCorrectionApplicator_new;
-    pyMatrixDelayedCorrectionApplicator_Type.tp_base = &pyMatrixChannelApplicator_Type;
-    if (PyType_CheckAndReady(&pyMatrixDelayedCorrectionApplicator_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyMatrixDelayedCorrectionApplicator_Type);
-    return (PyObject*)&pyMatrixDelayedCorrectionApplicator_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    MatrixDelayedCorrectionApplicator, "plMatrixDelayedCorrectionApplicator",
+    MatrixChannelApplicator, "plMatrixChannelApplicator"
+) { }
 
 PY_PLASMA_IFC_METHODS(MatrixDelayedCorrectionApplicator, plMatrixDelayedCorrectionApplicator)

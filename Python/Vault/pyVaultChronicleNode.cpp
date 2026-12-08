@@ -29,18 +29,16 @@ static PyGetSetDef pyVaultChronicleNode_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(VaultChronicleNode, plVaultChronicleNode, "plVaultChronicleNode wrapper")
+static PyType_Slot pyVaultChronicleNode_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plVaultChronicleNode wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyVaultChronicleNode_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyVaultChronicleNode_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(VaultChronicleNode)
-{
-    pyVaultChronicleNode_Type.tp_new = pyVaultChronicleNode_new;
-    pyVaultChronicleNode_Type.tp_getset = pyVaultChronicleNode_GetSet;
-    pyVaultChronicleNode_Type.tp_base = &pyVaultNode_Type;
-    if (PyType_CheckAndReady(&pyVaultChronicleNode_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyVaultChronicleNode_Type);
-    return (PyObject*)&pyVaultChronicleNode_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    VaultChronicleNode, "plVaultChronicleNode",
+    VaultNode, "plVaultNode"
+) { }
 
 PY_PLASMA_VALUE_IFC_METHODS(VaultChronicleNode, plVaultChronicleNode)

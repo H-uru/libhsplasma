@@ -113,19 +113,17 @@ static PyGetSetDef pyAGMasterMod_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(AGMasterMod, plAGMasterMod, "plAGMasterMod wrapper")
+static PyType_Slot pyAGMasterMod_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plAGMasterMod wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyAGMasterMod_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyAGMasterMod_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyAGMasterMod_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(AGMasterMod)
-{
-    pyAGMasterMod_Type.tp_new = pyAGMasterMod_new;
-    pyAGMasterMod_Type.tp_methods = pyAGMasterMod_Methods;
-    pyAGMasterMod_Type.tp_getset = pyAGMasterMod_GetSet;
-    pyAGMasterMod_Type.tp_base = &pySingleModifier_Type;
-    if (PyType_CheckAndReady(&pyAGMasterMod_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyAGMasterMod_Type);
-    return (PyObject*)&pyAGMasterMod_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    AGMasterMod, "plAGMasterMod",
+    SingleModifier, "plSingleModifier"
+) { }
 
 PY_PLASMA_IFC_METHODS(AGMasterMod, plAGMasterMod)

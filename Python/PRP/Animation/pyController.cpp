@@ -21,17 +21,12 @@
 
 PY_PLASMA_NEW_MSG(Controller, "plController is abstract")
 
-PY_PLASMA_TYPE(Controller, plController, "plController wrapper")
+static PyType_Slot pyController_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plController wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyController_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(Controller)
-{
-    pyController_Type.tp_new = pyController_new;
-    pyController_Type.tp_base = &pyCreatable_Type;
-    if (PyType_CheckAndReady(&pyController_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyController_Type);
-    return (PyObject*)&pyController_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(Controller, "plController", Creatable, "plCreatable") { }
 
 PY_PLASMA_IFC_METHODS(Controller, plController)

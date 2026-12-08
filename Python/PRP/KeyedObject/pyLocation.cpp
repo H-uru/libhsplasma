@@ -201,29 +201,26 @@ static PyGetSetDef pyLocation_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(Location, plLocation, "plLocation wrapper")
+static PyType_Slot pyLocation_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plLocation wrapper"),
+    PY_TYPE_SLOT(Py_tp_dealloc, pyLocation_dealloc),
+    PY_TYPE_SLOT(Py_tp_getset, pyLocation_GetSet),
+    PY_TYPE_SLOT(Py_tp_hash, pyLocation_hash),
+    PY_TYPE_SLOT(Py_tp_init, pyLocation___init__),
+    PY_TYPE_SLOT(Py_tp_methods, pyLocation_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyLocation_new),
+    PY_TYPE_SLOT(Py_tp_repr, pyLocation_repr),
+    PY_TYPE_SLOT(Py_tp_richcompare, pyLocation_richcompare),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(Location)
+PY_PLASMA_TYPE_NO_BASE(Location, "plLocation")
 {
-    pyLocation_Type.tp_dealloc = pyLocation_dealloc;
-    pyLocation_Type.tp_init = pyLocation___init__;
-    pyLocation_Type.tp_new = pyLocation_new;
-    pyLocation_Type.tp_repr = pyLocation_repr;
-    pyLocation_Type.tp_hash = pyLocation_hash;
-    pyLocation_Type.tp_richcompare = pyLocation_richcompare;
-    pyLocation_Type.tp_methods = pyLocation_Methods;
-    pyLocation_Type.tp_getset = pyLocation_GetSet;
-    if (PyType_CheckAndReady(&pyLocation_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(Location, "kLocalOnly", plLocation::kLocalOnly);
     PY_TYPE_ADD_CONST(Location, "kVolatile", plLocation::kVolatile);
     PY_TYPE_ADD_CONST(Location, "kReserved", plLocation::kReserved);
     PY_TYPE_ADD_CONST(Location, "kBuiltIn", plLocation::kBuiltIn);
     PY_TYPE_ADD_CONST(Location, "kItinerant", plLocation::kItinerant);
-
-    Py_INCREF(&pyLocation_Type);
-    return (PyObject*)&pyLocation_Type;
 }
 
 PY_PLASMA_VALUE_IFC_METHODS(Location, plLocation)

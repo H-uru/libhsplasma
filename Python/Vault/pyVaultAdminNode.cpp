@@ -18,17 +18,15 @@
 
 PY_PLASMA_VALUE_NEW(VaultAdminNode, plVaultAdminNode)
 
-PY_PLASMA_TYPE(VaultAdminNode, plVaultAdminNode, "plVaultAdminNode wrapper")
+static PyType_Slot pyVaultAdminNode_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plVaultAdminNode wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyVaultAdminNode_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(VaultAdminNode)
-{
-    pyVaultAdminNode_Type.tp_new = pyVaultAdminNode_new;
-    pyVaultAdminNode_Type.tp_base = &pyVaultNode_Type;
-    if (PyType_CheckAndReady(&pyVaultAdminNode_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyVaultAdminNode_Type);
-    return (PyObject*)&pyVaultAdminNode_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    VaultAdminNode, "plVaultAdminNode",
+    VaultNode, "plVaultNode"
+) { }
 
 PY_PLASMA_VALUE_IFC_METHODS(VaultAdminNode, plVaultAdminNode)

@@ -74,27 +74,24 @@ static PyGetSetDef pyGUIProgressCtrl_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(GUIProgressCtrl, pfGUIProgressCtrl, "pfGUIProgressCtrl wrapper")
+static PyType_Slot pyGUIProgressCtrl_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "pfGUIProgressCtrl wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyGUIProgressCtrl_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyGUIProgressCtrl_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyGUIProgressCtrl_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(GUIProgressCtrl)
-{
-    pyGUIProgressCtrl_Type.tp_new = pyGUIProgressCtrl_new;
-    pyGUIProgressCtrl_Type.tp_methods = pyGUIProgressCtrl_Methods;
-    pyGUIProgressCtrl_Type.tp_getset = pyGUIProgressCtrl_GetSet;
-    pyGUIProgressCtrl_Type.tp_base = &pyGUIValueCtrl_Type;
-    if (PyType_CheckAndReady(&pyGUIProgressCtrl_Type) < 0)
-        return nullptr;
-
-    /* Konstants */
+PY_PLASMA_TYPE_WITH_BASE(
+    GUIProgressCtrl, "pfGUIProgressCtrl",
+    GUIValueCtrl, "pfGUIValueCtrl"
+) {
     PY_TYPE_ADD_CONST(GUIProgressCtrl, "kReverseValues", pfGUIProgressCtrl::kReverseValues);
     PY_TYPE_ADD_CONST(GUIProgressCtrl, "kLeftRightOrientation", pfGUIProgressCtrl::kLeftRightOrientation);
     PY_TYPE_ADD_CONST(GUIProgressCtrl, "kMapToScreenRange", pfGUIProgressCtrl::kMapToScreenRange);
     PY_TYPE_ADD_CONST(GUIProgressCtrl, "kTriggerOnlyOnMouseUp", pfGUIProgressCtrl::kTriggerOnlyOnMouseUp);
     PY_TYPE_ADD_CONST(GUIProgressCtrl, "kMapToAnimationRange", pfGUIProgressCtrl::kMapToAnimationRange);
     PY_TYPE_ADD_CONST(GUIProgressCtrl, "kAnimateSound", pfGUIProgressCtrl::kAnimateSound);
-
-    Py_INCREF(&pyGUIProgressCtrl_Type);
-    return (PyObject*)&pyGUIProgressCtrl_Type;
 }
 
 PY_PLASMA_IFC_METHODS(GUIProgressCtrl, pfGUIProgressCtrl)

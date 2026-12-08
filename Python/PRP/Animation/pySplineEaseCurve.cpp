@@ -54,18 +54,16 @@ static PyGetSetDef pySplineEaseCurve_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(SplineEaseCurve, plSplineEaseCurve, "plSplineEaseCurve wrapper")
+static PyType_Slot pySplineEaseCurve_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plSplineEaseCurve wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pySplineEaseCurve_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pySplineEaseCurve_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(SplineEaseCurve)
-{
-    pySplineEaseCurve_Type.tp_new = pySplineEaseCurve_new;
-    pySplineEaseCurve_Type.tp_getset = pySplineEaseCurve_GetSet;
-    pySplineEaseCurve_Type.tp_base = &pyATCEaseCurve_Type;
-    if (PyType_CheckAndReady(&pySplineEaseCurve_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pySplineEaseCurve_Type);
-    return (PyObject*)&pySplineEaseCurve_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    SplineEaseCurve, "plSplineEaseCurve",
+    ATCEaseCurve, "plATCEaseCurve"
+) { }
 
 PY_PLASMA_IFC_METHODS(SplineEaseCurve, plSplineEaseCurve)

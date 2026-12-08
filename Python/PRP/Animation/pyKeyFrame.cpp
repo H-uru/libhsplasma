@@ -74,17 +74,17 @@ static PyGetSetDef pyKeyFrame_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(KeyFrame, hsKeyFrame, "hsKeyFrame wrapper")
+static PyType_Slot pyKeyFrame_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "hsKeyFrame wrapper"),
+    PY_TYPE_SLOT(Py_tp_dealloc, pyKeyFrame_dealloc),
+    PY_TYPE_SLOT(Py_tp_getset, pyKeyFrame_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyKeyFrame_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyKeyFrame_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(KeyFrame)
+PY_PLASMA_TYPE_NO_BASE(KeyFrame, "hsKeyFrame")
 {
-    pyKeyFrame_Type.tp_dealloc = pyKeyFrame_dealloc;
-    pyKeyFrame_Type.tp_new = pyKeyFrame_new;
-    pyKeyFrame_Type.tp_methods = pyKeyFrame_Methods;
-    pyKeyFrame_Type.tp_getset = pyKeyFrame_GetSet;
-    if (PyType_CheckAndReady(&pyKeyFrame_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(KeyFrame, "kUnknownKeyFrame", hsKeyFrame::kUnknownKeyFrame);
     PY_TYPE_ADD_CONST(KeyFrame, "kPoint3KeyFrame", hsKeyFrame::kPoint3KeyFrame);
     PY_TYPE_ADD_CONST(KeyFrame, "kBezPoint3KeyFrame", hsKeyFrame::kBezPoint3KeyFrame);
@@ -98,9 +98,6 @@ PY_PLASMA_TYPE_INIT(KeyFrame)
     PY_TYPE_ADD_CONST(KeyFrame, "k3dsMaxKeyFrame", hsKeyFrame::k3dsMaxKeyFrame);
     PY_TYPE_ADD_CONST(KeyFrame, "kMatrix33KeyFrame", hsKeyFrame::kMatrix33KeyFrame);
     PY_TYPE_ADD_CONST(KeyFrame, "kMatrix44KeyFrame", hsKeyFrame::kMatrix44KeyFrame);
-
-    Py_INCREF(&pyKeyFrame_Type);
-    return (PyObject*)&pyKeyFrame_Type;
 }
 
 PY_PLASMA_IFC_METHODS(KeyFrame, hsKeyFrame)

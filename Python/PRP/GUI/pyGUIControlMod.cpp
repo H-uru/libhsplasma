@@ -45,22 +45,18 @@ static PyGetSetDef pyGUIColorScheme_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(GUIColorScheme, pfGUIColorScheme, "pfGUIColorScheme wrapper")
+static PyType_Slot pyGUIColorScheme_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "pfGUIColorScheme wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyGUIColorScheme_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyGUIColorScheme_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(GUIColorScheme)
+PY_PLASMA_TYPE_NO_BASE(GUIColorScheme, "pfGUIColorScheme")
 {
-    pyGUIColorScheme_Type.tp_new = pyGUIColorScheme_new;
-    pyGUIColorScheme_Type.tp_getset = pyGUIColorScheme_GetSet;
-    if (PyType_CheckAndReady(&pyGUIColorScheme_Type) < 0)
-        return nullptr;
-
-    /* Konstants */
     PY_TYPE_ADD_CONST(GUIColorScheme, "kFontBold", pfGUIColorScheme::kFontBold);
     PY_TYPE_ADD_CONST(GUIColorScheme, "kFontItalic", pfGUIColorScheme::kFontItalic);
     PY_TYPE_ADD_CONST(GUIColorScheme, "kFontShadowed", pfGUIColorScheme::kFontShadowed);
-
-    Py_INCREF(&pyGUIColorScheme_Type);
-    return (PyObject*)&pyGUIColorScheme_Type;
 }
 
 PY_PLASMA_IFC_METHODS(GUIColorScheme, pfGUIColorScheme)
@@ -125,18 +121,18 @@ static PyGetSetDef pyGUIControlMod_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(GUIControlMod, pfGUIControlMod, "pfGUIControlMod wrapper")
+static PyType_Slot pyGUIControlMod_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "pfGUIControlMod wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyGUIControlMod_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyGUIControlMod_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyGUIControlMod_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(GUIControlMod)
-{
-    pyGUIControlMod_Type.tp_new = pyGUIControlMod_new;
-    pyGUIControlMod_Type.tp_methods = pyGUIControlMod_Methods;
-    pyGUIControlMod_Type.tp_getset = pyGUIControlMod_GetSet;
-    pyGUIControlMod_Type.tp_base = &pySingleModifier_Type;
-    if (PyType_CheckAndReady(&pyGUIControlMod_Type) < 0)
-        return nullptr;
-
-    /* Konstants */
+PY_PLASMA_TYPE_WITH_BASE(
+    GUIControlMod, "pfGUIControlMod",
+    SingleModifier, "plSingleModifier"
+) {
     PY_TYPE_ADD_CONST(GUIControlMod, "kWantsInterest", pfGUIControlMod::kWantsInterest);
     PY_TYPE_ADD_CONST(GUIControlMod, "kInheritProcFromDlg", pfGUIControlMod::kInheritProcFromDlg);
     PY_TYPE_ADD_CONST(GUIControlMod, "kIntangible", pfGUIControlMod::kIntangible);
@@ -145,9 +141,6 @@ PY_PLASMA_TYPE_INIT(GUIControlMod)
     PY_TYPE_ADD_CONST(GUIControlMod, "kTakesSpecialKeys", pfGUIControlMod::kTakesSpecialKeys);
     PY_TYPE_ADD_CONST(GUIControlMod, "kHasProxy", pfGUIControlMod::kHasProxy);
     PY_TYPE_ADD_CONST(GUIControlMod, "kBetterHitTesting", pfGUIControlMod::kBetterHitTesting);
-
-    Py_INCREF(&pyGUIControlMod_Type);
-    return (PyObject*)&pyGUIControlMod_Type;
 }
 
 PY_PLASMA_IFC_METHODS(GUIControlMod, pfGUIControlMod)

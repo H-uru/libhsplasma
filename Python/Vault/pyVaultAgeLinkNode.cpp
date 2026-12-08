@@ -49,18 +49,16 @@ static PyGetSetDef pyVaultAgeLinkNode_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(VaultAgeLinkNode, plVaultAgeLinkNode, "plVaultAgeLinkNode wrapper")
+static PyType_Slot pyVaultAgeLinkNode_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plVaultAgeLinkNode wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyVaultAgeLinkNode_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyVaultAgeLinkNode_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(VaultAgeLinkNode)
-{
-    pyVaultAgeLinkNode_Type.tp_new = pyVaultAgeLinkNode_new;
-    pyVaultAgeLinkNode_Type.tp_getset = pyVaultAgeLinkNode_GetSet;
-    pyVaultAgeLinkNode_Type.tp_base = &pyVaultNode_Type;
-    if (PyType_CheckAndReady(&pyVaultAgeLinkNode_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyVaultAgeLinkNode_Type);
-    return (PyObject*)&pyVaultAgeLinkNode_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    VaultAgeLinkNode, "plVaultAgeLinkNode",
+    VaultNode, "plVaultNode"
+) { }
 
 PY_PLASMA_VALUE_IFC_METHODS(VaultAgeLinkNode, plVaultAgeLinkNode)

@@ -31,23 +31,20 @@ static PyGetSetDef pyDISpanIndex_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(DISpanIndex, plDISpanIndex, "plDISpanIndex wrapper")
+static PyType_Slot pyDISpanIndex_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plDISpanIndex wrapper"),
+    PY_TYPE_SLOT(Py_tp_dealloc, pyDISpanIndex_dealloc),
+    PY_TYPE_SLOT(Py_tp_getset, pyDISpanIndex_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pyDISpanIndex___init__),
+    PY_TYPE_SLOT(Py_tp_new, pyDISpanIndex_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(DISpanIndex)
+PY_PLASMA_TYPE_NO_BASE(DISpanIndex, "plDISpanIndex")
 {
-    pyDISpanIndex_Type.tp_dealloc = pyDISpanIndex_dealloc;
-    pyDISpanIndex_Type.tp_init = pyDISpanIndex___init__;
-    pyDISpanIndex_Type.tp_new = pyDISpanIndex_new;
-    pyDISpanIndex_Type.tp_getset = pyDISpanIndex_GetSet;
-    if (PyType_CheckAndReady(&pyDISpanIndex_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(DISpanIndex, "kNone", plDISpanIndex::kNone);
     PY_TYPE_ADD_CONST(DISpanIndex, "kMatrixOnly", plDISpanIndex::kMatrixOnly);
     PY_TYPE_ADD_CONST(DISpanIndex, "kDontTransformSpans", plDISpanIndex::kDontTransformSpans);
-
-    Py_INCREF(&pyDISpanIndex_Type);
-    return (PyObject*)&pyDISpanIndex_Type;
 }
 
 PY_PLASMA_VALUE_IFC_METHODS(DISpanIndex, plDISpanIndex)

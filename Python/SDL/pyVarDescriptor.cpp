@@ -78,20 +78,19 @@ static PyGetSetDef pyVarDescriptor_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(VarDescriptor, plVarDescriptor, "plVarDescriptor wrapper")
+static PyType_Slot pyVarDescriptor_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plVarDescriptor wrapper"),
+    PY_TYPE_SLOT(Py_tp_dealloc, pyVarDescriptor_dealloc),
+    PY_TYPE_SLOT(Py_tp_getset, pyVarDescriptor_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pyVarDescriptor___init__),
+    PY_TYPE_SLOT(Py_tp_new, pyVarDescriptor_new),
+    PY_TYPE_SLOT(Py_tp_repr, pyVarDescriptor_repr),
+    PY_TYPE_SLOT(Py_tp_str, pyVarDescriptor_str),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(VarDescriptor)
+PY_PLASMA_TYPE_NO_BASE(VarDescriptor, "plVarDescriptor")
 {
-    pyVarDescriptor_Type.tp_dealloc = pyVarDescriptor_dealloc;
-    pyVarDescriptor_Type.tp_init = pyVarDescriptor___init__;
-    pyVarDescriptor_Type.tp_new = pyVarDescriptor_new;
-    pyVarDescriptor_Type.tp_repr = pyVarDescriptor_repr;
-    pyVarDescriptor_Type.tp_str = pyVarDescriptor_str;
-    pyVarDescriptor_Type.tp_getset = pyVarDescriptor_GetSet;
-    if (PyType_CheckAndReady(&pyVarDescriptor_Type) < 0)
-        return nullptr;
-
-    /* Konstants */
     PY_TYPE_ADD_CONST(VarDescriptor, "kNone", plVarDescriptor::kNone);
     PY_TYPE_ADD_CONST(VarDescriptor, "kInt", plVarDescriptor::kInt);
     PY_TYPE_ADD_CONST(VarDescriptor, "kFloat", plVarDescriptor::kFloat);
@@ -118,9 +117,6 @@ PY_PLASMA_TYPE_INIT(VarDescriptor)
     PY_TYPE_ADD_CONST(VarDescriptor, "kBuffer", plVarDescriptor::kBuffer);
     PY_TYPE_ADD_CONST(VarDescriptor, "kAgeTimeElapsed", plVarDescriptor::kAgeTimeElapsed);
     PY_TYPE_ADD_CONST(VarDescriptor, "kGameTimeElapsed", plVarDescriptor::kGameTimeElapsed);
-
-    Py_INCREF(&pyVarDescriptor_Type);
-    return (PyObject*)& pyVarDescriptor_Type;
 }
 
 PY_PLASMA_IFC_METHODS(VarDescriptor, plVarDescriptor)

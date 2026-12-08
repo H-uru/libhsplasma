@@ -77,20 +77,16 @@ static PyGetSetDef pyBounds_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(Bounds, hsBounds, "hsBounds wrapper")
+static PyType_Slot pyBounds_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "hsBounds wrapper"),
+    PY_TYPE_SLOT(Py_tp_dealloc, pyBounds_dealloc),
+    PY_TYPE_SLOT(Py_tp_getset, pyBounds_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pyBounds___init__),
+    PY_TYPE_SLOT(Py_tp_methods, pyBounds_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyBounds_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(Bounds)
-{
-    pyBounds_Type.tp_dealloc = pyBounds_dealloc;
-    pyBounds_Type.tp_init = pyBounds___init__;
-    pyBounds_Type.tp_new = pyBounds_new;
-    pyBounds_Type.tp_methods = pyBounds_Methods;
-    pyBounds_Type.tp_getset = pyBounds_GetSet;
-    if (PyType_CheckAndReady(&pyBounds_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyBounds_Type);
-    return (PyObject*)&pyBounds_Type;
-}
+PY_PLASMA_TYPE_NO_BASE(Bounds, "hsBounds") { }
 
 PY_PLASMA_VALUE_IFC_METHODS(Bounds, hsBounds)

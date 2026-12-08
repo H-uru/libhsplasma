@@ -21,17 +21,15 @@
 
 PY_PLASMA_NEW(OmniApplicator, plOmniApplicator)
 
-PY_PLASMA_TYPE(OmniApplicator, plOmniApplicator, "plOmniApplicator wrapper")
+static PyType_Slot pyOmniApplicator_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plOmniApplicator wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyOmniApplicator_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(OmniApplicator)
-{
-    pyOmniApplicator_Type.tp_new = pyOmniApplicator_new;
-    pyOmniApplicator_Type.tp_base = &pyAGApplicator_Type;
-    if (PyType_CheckAndReady(&pyOmniApplicator_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyOmniApplicator_Type);
-    return (PyObject*)&pyOmniApplicator_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    OmniApplicator, "plOmniApplicator",
+    AGApplicator, "plAGApplicator"
+) { }
 
 PY_PLASMA_IFC_METHODS(OmniApplicator, plOmniApplicator)

@@ -37,18 +37,16 @@ static PyGetSetDef pyEventCallbackMsg_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(EventCallbackMsg, plEventCallbackMsg, "plEventCallbackMsg wrapper")
+static PyType_Slot pyEventCallbackMsg_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plEventCallbackMsg wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyEventCallbackMsg_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyEventCallbackMsg_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(EventCallbackMsg)
-{
-    pyEventCallbackMsg_Type.tp_new = pyEventCallbackMsg_new;
-    pyEventCallbackMsg_Type.tp_getset = pyEventCallbackMsg_GetSet;
-    pyEventCallbackMsg_Type.tp_base = &pyMessage_Type;
-    if (PyType_CheckAndReady(&pyEventCallbackMsg_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyEventCallbackMsg_Type);
-    return (PyObject*)&pyEventCallbackMsg_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    EventCallbackMsg, "plEventCallbackMsg",
+    Message, "plMessage"
+) { }
 
 PY_PLASMA_IFC_METHODS(EventCallbackMsg, plEventCallbackMsg)

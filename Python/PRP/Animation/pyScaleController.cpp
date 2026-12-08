@@ -29,20 +29,19 @@ static PyGetSetDef pyScaleController_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(ScaleController, plScaleController, "plScaleController wrapper")
+static PyType_Slot pyScaleController_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plScaleController wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyScaleController_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyScaleController_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ScaleController)
+PY_PLASMA_TYPE_WITH_BASE(
+    ScaleController, "plScaleController",
+    Controller, "plController"
+)
 {
-    pyScaleController_Type.tp_new = pyScaleController_new;
-    pyScaleController_Type.tp_getset = pyScaleController_GetSet;
-    pyScaleController_Type.tp_base = &pyController_Type;
-    if (PyType_CheckAndReady(&pyScaleController_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(ScaleController, "kSimple", plScaleController::kSimple);
-
-    Py_INCREF(&pyScaleController_Type);
-    return (PyObject*)&pyScaleController_Type;
 }
 
 PY_PLASMA_IFC_METHODS(ScaleController, plScaleController)

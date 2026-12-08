@@ -21,18 +21,15 @@
 
 PY_PLASMA_NEW(QuatChannelApplicator, plQuatChannelApplicator)
 
-PY_PLASMA_TYPE(QuatChannelApplicator, plQuatChannelApplicator,
-               "plQuatChannelApplicator wrapper")
+static PyType_Slot pyQuatChannelApplicator_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plQuatChannelApplicator wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyQuatChannelApplicator_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(QuatChannelApplicator)
-{
-    pyQuatChannelApplicator_Type.tp_new = pyQuatChannelApplicator_new;
-    pyQuatChannelApplicator_Type.tp_base = &pyAGApplicator_Type;
-    if (PyType_CheckAndReady(&pyQuatChannelApplicator_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyQuatChannelApplicator_Type);
-    return (PyObject*)&pyQuatChannelApplicator_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    QuatChannelApplicator, "plQuatChannelApplicator",
+    AGApplicator, "plAGApplicator"
+) { }
 
 PY_PLASMA_IFC_METHODS(QuatChannelApplicator, plQuatChannelApplicator)

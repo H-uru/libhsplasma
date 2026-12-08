@@ -65,17 +65,16 @@ static PyGetSetDef pySynchedObject_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(SynchedObject, plSynchedObject, "plSynchedObject wrapper")
+static PyType_Slot pySynchedObject_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plSynchedObject wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pySynchedObject_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pySynchedObject_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pySynchedObject_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(SynchedObject)
+PY_PLASMA_TYPE_WITH_BASE(SynchedObject, "plSynchedObject", KeyedObject, "hsKeyedObject")
 {
-    pySynchedObject_Type.tp_new = pySynchedObject_new;
-    pySynchedObject_Type.tp_methods = pySynchedObject_Methods;
-    pySynchedObject_Type.tp_getset = pySynchedObject_GetSet;
-    pySynchedObject_Type.tp_base = &pyKeyedObject_Type;
-    if (PyType_CheckAndReady(&pySynchedObject_Type) < 0)
-        return nullptr;
-
     /* Flags */
     PY_TYPE_ADD_CONST(SynchedObject, "kDontDirty",
                       plSynchedObject::kDontDirty);
@@ -113,9 +112,6 @@ PY_PLASMA_TYPE_INIT(SynchedObject)
                       plSynchedObject::kNewState);
     PY_TYPE_ADD_CONST(SynchedObject, "kIsAvatarState",
                       plSynchedObject::kIsAvatarState);
-
-    Py_INCREF(&pySynchedObject_Type);
-    return (PyObject*)&pySynchedObject_Type;
 }
 
 PY_PLASMA_IFC_METHODS(SynchedObject, plSynchedObject)

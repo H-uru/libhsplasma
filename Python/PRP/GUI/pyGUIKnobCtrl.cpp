@@ -79,26 +79,23 @@ static PyGetSetDef pyGUIKnobCtrl_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(GUIKnobCtrl, pfGUIKnobCtrl, "pfGUIKnobCtrl wrapper")
+static PyType_Slot pyGUIKnobCtrl_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "pfGUIKnobCtrl wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyGUIKnobCtrl_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyGUIKnobCtrl_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyGUIKnobCtrl_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(GUIKnobCtrl)
-{
-    pyGUIKnobCtrl_Type.tp_new = pyGUIKnobCtrl_new;
-    pyGUIKnobCtrl_Type.tp_methods = pyGUIKnobCtrl_Methods;
-    pyGUIKnobCtrl_Type.tp_getset = pyGUIKnobCtrl_GetSet;
-    pyGUIKnobCtrl_Type.tp_base = &pyGUIValueCtrl_Type;
-    if (PyType_CheckAndReady(&pyGUIKnobCtrl_Type) < 0)
-        return nullptr;
-
-    /* Konstants */
+PY_PLASMA_TYPE_WITH_BASE(
+    GUIKnobCtrl, "pfGUIKnobCtrl",
+    GUIValueCtrl, "pfGUIValueCtrl"
+) {
     PY_TYPE_ADD_CONST(GUIKnobCtrl, "kReverseValues", pfGUIKnobCtrl::kReverseValues);
     PY_TYPE_ADD_CONST(GUIKnobCtrl, "kLeftRightOrientation", pfGUIKnobCtrl::kLeftRightOrientation);
     PY_TYPE_ADD_CONST(GUIKnobCtrl, "kMapToScreenRange", pfGUIKnobCtrl::kMapToScreenRange);
     PY_TYPE_ADD_CONST(GUIKnobCtrl, "kTriggerOnlyOnMouseUp", pfGUIKnobCtrl::kTriggerOnlyOnMouseUp);
     PY_TYPE_ADD_CONST(GUIKnobCtrl, "kMapToAnimationRange", pfGUIKnobCtrl::kMapToAnimationRange);
-
-    Py_INCREF(&pyGUIKnobCtrl_Type);
-    return (PyObject*)&pyGUIKnobCtrl_Type;
 }
 
 PY_PLASMA_IFC_METHODS(GUIKnobCtrl, pfGUIKnobCtrl)

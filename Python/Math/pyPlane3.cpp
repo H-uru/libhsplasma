@@ -111,21 +111,17 @@ PyGetSetDef pyPlane3_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(Plane3, hsPlane3, "hsPlane3 wrapper")
+static PyType_Slot pyPlane3_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "hsPlane3 wrapper"),
+    PY_TYPE_SLOT(Py_tp_dealloc, pyPlane3_dealloc),
+    PY_TYPE_SLOT(Py_tp_getset, pyPlane3_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pyPlane3___init__),
+    PY_TYPE_SLOT(Py_tp_methods, pyPlane3_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyPlane3_new),
+    PY_TYPE_SLOT(Py_tp_repr, pyPlane3_repr),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(Plane3)
-{
-    pyPlane3_Type.tp_dealloc = pyPlane3_dealloc;
-    pyPlane3_Type.tp_init = pyPlane3___init__;
-    pyPlane3_Type.tp_new = pyPlane3_new;
-    pyPlane3_Type.tp_repr = pyPlane3_repr;
-    pyPlane3_Type.tp_methods = pyPlane3_Methods;
-    pyPlane3_Type.tp_getset = pyPlane3_GetSet;
-    if (PyType_CheckAndReady(&pyPlane3_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyPlane3_Type);
-    return (PyObject*)&pyPlane3_Type;
-}
+PY_PLASMA_TYPE_NO_BASE(Plane3, "hsPlane3") { }
 
 PY_PLASMA_VALUE_IFC_METHODS(Plane3, hsPlane3)

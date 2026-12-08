@@ -22,18 +22,16 @@
 PY_PLASMA_EMPTY_INIT(EaseController)
 PY_PLASMA_NEW(EaseController, plEaseController)
 
-PY_PLASMA_TYPE(EaseController, plEaseController, "plEaseController wrapper")
+static PyType_Slot pyEaseController_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plEaseController wrapper"),
+    PY_TYPE_SLOT(Py_tp_init, pyEaseController___init__),
+    PY_TYPE_SLOT(Py_tp_new, pyEaseController_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(EaseController)
-{
-    pyEaseController_Type.tp_init = pyEaseController___init__;
-    pyEaseController_Type.tp_new = pyEaseController_new;
-    pyEaseController_Type.tp_base = &pyLeafController_Type;
-    if (PyType_CheckAndReady(&pyEaseController_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyEaseController_Type);
-    return (PyObject*)&pyEaseController_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    EaseController, "plEaseController",
+    LeafController, "plLeafController"
+) { }
 
 PY_PLASMA_IFC_METHODS(EaseController, plEaseController)

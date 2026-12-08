@@ -39,23 +39,21 @@ static PyGetSetDef pyAvLadderMod_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(AvLadderMod, plAvLadderMod, "plAvLadderMod wrapper")
+static PyType_Slot pyAvLadderMod_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plAvLadderMod wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyAvLadderMod_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyAvLadderMod_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(AvLadderMod)
+PY_PLASMA_TYPE_WITH_BASE(
+    AvLadderMod, "plAvLadderMod",
+    SingleModifier, "plSingleModifier"
+)
 {
-    pyAvLadderMod_Type.tp_new = pyAvLadderMod_new;
-    pyAvLadderMod_Type.tp_getset = pyAvLadderMod_GetSet;
-    pyAvLadderMod_Type.tp_base = &pySingleModifier_Type;
-    if (PyType_CheckAndReady(&pyAvLadderMod_Type) < 0)
-        return nullptr;
-
-    /* Konstants */
     PY_TYPE_ADD_CONST(AvLadderMod, "kBig", plAvLadderMod::kBig);
     PY_TYPE_ADD_CONST(AvLadderMod, "kFourFeet", plAvLadderMod::kFourFeet);
     PY_TYPE_ADD_CONST(AvLadderMod, "kTwoFeet", plAvLadderMod::kTwoFeet);
-
-    Py_INCREF(&pyAvLadderMod_Type);
-    return (PyObject*)&pyAvLadderMod_Type;
 }
 
 PY_PLASMA_IFC_METHODS(AvLadderMod, plAvLadderMod)
@@ -83,18 +81,16 @@ static PyGetSetDef pyLadderModifier_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(LadderModifier, plLadderModifier, "plLadderModifier wrapper")
+static PyType_Slot pyLadderModifier_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plLadderModifier wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyLadderModifier_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyLadderModifier_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(LadderModifier)
-{
-    pyLadderModifier_Type.tp_new = pyLadderModifier_new;
-    pyLadderModifier_Type.tp_getset = pyLadderModifier_GetSet;
-    pyLadderModifier_Type.tp_base = &pySingleModifier_Type;
-    if (PyType_CheckAndReady(&pyLadderModifier_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyLadderModifier_Type);
-    return (PyObject*)&pyLadderModifier_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    LadderModifier, "plLadderModifier",
+    SingleModifier, "plSingleModifier"
+) { }
 
 PY_PLASMA_IFC_METHODS(LadderModifier, plLadderModifier)

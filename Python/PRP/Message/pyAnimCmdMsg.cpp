@@ -71,17 +71,18 @@ static PyMethodDef pyAnimCmdMsg_Methods[] = {
     PY_METHOD_TERMINATOR
 };
 
-PY_PLASMA_TYPE(AnimCmdMsg, plAnimCmdMsg, "plAnimCmdMsg wrapper")
+static PyType_Slot pyAnimCmdMsg_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plAnimCmdMsg wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyAnimCmdMsg_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyAnimCmdMsg_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyAnimCmdMsg_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(AnimCmdMsg)
-{
-    pyAnimCmdMsg_Type.tp_new = pyAnimCmdMsg_new;
-    pyAnimCmdMsg_Type.tp_methods = pyAnimCmdMsg_Methods;
-    pyAnimCmdMsg_Type.tp_getset = pyAnimCmdMsg_GetSet;
-    pyAnimCmdMsg_Type.tp_base = &pyMessageWithCallbacks_Type;
-    if (PyType_CheckAndReady(&pyAnimCmdMsg_Type) < 0)
-        return nullptr;
-
+PY_PLASMA_TYPE_WITH_BASE(
+    AnimCmdMsg, "plAnimCmdMsg",
+    MessageWithCallbacks, "plMessageWithCallbacks"
+) {
     PY_TYPE_ADD_CONST(AnimCmdMsg, "kContinue", plAnimCmdMsg::kContinue);
     PY_TYPE_ADD_CONST(AnimCmdMsg, "kStop", plAnimCmdMsg::kStop);
     PY_TYPE_ADD_CONST(AnimCmdMsg, "kSetLooping", plAnimCmdMsg::kSetLooping);
@@ -110,10 +111,6 @@ PY_PLASMA_TYPE_INIT(AnimCmdMsg)
     PY_TYPE_ADD_CONST(AnimCmdMsg, "kFastForward", plAnimCmdMsg::kFastForward);
     PY_TYPE_ADD_CONST(AnimCmdMsg, "kGoToPercent", plAnimCmdMsg::kGoToPercent);
     PY_TYPE_ADD_CONST(AnimCmdMsg, "kNumCmds", plAnimCmdMsg::kNumCmds);
-
-
-    Py_INCREF(&pyAnimCmdMsg_Type);
-    return (PyObject*)&pyAnimCmdMsg_Type;
 }
 
 PY_PLASMA_IFC_METHODS(AnimCmdMsg, plAnimCmdMsg)

@@ -21,36 +21,31 @@
 
 /* pyParticleEffect */
 PY_PLASMA_NEW(ParticleEffect, plParticleEffect)
-PY_PLASMA_TYPE(ParticleEffect, plParticleEffect, "plParticleEffect wrapper")
+static PyType_Slot pyParticleEffect_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plParticleEffect wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyParticleEffect_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ParticleEffect)
-{
-    pyParticleEffect_Type.tp_new = pyParticleEffect_new;
-    pyParticleEffect_Type.tp_base = &pyKeyedObject_Type;
-    if (PyType_CheckAndReady(&pyParticleEffect_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyParticleEffect_Type);
-    return (PyObject*)&pyParticleEffect_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    ParticleEffect, "plParticleEffect",
+    KeyedObject, "hsKeyedObject"
+) { }
 
 PY_PLASMA_IFC_METHODS(ParticleEffect, plParticleEffect)
 
 
 /* pyParticleFollowSystemEffect */
 PY_PLASMA_NEW(ParticleFollowSystemEffect, plParticleFollowSystemEffect)
-PY_PLASMA_TYPE(ParticleFollowSystemEffect, plParticleFollowSystemEffect,
-               "plParticleFollowSystemEffect wrapper")
+static PyType_Slot pyParticleFollowSystemEffect_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plParticleFollowSystemEffect wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyParticleFollowSystemEffect_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ParticleFollowSystemEffect)
-{
-    pyParticleFollowSystemEffect_Type.tp_new = pyParticleFollowSystemEffect_new;
-    pyParticleFollowSystemEffect_Type.tp_base = &pyParticleEffect_Type;
-    if (PyType_CheckAndReady(&pyParticleFollowSystemEffect_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyParticleFollowSystemEffect_Type);
-    return (PyObject*)&pyParticleFollowSystemEffect_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    ParticleFollowSystemEffect, "plParticleFollowSystemEffect",
+    ParticleEffect, "plParticleEffect"
+) { }
 
 PY_PLASMA_IFC_METHODS(ParticleFollowSystemEffect, plParticleFollowSystemEffect)

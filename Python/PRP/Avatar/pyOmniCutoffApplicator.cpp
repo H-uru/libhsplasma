@@ -21,18 +21,15 @@
 
 PY_PLASMA_NEW(OmniCutoffApplicator, plOmniCutoffApplicator)
 
-PY_PLASMA_TYPE(OmniCutoffApplicator, plOmniCutoffApplicator,
-               "plOmniCutoffApplicator wrapper")
+static PyType_Slot pyOmniCutoffApplicator_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plOmniCutoffApplicator wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyOmniCutoffApplicator_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(OmniCutoffApplicator)
-{
-    pyOmniCutoffApplicator_Type.tp_new = pyOmniCutoffApplicator_new;
-    pyOmniCutoffApplicator_Type.tp_base = &pyAGApplicator_Type;
-    if (PyType_CheckAndReady(&pyOmniCutoffApplicator_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyOmniCutoffApplicator_Type);
-    return (PyObject*)&pyOmniCutoffApplicator_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    OmniCutoffApplicator, "plOmniCutoffApplicator",
+    AGApplicator, "plAGApplicator"
+) { }
 
 PY_PLASMA_IFC_METHODS(OmniCutoffApplicator, plOmniCutoffApplicator)

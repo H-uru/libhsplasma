@@ -22,18 +22,16 @@
 PY_PLASMA_EMPTY_INIT(Point3Controller)
 PY_PLASMA_NEW(Point3Controller, plPoint3Controller)
 
-PY_PLASMA_TYPE(Point3Controller, plPoint3Controller, "plPoint3Controller wrapper")
+static PyType_Slot pyPoint3Controller_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plPoint3Controller wrapper"),
+    PY_TYPE_SLOT(Py_tp_init, pyPoint3Controller___init__),
+    PY_TYPE_SLOT(Py_tp_new, pyPoint3Controller_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(Point3Controller)
-{
-    pyPoint3Controller_Type.tp_init = pyPoint3Controller___init__;
-    pyPoint3Controller_Type.tp_new = pyPoint3Controller_new;
-    pyPoint3Controller_Type.tp_base = &pyLeafController_Type;
-    if (PyType_CheckAndReady(&pyPoint3Controller_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyPoint3Controller_Type);
-    return (PyObject*)&pyPoint3Controller_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    Point3Controller, "plPoint3Controller",
+    LeafController, "plLeafController"
+) { }
 
 PY_PLASMA_IFC_METHODS(Point3Controller, plPoint3Controller)

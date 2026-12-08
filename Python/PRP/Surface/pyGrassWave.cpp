@@ -34,17 +34,13 @@ static PyGetSetDef pyGrassWave_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(GrassWave, plGrassWave, "plGrassWave wrapper")
+static PyType_Slot pyGrassWave_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plGrassWave wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyGrassWave_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyGrassWave_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(GrassWave)
-{
-    pyGrassWave_Type.tp_new = pyGrassWave_new;
-    pyGrassWave_Type.tp_getset = pyGrassWave_GetSet;
-    if (PyType_CheckAndReady(&pyGrassWave_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyGrassWave_Type);
-    return (PyObject*)&pyGrassWave_Type;
-}
+PY_PLASMA_TYPE_NO_BASE(GrassWave, "plGrassWave") { }
 
 PY_PLASMA_IFC_METHODS(GrassWave, plGrassWave)

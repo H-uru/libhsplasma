@@ -21,17 +21,12 @@
 
 PY_PLASMA_NEW(SimulationMsg, plSimulationMsg)
 
-PY_PLASMA_TYPE(SimulationMsg, plSimulationMsg, "plSimulationMsg wrapper")
+static PyType_Slot pySimulationMsg_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plSimulationMsg wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pySimulationMsg_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(SimulationMsg)
-{
-    pySimulationMsg_Type.tp_new = pySimulationMsg_new;
-    pySimulationMsg_Type.tp_base = &pyMessage_Type;
-    if (PyType_CheckAndReady(&pySimulationMsg_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pySimulationMsg_Type);
-    return (PyObject*)&pySimulationMsg_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(SimulationMsg, "plSimulationMsg", Message, "plMessage") { }
 
 PY_PLASMA_IFC_METHODS(SimulationMsg, plSimulationMsg)

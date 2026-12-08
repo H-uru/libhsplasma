@@ -29,18 +29,14 @@ static PyGetSetDef pyLayerAnimation_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(LayerAnimation, plLayerAnimation, "plLayerAnimation wrapper")
+static PyType_Slot pyLayerAnimation_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plLayerAnimation wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyLayerAnimation_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyLayerAnimation_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(LayerAnimation)
-{
-    pyLayerAnimation_Type.tp_new = pyLayerAnimation_new;
-    pyLayerAnimation_Type.tp_getset = pyLayerAnimation_GetSet;
-    pyLayerAnimation_Type.tp_base = &pyLayerAnimationBase_Type;
-    if (PyType_CheckAndReady(&pyLayerAnimation_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyLayerAnimation_Type);
-    return (PyObject*)&pyLayerAnimation_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(LayerAnimation, "plLayerAnimation",
+                         LayerAnimationBase, "plLayerAnimationBase") { }
 
 PY_PLASMA_IFC_METHODS(LayerAnimation, plLayerAnimation)

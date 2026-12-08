@@ -28,18 +28,13 @@ static PyGetSetDef pyAGChannel_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(AGChannel, plAGChannel, "plAGChannel wrapper")
+static PyType_Slot pyAGChannel_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plAGChannel wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyAGChannel_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyAGChannel_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(AGChannel)
-{
-    pyAGChannel_Type.tp_new = pyAGChannel_new;
-    pyAGChannel_Type.tp_getset = pyAGChannel_GetSet;
-    pyAGChannel_Type.tp_base = &pyCreatable_Type;
-    if (PyType_CheckAndReady(&pyAGChannel_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyAGChannel_Type);
-    return (PyObject*)&pyAGChannel_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(AGChannel, "plAGChannel", Creatable, "plCreatable") { }
 
 PY_PLASMA_IFC_METHODS(AGChannel, plAGChannel)

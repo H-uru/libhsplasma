@@ -59,19 +59,14 @@ static PyGetSetDef pyScaleKey_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(ScaleKey, hsScaleKey, "hsScaleKey wrapper")
+static PyType_Slot pyScaleKey_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "hsScaleKey wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyScaleKey_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pyScaleKey___init__),
+    PY_TYPE_SLOT(Py_tp_new, pyScaleKey_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ScaleKey)
-{
-    pyScaleKey_Type.tp_init = pyScaleKey___init__;
-    pyScaleKey_Type.tp_new = pyScaleKey_new;
-    pyScaleKey_Type.tp_getset = pyScaleKey_GetSet;
-    pyScaleKey_Type.tp_base = &pyKeyFrame_Type;
-    if (PyType_CheckAndReady(&pyScaleKey_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyScaleKey_Type);
-    return (PyObject*)&pyScaleKey_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(ScaleKey, "hsScaleKey", KeyFrame, "hsKeyFrame") { }
 
 PY_PLASMA_IFC_METHODS(ScaleKey, hsScaleKey)

@@ -195,19 +195,14 @@ static PyGetSetDef pyDynaDecalMgr_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(DynaDecalMgr, plDynaDecalMgr, "plDynaDecalMgr wrapper")
+static PyType_Slot pyDynaDecalMgr_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plDynaDecalMgr wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyDynaDecalMgr_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyDynaDecalMgr_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyDynaDecalMgr_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(DynaDecalMgr)
-{
-    pyDynaDecalMgr_Type.tp_new = pyDynaDecalMgr_new;
-    pyDynaDecalMgr_Type.tp_methods = pyDynaDecalMgr_Methods;
-    pyDynaDecalMgr_Type.tp_getset = pyDynaDecalMgr_GetSet;
-    pyDynaDecalMgr_Type.tp_base = &pySynchedObject_Type;
-    if (PyType_CheckAndReady(&pyDynaDecalMgr_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyDynaDecalMgr_Type);
-    return (PyObject*)&pyDynaDecalMgr_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(DynaDecalMgr, "plDynaDecalMgr", SynchedObject, "plSynchedObject") { }
 
 PY_PLASMA_IFC_METHODS(DynaDecalMgr, plDynaDecalMgr)

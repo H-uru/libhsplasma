@@ -39,18 +39,13 @@ static PyGetSetDef pyGrassShaderMod_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(GrassShaderMod, plGrassShaderMod, "plGrassShaderMod wrapper")
+static PyType_Slot pyGrassShaderMod_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plGrassShaderMod wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyGrassShaderMod_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyGrassShaderMod_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(GrassShaderMod)
-{
-    pyGrassShaderMod_Type.tp_new = pyGrassShaderMod_new;
-    pyGrassShaderMod_Type.tp_getset = pyGrassShaderMod_GetSet;
-    pyGrassShaderMod_Type.tp_base = &pyModifier_Type;
-    if (PyType_CheckAndReady(&pyGrassShaderMod_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyGrassShaderMod_Type);
-    return (PyObject*)&pyGrassShaderMod_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(GrassShaderMod, "plGrassShaderMod", Modifier, "plModifier") { }
 
 PY_PLASMA_IFC_METHODS(GrassShaderMod, plGrassShaderMod)

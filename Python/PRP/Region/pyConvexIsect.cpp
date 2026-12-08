@@ -71,23 +71,22 @@ PyGetSetDef pyConvexIsect_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(ConvexIsect, plConvexIsect, "plConvexIsect wrapper")
+static PyType_Slot pyConvexIsect_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plConvexIsect wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyConvexIsect_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyConvexIsect_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyConvexIsect_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ConvexIsect)
+PY_PLASMA_TYPE_WITH_BASE(
+    ConvexIsect, "plConvexIsect",
+    VolumeIsect, "plVolumeIsect"
+)
 {
-    pyConvexIsect_Type.tp_new = pyConvexIsect_new;
-    pyConvexIsect_Type.tp_methods = pyConvexIsect_Methods;
-    pyConvexIsect_Type.tp_getset = pyConvexIsect_GetSet;
-    pyConvexIsect_Type.tp_base = &pyVolumeIsect_Type;
-    if (PyType_CheckAndReady(&pyConvexIsect_Type) < 0)
-        return nullptr;
-
     /* SinglePlane class */
-    PyDict_SetItemString(pyConvexIsect_Type.tp_dict, "SinglePlane",
+    PyDict_SetItemString(pyConvexIsect_Type->tp_dict, "SinglePlane",
         Init_pySinglePlane_Type());
-
-    Py_INCREF(&pyConvexIsect_Type);
-    return (PyObject*)&pyConvexIsect_Type;
 }
 
 PY_PLASMA_IFC_METHODS(ConvexIsect, plConvexIsect)
@@ -113,19 +112,15 @@ PyGetSetDef pySinglePlane_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(SinglePlane, plConvexIsect::SinglePlane, "plConvexIsect::SinglePlane wrapper")
+static PyType_Slot pySinglePlane_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plConvexIsect::SinglePlane wrapper"),
+    PY_TYPE_SLOT(Py_tp_dealloc, pySinglePlane_dealloc),
+    PY_TYPE_SLOT(Py_tp_getset, pySinglePlane_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pySinglePlane___init__),
+    PY_TYPE_SLOT(Py_tp_new, pySinglePlane_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(SinglePlane)
-{
-    pySinglePlane_Type.tp_dealloc = pySinglePlane_dealloc;
-    pySinglePlane_Type.tp_init = pySinglePlane___init__;
-    pySinglePlane_Type.tp_new = pySinglePlane_new;
-    pySinglePlane_Type.tp_getset = pySinglePlane_GetSet;
-    if (PyType_CheckAndReady(&pySinglePlane_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pySinglePlane_Type);
-    return (PyObject*)&pySinglePlane_Type;
-}
+PY_PLASMA_TYPE_NO_BASE(SinglePlane, "plConvexIsect::SinglePlane") { }
 
 PY_PLASMA_VALUE_IFC_METHODS(SinglePlane, plConvexIsect::SinglePlane)

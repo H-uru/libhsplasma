@@ -21,18 +21,15 @@
 
 PY_PLASMA_NEW(LightSpecularApplicator, plLightSpecularApplicator)
 
-PY_PLASMA_TYPE(LightSpecularApplicator, plLightSpecularApplicator,
-               "plLightSpecularApplicator wrapper")
+static PyType_Slot pyLightSpecularApplicator_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plLightSpecularApplicator wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyLightSpecularApplicator_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(LightSpecularApplicator)
-{
-    pyLightSpecularApplicator_Type.tp_new = pyLightSpecularApplicator_new;
-    pyLightSpecularApplicator_Type.tp_base = &pyAGApplicator_Type;
-    if (PyType_CheckAndReady(&pyLightSpecularApplicator_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyLightSpecularApplicator_Type);
-    return (PyObject*)&pyLightSpecularApplicator_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    LightSpecularApplicator, "plLightSpecularApplicator",
+    AGApplicator, "plAGApplicator"
+) { }
 
 PY_PLASMA_IFC_METHODS(LightSpecularApplicator, plLightSpecularApplicator)

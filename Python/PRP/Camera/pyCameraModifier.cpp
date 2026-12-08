@@ -52,18 +52,14 @@ static PyGetSetDef pyCamTrans_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(CamTrans, plCameraModifier::CamTrans, "plCameraModifier::CamTrans wrapper")
+static PyType_Slot pyCamTrans_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plCameraModifier::CamTrans wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyCamTrans_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyCamTrans_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(CamTrans)
-{
-    pyCamTrans_Type.tp_new = pyCamTrans_new;
-    pyCamTrans_Type.tp_getset = pyCamTrans_GetSet;
-    if (PyType_CheckAndReady(&pyCamTrans_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyCamTrans_Type);
-    return (PyObject*)&pyCamTrans_Type;
-}
+PY_PLASMA_TYPE_NO_BASE(CamTrans, "plCameraModifier::CamTrans") { }
 
 PY_PLASMA_IFC_METHODS(CamTrans, plCameraModifier::CamTrans)
 
@@ -237,23 +233,19 @@ static PyGetSetDef pyCameraModifier_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(CameraModifier, plCameraModifier, "plCameraModifier wrapper")
+static PyType_Slot pyCameraModifier_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plCameraModifier wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyCameraModifier_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyCameraModifier_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyCameraModifier_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(CameraModifier)
+PY_PLASMA_TYPE_WITH_BASE(CameraModifier, "plCameraModifier", SingleModifier, "plSingleModifier")
 {
-    pyCameraModifier_Type.tp_new = pyCameraModifier_new;
-    pyCameraModifier_Type.tp_methods = pyCameraModifier_Methods;
-    pyCameraModifier_Type.tp_getset = pyCameraModifier_GetSet;
-    pyCameraModifier_Type.tp_base = &pySingleModifier_Type;
-    if (PyType_CheckAndReady(&pyCameraModifier_Type) < 0)
-        return nullptr;
-
     /* CamTrans class */
-    PyDict_SetItemString(pyCameraModifier_Type.tp_dict, "CamTrans",
+    PyDict_SetItemString(pyCameraModifier_Type->tp_dict, "CamTrans",
                          Init_pyCamTrans_Type());
-
-    Py_INCREF(&pyCameraModifier_Type);
-    return (PyObject*)&pyCameraModifier_Type;
 }
 
 PY_PLASMA_IFC_METHODS(CameraModifier, plCameraModifier)

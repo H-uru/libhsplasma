@@ -51,18 +51,13 @@ static PyGetSetDef pyDistOpacityMod_GetSet [] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(DistOpacityMod, plDistOpacityMod, "plDistOpacityMod wrapper")
+static PyType_Slot pyDistOpacityMod_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plDistOpacityMod wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyDistOpacityMod_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyDistOpacityMod_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(DistOpacityMod)
-{
-    pyDistOpacityMod_Type.tp_new = pyDistOpacityMod_new;
-    pyDistOpacityMod_Type.tp_getset = pyDistOpacityMod_GetSet;
-    pyDistOpacityMod_Type.tp_base = &pySingleModifier_Type;
-    if (PyType_CheckAndReady(&pyDistOpacityMod_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyDistOpacityMod_Type);
-    return (PyObject*) &pyDistOpacityMod_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(DistOpacityMod, "plDistOpacityMod", SingleModifier, "plSingleModifier") { }
 
 PY_PLASMA_IFC_METHODS(DistOpacityMod, plDistOpacityMod)

@@ -21,17 +21,15 @@
 
 PY_PLASMA_NEW_MSG(VolumeIsect, "plVolumeIsect is abstract")
 
-PY_PLASMA_TYPE(VolumeIsect, plVolumeIsect, "plVolumeIsect wrapper")
+static PyType_Slot pyVolumeIsect_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plVolumeIsect wrapper"),
+    PY_TYPE_SLOT(Py_tp_new, pyVolumeIsect_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(VolumeIsect)
-{
-    pyVolumeIsect_Type.tp_new = pyVolumeIsect_new;
-    pyVolumeIsect_Type.tp_base = &pyCreatable_Type;
-    if (PyType_CheckAndReady(&pyVolumeIsect_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyVolumeIsect_Type);
-    return (PyObject*)&pyVolumeIsect_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    VolumeIsect, "plVolumeIsect",
+    Creatable, "plCreatable"
+) { }
 
 PY_PLASMA_IFC_METHODS(VolumeIsect, plVolumeIsect)

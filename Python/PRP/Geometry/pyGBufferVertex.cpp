@@ -111,19 +111,15 @@ static PyGetSetDef pyGBufferVertex_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(GBufferVertex, plGBufferVertex, "plGBufferVertex wrapper")
+static PyType_Slot pyGBufferVertex_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plGBufferVertex wrapper"),
+    PY_TYPE_SLOT(Py_tp_dealloc, pyGBufferVertex_dealloc),
+    PY_TYPE_SLOT(Py_tp_getset, pyGBufferVertex_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pyGBufferVertex___init__),
+    PY_TYPE_SLOT(Py_tp_new, pyGBufferVertex_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(GBufferVertex)
-{
-    pyGBufferVertex_Type.tp_dealloc = pyGBufferVertex_dealloc;
-    pyGBufferVertex_Type.tp_init = pyGBufferVertex___init__;
-    pyGBufferVertex_Type.tp_new = pyGBufferVertex_new;
-    pyGBufferVertex_Type.tp_getset = pyGBufferVertex_GetSet;
-    if (PyType_CheckAndReady(&pyGBufferVertex_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyGBufferVertex_Type);
-    return (PyObject*)&pyGBufferVertex_Type;
-}
+PY_PLASMA_TYPE_NO_BASE(GBufferVertex, "plGBufferVertex") { }
 
 PY_PLASMA_VALUE_IFC_METHODS(GBufferVertex, plGBufferVertex)

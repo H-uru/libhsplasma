@@ -31,17 +31,13 @@ PyGetSetDef pySpawnPointInfo_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(SpawnPointInfo, plSpawnPointInfo, "plSpawnPointInfo wrapper")
+static PyType_Slot pySpawnPointInfo_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plSpawnPointInfo wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pySpawnPointInfo_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pySpawnPointInfo_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(SpawnPointInfo)
-{
-    pySpawnPointInfo_Type.tp_new = pySpawnPointInfo_new;
-    pySpawnPointInfo_Type.tp_getset = pySpawnPointInfo_GetSet;
-    if (PyType_CheckAndReady(&pySpawnPointInfo_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pySpawnPointInfo_Type);
-    return (PyObject*)&pySpawnPointInfo_Type;
-}
+PY_PLASMA_TYPE_NO_BASE(SpawnPointInfo, "plSpawnPointInfo") { }
 
 PY_PLASMA_IFC_METHODS(SpawnPointInfo, plSpawnPointInfo)

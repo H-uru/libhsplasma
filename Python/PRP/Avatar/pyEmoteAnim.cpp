@@ -33,18 +33,13 @@ static PyGetSetDef pyEmoteAnim_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(EmoteAnim, plEmoteAnim, "plEmoteAnim wrapper")
+static PyType_Slot pyEmoteAnim_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plEmoteAnim wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyEmoteAnim_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyEmoteAnim_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(EmoteAnim)
-{
-    pyEmoteAnim_Type.tp_new = pyEmoteAnim_new;
-    pyEmoteAnim_Type.tp_getset = pyEmoteAnim_GetSet;
-    pyEmoteAnim_Type.tp_base = &pyATCAnim_Type;
-    if (PyType_CheckAndReady(&pyEmoteAnim_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyEmoteAnim_Type);
-    return (PyObject*)&pyEmoteAnim_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(EmoteAnim, "plEmoteAnim", ATCAnim, "plATCAnim") { }
 
 PY_PLASMA_IFC_METHODS(EmoteAnim, plEmoteAnim)

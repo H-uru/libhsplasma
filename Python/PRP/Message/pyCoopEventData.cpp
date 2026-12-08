@@ -29,18 +29,16 @@ static PyGetSetDef pyCoopEventData_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(CoopEventData, proCoopEventData, "proCoopEventData wrapper")
+static PyType_Slot pyCoopEventData_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "proCoopEventData wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyCoopEventData_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyCoopEventData_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(CoopEventData)
-{
-    pyCoopEventData_Type.tp_new = pyCoopEventData_new;
-    pyCoopEventData_Type.tp_getset = pyCoopEventData_GetSet;
-    pyCoopEventData_Type.tp_base = &pyEventData_Type;
-    if (PyType_CheckAndReady(&pyCoopEventData_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyCoopEventData_Type);
-    return (PyObject*)&pyCoopEventData_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    CoopEventData, "proCoopEventData",
+    EventData, "proEventData"
+) { }
 
 PY_PLASMA_IFC_METHODS(CoopEventData, proCoopEventData)

@@ -203,19 +203,14 @@ static PyGetSetDef pyDynamicCamMap_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(DynamicCamMap, plDynamicCamMap, "plDynamicCamMap wrapper")
+static PyType_Slot pyDynamicCamMap_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plDynamicCamMap wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyDynamicCamMap_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyDynamicCamMap_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyDynamicCamMap_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(DynamicCamMap)
-{
-    pyDynamicCamMap_Type.tp_new = pyDynamicCamMap_new;
-    pyDynamicCamMap_Type.tp_methods = pyDynamicCamMap_Methods;
-    pyDynamicCamMap_Type.tp_getset = pyDynamicCamMap_GetSet;
-    pyDynamicCamMap_Type.tp_base = &pyRenderTarget_Type;
-    if (PyType_CheckAndReady(&pyDynamicCamMap_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyDynamicCamMap_Type);
-    return (PyObject*)&pyDynamicCamMap_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(DynamicCamMap, "plDynamicCamMap", RenderTarget, "plRenderTarget") { }
 
 PY_PLASMA_IFC_METHODS(DynamicCamMap, plDynamicCamMap)

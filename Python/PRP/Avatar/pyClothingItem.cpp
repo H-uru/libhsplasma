@@ -250,17 +250,19 @@ PyGetSetDef pyClothingItem_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(ClothingItem, plClothingItem, "plClothingItem wrapper")
+static PyType_Slot pyClothingItem_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plClothingItem wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyClothingItem_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyClothingItem_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyClothingItem_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ClothingItem)
+PY_PLASMA_TYPE_WITH_BASE(
+    ClothingItem, "plClothingItem",
+    KeyedObject, "hsKeyedObject"
+)
 {
-    pyClothingItem_Type.tp_new = pyClothingItem_new;
-    pyClothingItem_Type.tp_methods = pyClothingItem_Methods;
-    pyClothingItem_Type.tp_getset = pyClothingItem_GetSet;
-    pyClothingItem_Type.tp_base = &pyKeyedObject_Type;
-    if (PyType_CheckAndReady(&pyClothingItem_Type) < 0)
-        return nullptr;
-
     /* LODLevel Konstants */
     PY_TYPE_ADD_CONST(ClothingItem, "kLODHigh", plClothingItem::kLODHigh);
     PY_TYPE_ADD_CONST(ClothingItem, "kLODMedium", plClothingItem::kLODMedium);
@@ -307,9 +309,6 @@ PY_PLASMA_TYPE_INIT(ClothingItem)
     PY_TYPE_ADD_CONST(ClothingItem, "kClothingBaseMale", plClothingItem::kClothingBaseMale);
     PY_TYPE_ADD_CONST(ClothingItem, "kClothingBaseFemale", plClothingItem::kClothingBaseFemale);
     PY_TYPE_ADD_CONST(ClothingItem, "kClothingBaseNoOptions", plClothingItem::kClothingBaseNoOptions);
-
-    Py_INCREF(&pyClothingItem_Type);
-    return (PyObject*)&pyClothingItem_Type;
 }
 
 PY_PLASMA_IFC_METHODS(ClothingItem, plClothingItem)

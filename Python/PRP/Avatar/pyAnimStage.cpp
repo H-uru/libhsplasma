@@ -93,17 +93,16 @@ static PyGetSetDef pyAnimStage_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(AnimStage, plAnimStage, "plAnimStage wrapper")
+static PyType_Slot pyAnimStage_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plAnimStage wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyAnimStage_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pyAnimStage___init__),
+    PY_TYPE_SLOT(Py_tp_new, pyAnimStage_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(AnimStage)
+PY_PLASMA_TYPE_WITH_BASE(AnimStage, "plAnimStage", Creatable, "plCreatable")
 {
-    pyAnimStage_Type.tp_init = pyAnimStage___init__;
-    pyAnimStage_Type.tp_new = pyAnimStage_new;
-    pyAnimStage_Type.tp_getset = pyAnimStage_GetSet;
-    pyAnimStage_Type.tp_base = &pyCreatable_Type;
-    if (PyType_CheckAndReady(&pyAnimStage_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(AnimStage, "kNotifyEnter", plAnimStage::kNotifyEnter);
     PY_TYPE_ADD_CONST(AnimStage, "kNotifyLoop", plAnimStage::kNotifyLoop);
     PY_TYPE_ADD_CONST(AnimStage, "kNotifyAdvance", plAnimStage::kNotifyAdvance);
@@ -119,9 +118,6 @@ PY_PLASMA_TYPE_INIT(AnimStage)
     PY_TYPE_ADD_CONST(AnimStage, "kAdvanceAuto", plAnimStage::kAdvanceAuto);
     PY_TYPE_ADD_CONST(AnimStage, "kAdvanceOnAnyKey", plAnimStage::kAdvanceOnAnyKey);
     PY_TYPE_ADD_CONST(AnimStage, "kAdvanceMax", plAnimStage::kAdvanceMax);
-
-    Py_INCREF(&pyAnimStage_Type);
-    return (PyObject*)&pyAnimStage_Type;
 }
 
 PY_PLASMA_IFC_METHODS(AnimStage, plAnimStage)

@@ -29,18 +29,16 @@ static PyGetSetDef pyActivateEventData_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(ActivateEventData, proActivateEventData, "proActivateEventData wrapper")
+static PyType_Slot pyActivateEventData_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "proActivateEventData wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyActivateEventData_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyActivateEventData_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ActivateEventData)
-{
-    pyActivateEventData_Type.tp_new = pyActivateEventData_new;
-    pyActivateEventData_Type.tp_getset = pyActivateEventData_GetSet;
-    pyActivateEventData_Type.tp_base = &pyEventData_Type;
-    if (PyType_CheckAndReady(&pyActivateEventData_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyActivateEventData_Type);
-    return (PyObject*)&pyActivateEventData_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    ActivateEventData, "proActivateEventData",
+    EventData, "proEventData"
+) { }
 
 PY_PLASMA_IFC_METHODS(ActivateEventData, proActivateEventData)

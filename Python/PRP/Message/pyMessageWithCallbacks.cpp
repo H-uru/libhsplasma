@@ -76,20 +76,17 @@ static PyGetSetDef pyMessageWithCallbacks_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(MessageWithCallbacks, plMessageWithCallbacks,
-               "plMessageWithCallbacks wrapper")
+static PyType_Slot pyMessageWithCallbacks_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plMessageWithCallbacks wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyMessageWithCallbacks_GetSet),
+    PY_TYPE_SLOT(Py_tp_methods, pyMessageWithCallbacks_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyMessageWithCallbacks_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(MessageWithCallbacks)
-{
-    pyMessageWithCallbacks_Type.tp_new = pyMessageWithCallbacks_new;
-    pyMessageWithCallbacks_Type.tp_methods = pyMessageWithCallbacks_Methods;
-    pyMessageWithCallbacks_Type.tp_getset = pyMessageWithCallbacks_GetSet;
-    pyMessageWithCallbacks_Type.tp_base = &pyMessage_Type;
-    if (PyType_CheckAndReady(&pyMessageWithCallbacks_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyMessageWithCallbacks_Type);
-    return (PyObject*)&pyMessageWithCallbacks_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    MessageWithCallbacks, "plMessageWithCallbacks",
+    Message, "plMessage"
+) { }
 
 PY_PLASMA_IFC_METHODS(MessageWithCallbacks, plMessageWithCallbacks)

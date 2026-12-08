@@ -29,21 +29,17 @@ static PyGetSetDef pyWin32Sound_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(Win32Sound, plWin32Sound, "plWin32Sound wrapper")
+static PyType_Slot pyWin32Sound_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plWin32Sound wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyWin32Sound_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyWin32Sound_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(Win32Sound)
+PY_PLASMA_TYPE_WITH_BASE(Win32Sound, "plWin32Sound", Sound, "plSound")
 {
-    pyWin32Sound_Type.tp_new = pyWin32Sound_new;
-    pyWin32Sound_Type.tp_getset = pyWin32Sound_GetSet;
-    pyWin32Sound_Type.tp_base = &pySound_Type;
-    if (PyType_CheckAndReady(&pyWin32Sound_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(Win32Sound, "kLeftChannel", plWin32Sound::kLeftChannel);
     PY_TYPE_ADD_CONST(Win32Sound, "kRightChannel", plWin32Sound::kRightChannel);
-
-    Py_INCREF(&pyWin32Sound_Type);
-    return (PyObject*)&pyWin32Sound_Type;
 }
 
 PY_PLASMA_IFC_METHODS(Win32Sound, plWin32Sound)

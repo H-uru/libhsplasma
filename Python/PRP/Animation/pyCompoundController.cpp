@@ -47,20 +47,18 @@ static PyGetSetDef pyCompoundController_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(CompoundController, plCompoundController, "plCompoundController wrapper")
+static PyType_Slot pyCompoundController_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "plCompoundController wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyCompoundController_GetSet),
+    PY_TYPE_SLOT(Py_tp_init, pyCompoundController___init__),
+    PY_TYPE_SLOT(Py_tp_methods, pyCompoundController_Methods),
+    PY_TYPE_SLOT(Py_tp_new, pyCompoundController_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(CompoundController)
-{
-    pyCompoundController_Type.tp_init = pyCompoundController___init__;
-    pyCompoundController_Type.tp_new = pyCompoundController_new;
-    pyCompoundController_Type.tp_methods = pyCompoundController_Methods;
-    pyCompoundController_Type.tp_getset = pyCompoundController_GetSet;
-    pyCompoundController_Type.tp_base = &pyController_Type;
-    if (PyType_CheckAndReady(&pyCompoundController_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyCompoundController_Type);
-    return (PyObject*)&pyCompoundController_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    CompoundController, "plCompoundController",
+    Controller, "plController"
+) { }
 
 PY_PLASMA_IFC_METHODS(CompoundController, plCompoundController)

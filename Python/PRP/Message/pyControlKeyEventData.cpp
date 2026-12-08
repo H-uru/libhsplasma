@@ -30,19 +30,16 @@ static PyGetSetDef pyControlKeyEventData_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(ControlKeyEventData, proControlKeyEventData,
-               "proControlKeyEventData wrapper")
+static PyType_Slot pyControlKeyEventData_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "proControlKeyEventData wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyControlKeyEventData_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyControlKeyEventData_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(ControlKeyEventData)
-{
-    pyControlKeyEventData_Type.tp_new = pyControlKeyEventData_new;
-    pyControlKeyEventData_Type.tp_getset = pyControlKeyEventData_GetSet;
-    pyControlKeyEventData_Type.tp_base = &pyEventData_Type;
-    if (PyType_CheckAndReady(&pyControlKeyEventData_Type) < 0)
-        return nullptr;
-
-    Py_INCREF(&pyControlKeyEventData_Type);
-    return (PyObject*)&pyControlKeyEventData_Type;
-}
+PY_PLASMA_TYPE_WITH_BASE(
+    ControlKeyEventData, "proControlKeyEventData",
+    EventData, "proEventData"
+) { }
 
 PY_PLASMA_IFC_METHODS(ControlKeyEventData, proControlKeyEventData)

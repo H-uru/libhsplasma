@@ -32,21 +32,17 @@ static PyGetSetDef pyBounds3_GetSet[] = {
     PY_GETSET_TERMINATOR
 };
 
-PY_PLASMA_TYPE(Bounds3, hsBounds3, "hsBounds3 wrapper")
+static PyType_Slot pyBounds3_Slots[] = {
+    PY_TYPE_SLOT(Py_tp_doc, "hsBounds3 wrapper"),
+    PY_TYPE_SLOT(Py_tp_getset, pyBounds3_GetSet),
+    PY_TYPE_SLOT(Py_tp_new, pyBounds3_new),
+    PY_TYPE_SLOT_TERMINATOR
+};
 
-PY_PLASMA_TYPE_INIT(Bounds3)
+PY_PLASMA_TYPE_WITH_BASE(Bounds3, "hsBounds3", Bounds, "hsBounds")
 {
-    pyBounds3_Type.tp_new = pyBounds3_new;
-    pyBounds3_Type.tp_getset = pyBounds3_GetSet;
-    pyBounds3_Type.tp_base = &pyBounds_Type;
-    if (PyType_CheckAndReady(&pyBounds3_Type) < 0)
-        return nullptr;
-
     PY_TYPE_ADD_CONST(Bounds3, "kCenterValid", hsBounds3::kCenterValid);
     PY_TYPE_ADD_CONST(Bounds3, "kIsSphere", hsBounds3::kIsSphere);
-
-    Py_INCREF(&pyBounds3_Type);
-    return (PyObject*)&pyBounds3_Type;
 }
 
 PY_PLASMA_VALUE_IFC_METHODS(Bounds3, hsBounds3)
